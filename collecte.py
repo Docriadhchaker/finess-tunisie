@@ -1,8 +1,14 @@
 """Collecte de contrôle des 24 gouvernorats. Aucune modification du registre publié."""
 
+import argparse
+import csv
+import datetime
+import hashlib
+import json
+import time
 from pathlib import Path
-import hashlib, json, time, argparse, csv, datetime
-from urllib.parse import urlparse, parse_qs
+from urllib.parse import parse_qs, urlparse
+
 import requests
 from bs4 import BeautifulSoup
 
@@ -16,16 +22,16 @@ def parse_page(body, lang, url):
         if not title:
             raise ValueError("Nom manquant sur " + url)
         rows.append(
-            dict(
-                Nom_FR=title.get_text(" ", strip=True) if lang == "fr" else "",
-                Nom_AR=title.get_text(" ", strip=True) if lang == "ar" else "",
-                Categorie=vs[1] if len(vs) > 1 else "",
-                Gouvernorat=vs[0] if vs else "",
-                Delegation="",
-                Adresse_ou_GPS="",
-                Source_URL=url,
-                rang=rank,
-            )
+            {
+                "Nom_FR": title.get_text(" ", strip=True) if lang == "fr" else "",
+                "Nom_AR": title.get_text(" ", strip=True) if lang == "ar" else "",
+                "Categorie": vs[1] if len(vs) > 1 else "",
+                "Gouvernorat": vs[0] if vs else "",
+                "Delegation": "",
+                "Adresse_ou_GPS": "",
+                "Source_URL": url,
+                "rang": rank,
+            }
         )
     targets = [
         int(t)
@@ -55,13 +61,13 @@ def run(dest, cache=None):
         else:
             raw = (cache / key).read_bytes()
         log.append(
-            dict(
-                url=url,
-                fichier=key,
-                sha256=hashlib.sha256(raw).hexdigest(),
-                mode="cache" if cache else "web",
-                lecture=datetime.datetime.now(datetime.timezone.utc).isoformat(),
-            )
+            {
+                "url": url,
+                "fichier": key,
+                "sha256": hashlib.sha256(raw).hexdigest(),
+                "mode": "cache" if cache else "web",
+                "lecture": datetime.datetime.now(datetime.UTC).isoformat(),
+            }
         )
         return raw.decode("utf8")
 

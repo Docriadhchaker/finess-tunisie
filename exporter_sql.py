@@ -1,7 +1,9 @@
 """Exporte un lot hors ligne pour le schéma PostgreSQL facultatif."""
 
+import json
+import sys
 from pathlib import Path
-import sys, json
+
 from modeles import DATE
 
 base = Path(__file__).resolve().parent
@@ -35,16 +37,16 @@ def export():
             prod = "Ministère de l’Équipement"
         elif "marchespublics.gov.tn" in url:
             prod = "HAICOP"
-        return dict(url=url, producteur=prod, droits=rights)
+        return {"url": url, "producteur": prod, "droits": rights}
 
-    return dict(
-        date=DATE,
-        fiches=rows,
-        geo=geo,
-        regions=read("gouvernorats.json")["data"],
-        ins=ins,
-        sources=[source(u) for u in sorted(urls)],
-    )
+    return {
+        "date": DATE,
+        "fiches": rows,
+        "geo": geo,
+        "regions": read("gouvernorats.json")["data"],
+        "ins": ins,
+        "sources": [source(u) for u in sorted(urls)],
+    }
 
 
 if __name__ == "__main__":

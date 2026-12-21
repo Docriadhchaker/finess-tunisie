@@ -1,11 +1,17 @@
 """Reconstruit l'édition approuvée à partir des sources figées. Les rapprochements restent réversibles."""
 
-import argparse, csv, json, hashlib, uuid
-from pathlib import Path
+import argparse
+import csv
+import hashlib
+import json
+import uuid
 from collections import Counter
-from ingestion import comparer, normaliser, importer
-from modeles import Fiche, VERSION, DATE
+from pathlib import Path
+
 from pydantic import TypeAdapter
+
+from ingestion import comparer, importer, normaliser
+from modeles import DATE, VERSION, Fiche
 
 BASE = Path(__file__).resolve().parent
 ROOT = BASE / "sources"
@@ -110,13 +116,13 @@ def build(out, new_ids=False):
         return ids[anchor]
 
     def event(dim, val, url, date_doc=None):
-        return dict(
-            dimension=dim,
-            valeur=val,
-            source_url=url,
-            date_document=date_doc,
-            date_verification=DATE,
-        )
+        return {
+            "dimension": dim,
+            "valeur": val,
+            "source_url": url,
+            "date_document": date_doc,
+            "date_verification": DATE,
+        }
 
     index = {}
     for raw in data:
@@ -144,24 +150,24 @@ def build(out, new_ids=False):
         sources = d["sources"]
         if key not in index:
             tnid = ident(tag, key)
-            index[key] = dict(
-                id=tnid,
-                tn_finess_id=tnid,
-                reference=key,
-                code_gouv_sante=g,
-                gouvernorat=gov[g]["nom_fr"],
-                perimetre="unite" if unit else "socle",
-                source="annuaire_ms"
+            index[key] = {
+                "id": tnid,
+                "tn_finess_id": tnid,
+                "reference": key,
+                "code_gouv_sante": g,
+                "gouvernorat": gov[g]["nom_fr"],
+                "perimetre": "unite" if unit else "socle",
+                "source": "annuaire_ms"
                 if web
                 else "jort"
                 if key.startswith("JO-")
                 else "portail_ms",
-                categorie_source=web.split("-")[1] if web else d["categorie"],
-                sources=[],
-                historique=[],
-                alertes=[],
-                alias=[],
-            )
+                "categorie_source": web.split("-")[1] if web else d["categorie"],
+                "sources": [],
+                "historique": [],
+                "alertes": [],
+                "alias": [],
+            }
         r = index[key]
         r["date_verification"] = DATE
         hist = r["historique"]
@@ -243,14 +249,14 @@ def build(out, new_ids=False):
                 if law.startswith("2024-23")
                 else refs["fin"]
             )
-            r["entite_juridique"] = dict(
-                id=ident("EJ", key + "@" + law),
-                nom=r["nom_fr"],
-                legal_status=d["legal_status"],
-                texte_creation=law,
-                source_url=legal,
-                date_verification=DATE,
-            )
+            r["entite_juridique"] = {
+                "id": ident("EJ", key + "@" + law),
+                "nom": r["nom_fr"],
+                "legal_status": d["legal_status"],
+                "texte_creation": law,
+                "source_url": legal,
+                "date_verification": DATE,
+            }
             hist.append(
                 event(
                     "statut_juridique", d["legal_status"] + " · " + law, legal, date_doc
@@ -310,43 +316,43 @@ def build(out, new_ids=False):
             and 7 < lon < 12,
             "Géométrie non admissible",
         )
-        s = dict(
-            id=ident("SI", p["osm"]),
-            longitude=lon,
-            latitude=lat,
-            osm=p["osm"],
-            nom_osm=p["nom"],
-            nom_ar_osm=p["nom_ar"],
-            date_objet=p["date_objet"],
-            methode=p["methode"],
-            source_url="https://www.openstreetmap.org/" + p["osm"],
-        )
+        s = {
+            "id": ident("SI", p["osm"]),
+            "longitude": lon,
+            "latitude": lat,
+            "osm": p["osm"],
+            "nom_osm": p["nom"],
+            "nom_ar_osm": p["nom_ar"],
+            "date_objet": p["date_objet"],
+            "methode": p["methode"],
+            "source_url": "https://www.openstreetmap.org/" + p["osm"],
+        }
         from modeles import Site
 
         s = Site(**s).model_dump(mode="json")
-        xy[k] = dict(latitude=lat, longitude=lon)
+        xy[k] = {"latitude": lat, "longitude": lon}
 
         features.append(
-            dict(
-                type="Feature",
-                id=p["osm"],
-                geometry=dict(type="Point", coordinates=[lon, lat]),
-                properties=dict(
-                    id_fiche=rec["id"],
-                    tn_finess_id=rec["tn_finess_id"],
-                    site_id=s["id"],
-                    nom_osm=s["nom_osm"],
-                    nom_ar_osm=s["nom_ar_osm"],
-                    lien=s["source_url"],
-                    date_objet=s["date_objet"],
-                    methode=s["methode"],
-                    statut="rapprochement_indicatif",
-                ),
-            )
+            {
+                "type": "Feature",
+                "id": p["osm"],
+                "geometry": {"type": "Point", "coordinates": [lon, lat]},
+                "properties": {
+                    "id_fiche": rec["id"],
+                    "tn_finess_id": rec["tn_finess_id"],
+                    "site_id": s["id"],
+                    "nom_osm": s["nom_osm"],
+                    "nom_ar_osm": s["nom_ar_osm"],
+                    "lien": s["source_url"],
+                    "date_objet": s["date_objet"],
+                    "methode": s["methode"],
+                    "statut": "rapprochement_indicatif",
+                },
+            }
         )
     check(len(ids) == len(set(ids.values())), "Collision TN-FINESS")
     check(
-        len(set(p["id"] for p in features))
+        len({p["id"] for p in features})
         == len({tuple(p["geometry"]["coordinates"]) for p in features})
         == 109,
         "Collision géographique",
@@ -358,7 +364,7 @@ def build(out, new_ids=False):
     )
     check(
         Counter(x["categorie"] for x in canonical)
-        == dict(CSB=1093, HC=112, HR=31, EPS=28, PMI=112, SALLE=231),
+        == {"CSB": 1093, "HC": 112, "HR": 31, "EPS": 28, "PMI": 112, "SALLE": 231},
         "Revue des effectifs requise",
     )
     check(
@@ -378,7 +384,7 @@ def build(out, new_ids=False):
         grid = list(csv.reader(f, delimiter=";"))
     check(sha(ROOT / "infrastructure.csv") == meta["ins"]["sha256"], "Série modifiée")
     series = [
-        dict(annee=int(grid[6][i]), categorie=k, libelle=r[0], nombre=int(r[i]))
+        {"annee": int(grid[6][i]), "categorie": k, "libelle": r[0], "nombre": int(r[i])}
         for i in range(1, 10)
         for k, r in zip(["HG", "IS", "HR", "HC", "CSB"], grid[7:], strict=True)
     ]
@@ -388,23 +394,29 @@ def build(out, new_ids=False):
         sha256=sha(ROOT / "points_osm.json"),
         traitement="109 objets OSM, nœuds ou points intérieurs. Liens indicatifs aux fiches.",
     )
-    metadata = dict(
-        version=VERSION,
-        edition=DATE,
-        attribution=attribution,
-        limites=limites,
-        sources=meta,
-        references=refs,
-        perimetres=dict(socle=1264, complement=343, tous=1607, unites=2, revue=1),
-        effectifs=dict(Counter(v["categorie"] for v in canonical)),
-        geographie=dict(
-            sites_osm=len(features),
-            licence="ODbL 1.0",
-            attribution="© contributeurs OpenStreetMap",
-        ),
-        avertissement="Les noms, types et rapprochements sont harmonisés par le projet. Conserver les provenances. Aucune licence globale ne couvre toutes les sources.",
-        regles="Une fiche est comptée une fois. EPS est un filtre juridique. CHU est un filtre de type. Les unités et les observations en revue sont séparées.",
-    )
+    metadata = {
+        "version": VERSION,
+        "edition": DATE,
+        "attribution": attribution,
+        "limites": limites,
+        "sources": meta,
+        "references": refs,
+        "perimetres": {
+            "socle": 1264,
+            "complement": 343,
+            "tous": 1607,
+            "unites": 2,
+            "revue": 1,
+        },
+        "effectifs": dict(Counter(v["categorie"] for v in canonical)),
+        "geographie": {
+            "sites_osm": len(features),
+            "licence": "ODbL 1.0",
+            "attribution": "© contributeurs OpenStreetMap",
+        },
+        "avertissement": "Les noms, types et rapprochements sont harmonisés par le projet. Conserver les provenances. Aucune licence globale ne couvre toutes les sources.",
+        "regles": "Une fiche est comptée une fois. EPS est un filtre juridique. CHU est un filtre de type. Les unités et les observations en revue sont séparées.",
+    }
     if new_ids:
         save(frozen, ids)
     save(out / "clean_finess_tn.json", canonical)
@@ -412,35 +424,60 @@ def build(out, new_ids=False):
     save(out / "revue.json", quarantine)
     save(
         out / "sites.geojson",
-        dict(
-            type="FeatureCollection",
-            attribution="© contributeurs OpenStreetMap · ODbL 1.0",
-            source=meta["osm"],
-            limites=limites,
-            features=features,
-        ),
+        {
+            "type": "FeatureCollection",
+            "attribution": "© contributeurs OpenStreetMap · ODbL 1.0",
+            "source": meta["osm"],
+            "limites": limites,
+            "features": features,
+        },
     )
     save(
         out / "statistiques.json",
-        dict(source=meta["ins"], niveau="Tunisie", unite="nombre", data=series),
+        {"source": meta["ins"], "niveau": "Tunisie", "unite": "nombre", "data": series},
     )
     save(
         out / "gouvernorats.json",
-        dict(attribution=attribution, data=list(gov.values())),
+        {"attribution": attribution, "data": list(gov.values())},
     )
     save(out / "meta.json", metadata)
-    keys = "tn_finess_id id reference perimetre nom_fr nom_ar categorie categorie_source facility_type care_level niveau_csb legal_status university_status statut code_gouv_sante gouvernorat delegation localite code_postal adresse code_source source date_ressource date_verification".split()
+    keys = [
+        "tn_finess_id",
+        "id",
+        "reference",
+        "perimetre",
+        "nom_fr",
+        "nom_ar",
+        "categorie",
+        "categorie_source",
+        "facility_type",
+        "care_level",
+        "niveau_csb",
+        "legal_status",
+        "university_status",
+        "statut",
+        "code_gouv_sante",
+        "gouvernorat",
+        "delegation",
+        "localite",
+        "code_postal",
+        "adresse",
+        "code_source",
+        "source",
+        "date_ressource",
+        "date_verification",
+    ]
     csvout(
         out / "fiches.csv",
         [
             {k: r[k] for k in keys}
-            | dict(
-                entite_juridique_id=(r["entite_juridique"] or {}).get("id"),
-                rangs="|".join(map(str, r["rangs"])),
-                alertes="|".join(r["alertes"]),
-                sources=" | ".join(r["sources"]),
-                producteur="Ministère de la Santé · Tunisie / compilation indépendante",
-            )
+            | {
+                "entite_juridique_id": (r["entite_juridique"] or {}).get("id"),
+                "rangs": "|".join(map(str, r["rangs"])),
+                "alertes": "|".join(r["alertes"]),
+                "sources": " | ".join(r["sources"]),
+                "producteur": "Ministère de la Santé · Tunisie / compilation indépendante",
+            }
             for r in canonical
         ],
     )
@@ -448,32 +485,32 @@ def build(out, new_ids=False):
         [x | xy.get(x["reference"], {}) for x in canonical + units + quarantine]
     )
     review.append(
-        dict(
-            reference_a="HC-0070",
-            reference_b="HC-0097",
-            nom_a=archived["nom_fr"],
-            nom_b=index["HC-0097"]["nom_fr"],
-            score_nom="",
-            distance_m="",
-            score_confiance="",
-            alertes="homonymie_locale",
-            decision="observation_isolee_non_fusionnee",
-        )
+        {
+            "reference_a": "HC-0070",
+            "reference_b": "HC-0097",
+            "nom_a": archived["nom_fr"],
+            "nom_b": index["HC-0097"]["nom_fr"],
+            "score_nom": "",
+            "distance_m": "",
+            "score_confiance": "",
+            "alertes": "homonymie_locale",
+            "decision": "observation_isolee_non_fusionnee",
+        }
     )
     for r in canonical:
         if r["alertes"]:
             review.append(
-                dict(
-                    reference_a=r["reference"],
-                    reference_b="",
-                    nom_a=r["nom_fr"],
-                    nom_b="",
-                    score_nom="",
-                    distance_m="",
-                    score_confiance="",
-                    alertes="|".join(r["alertes"]),
-                    decision="attribut_a_confirmer",
-                )
+                {
+                    "reference_a": r["reference"],
+                    "reference_b": "",
+                    "nom_a": r["nom_fr"],
+                    "nom_b": "",
+                    "score_nom": "",
+                    "distance_m": "",
+                    "score_confiance": "",
+                    "alertes": "|".join(r["alertes"]),
+                    "decision": "attribut_a_confirmer",
+                }
             )
     csvout(out / "a_verifier.csv", review)
     files = [

@@ -2,13 +2,21 @@
 Un enregistrement externe ne peut modifier le registre sans décision explicite.
 """
 
-import json, re, unicodedata, io, itertools, argparse, hashlib, time
-from pathlib import Path
+import argparse
+import hashlib
+import io
+import itertools
+import json
+import re
+import time
+import unicodedata
 from collections import defaultdict
+from pathlib import Path
+
 import pandas as pd
 from geopy.distance import geodesic
-from thefuzz import fuzz
 from shapely.geometry import shape
+from thefuzz import fuzz
 
 
 def normaliser(x, nom=False):
@@ -230,7 +238,12 @@ def comparer(rows):
             and (not deleg[i] or not deleg[j] or deleg[i] == deleg[j])
         )
         score = max(
-            (fuzz.ratio(a, b) for a, b in zip(names[i], names[j]) if a and b), default=0
+            (
+                fuzz.ratio(a, b)
+                for a, b in zip(names[i], names[j], strict=False)
+                if a and b
+            ),
+            default=0,
         )
         m = (
             geodesic(points[i], points[j]).meters
@@ -258,17 +271,17 @@ def comparer(rows):
             + 5 * bool(deleg[i] and deleg[i] == deleg[j])
         )
         results.append(
-            dict(
-                reference_a=v["reference"],
-                reference_b=w["reference"],
-                nom_a=v.get("nom_fr") or v.get("nom_ar"),
-                nom_b=w.get("nom_fr") or w.get("nom_ar"),
-                score_nom=score,
-                distance_m=round(m, 3) if m is not None else "",
-                score_confiance=sc,
-                alertes="|".join(alerts),
-                decision="a_verifier",
-            )
+            {
+                "reference_a": v["reference"],
+                "reference_b": w["reference"],
+                "nom_a": v.get("nom_fr") or v.get("nom_ar"),
+                "nom_b": w.get("nom_fr") or w.get("nom_ar"),
+                "score_nom": score,
+                "distance_m": round(m, 3) if m is not None else "",
+                "score_confiance": sc,
+                "alertes": "|".join(alerts),
+                "decision": "a_verifier",
+            }
         )
     return results
 
@@ -292,15 +305,15 @@ def verifier_sources(dest, urls):
             name = f"{n:04d}.bin"
             (dest / name).write_bytes(b)
             logs.append(
-                dict(
-                    url=url,
-                    fichier=name,
-                    sha256=hashlib.sha256(b).hexdigest(),
-                    statut=response.status_code,
-                )
+                {
+                    "url": url,
+                    "fichier": name,
+                    "sha256": hashlib.sha256(b).hexdigest(),
+                    "statut": response.status_code,
+                }
             )
         except requests.RequestException as e:
-            logs.append(dict(url=url, erreur=str(e)))
+            logs.append({"url": url, "erreur": str(e)})
         time.sleep(0.35)
     (dest / "collecte.json").write_text(
         json.dumps(logs, ensure_ascii=False, indent=2), "utf8"
@@ -368,17 +381,17 @@ if __name__ == "__main__":
         for r in imported:
             if r["reference"] not in matched:
                 pairs.append(
-                    dict(
-                        reference_a=r["reference"],
-                        reference_b="",
-                        nom_a=r["nom_fr"] or r["nom_ar"],
-                        nom_b="",
-                        score_nom="",
-                        distance_m="",
-                        score_confiance="",
-                        alertes=r["alerte_gps"] or "nouvelle_observation",
-                        decision="a_verifier",
-                    )
+                    {
+                        "reference_a": r["reference"],
+                        "reference_b": "",
+                        "nom_a": r["nom_fr"] or r["nom_ar"],
+                        "nom_b": "",
+                        "score_nom": "",
+                        "distance_m": "",
+                        "score_confiance": "",
+                        "alertes": r["alerte_gps"] or "nouvelle_observation",
+                        "decision": "a_verifier",
+                    }
                 )
         df = pd.DataFrame(
             pairs,
