@@ -119,7 +119,7 @@ python -m pytest -q
 python pipeline.py --sortie lot_verifie
 ```
 
-[`sources/v1.json`](sources/v1.json) conserve les 1 565 fiches historiques et leurs références. [`tests/test_v1.py`](tests/test_v1.py) vérifie la reconstruction, la continuité des identifiants, les décisions de classement et le comportement de l’API. Le test de reconstruction et `pipeline.py` régénèrent aussi `schema/finess.schema.json` dans le projet, même avec `--sortie`.
+[`sources/v1.json`](sources/v1.json) conserve les 1 565 fiches historiques et leurs références. [`tests/test_v1.py`](tests/test_v1.py) vérifie la reconstruction, la continuité des identifiants, les décisions de classement et le comportement de l’API. Les tests isolent la reconstruction dans un répertoire temporaire. En ligne de commande, `pipeline.py` régénère aussi `schema/finess.schema.json` dans le projet, même avec `--sortie`.
 
 ### Examiner de nouvelles sources
 
@@ -160,10 +160,12 @@ docker build -t finess-tn:1.1.0 .
 docker run --rm --read-only --cap-drop=ALL -p 127.0.0.1:8000:8000 finess-tn:1.1.0
 ```
 
-[GitHub Actions](https://github.com/Docriadhchaker/finess-tunisie/actions/workflows/controle.yml) exécute les tests, construit l’image Linux et vérifie le chargement des 1 607 fiches avec `/healthz`. Le conteneur utilise un compte non privilégié, sans sources brutes ni identifiants privés.
+[GitHub Actions](https://github.com/Docriadhchaker/finess-tunisie/actions/workflows/controle.yml) vérifie les empreintes de `SHA256.txt` avant de lancer les tests. Ceux-ci comparent `openapi.json` et `schema/finess.schema.json` aux contrats générés par FastAPI et Pydantic. Une fois ces contrôles réussis, la CI construit l’image Linux et vérifie le chargement des 1 607 fiches avec `/healthz`. Le conteneur utilise un compte non privilégié, sans sources brutes ni identifiants privés.
 
 L’hébergement reste à prévoir. Pour un accès public, exposez uniquement l’API et ses exports derrière HTTPS, limitez le débit et évitez de journaliser les coordonnées des requêtes de proximité. CORS autorise la lecture depuis toute origine. Conservez l’image et le lot précédents pour pouvoir revenir en arrière.
 
-## Réutilisation
+## Licences et droits
 
-La licence du code n’est pas encore définie. Les droits de redistribution de certains enrichissements ministériels, notamment les libellés bilingues, restent à confirmer. Consultez les [sources et conditions de diffusion](SOURCES.md) pour les attributions et les obligations propres à chaque jeu de données.
+Le code est sous [licence MIT](LICENSE). La documentation originale et la compilation éditoriale du projet sont sous [CC BY 4.0](LICENSE-DATA.md). Les données tierces gardent leurs propres conditions, notamment l’ODbL 1.0 pour OpenStreetMap. Les droits de réutilisation de certains libellés et enrichissements ministériels restent à confirmer. Consultez [`SOURCES.md`](SOURCES.md) avant de redistribuer un export.
+
+Le code et la documentation ont été élaborés avec l’aide d’outils d’IA, puis revus manuellement.

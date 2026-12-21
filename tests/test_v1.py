@@ -8,7 +8,7 @@ import pytest
 from httpx import ASGITransport, AsyncClient
 from jsonschema import Draft202012Validator
 from openpyxl import Workbook
-from pydantic import ValidationError
+from pydantic import TypeAdapter, ValidationError
 
 from api import app
 from ingestion import comparer, importer, normaliser
@@ -65,6 +65,12 @@ def test_schemas():
     sc = js("schema/finess.schema.json")
     Draft202012Validator.check_schema(sc)
     Draft202012Validator(sc).validate(js("data/clean_finess_tn.json"))
+
+
+def test_parite_schema_fiches():
+    attendu = TypeAdapter(list[Fiche]).json_schema()
+    attendu["$schema"] = "https://json-schema.org/draft/2020-12/schema"
+    assert js("schema/finess.schema.json") == attendu
 
 
 @pytest.mark.parametrize(
@@ -208,7 +214,10 @@ def test_pagination():
     )
 
 
-def test_reconstruction(tmp_path):
+def test_reconstruction(tmp_path, monkeypatch):
+    # Le pipeline écrit aussi le schéma sous BASE, indépendamment du lot de sortie.
+    monkeypatch.setattr("pipeline.BASE", tmp_path)
+    (tmp_path / "schema").mkdir()
     build(tmp_path)
     for name, h in js("data/empreintes.json").items():
         assert hashlib.sha256((tmp_path / name).read_bytes()).hexdigest() == h

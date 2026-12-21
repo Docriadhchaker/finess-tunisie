@@ -4,6 +4,12 @@
 
 Pour vérifier une fiche, partez de son champ `historique`. Chaque élément renvoie au document qui étaye un nom, un classement, un statut ou un rattachement. Deux diffuseurs peuvent reprendre la même observation. Il faut donc remonter au producteur avant de considérer les sources comme indépendantes.
 
+## Repères dans le dépôt
+
+- **Exports bruts.** Dans `sources/`, les fichiers `csb.json`, `hc.csv` et `eps.csv` proviennent du catalogue national et `infrastructure.csv` de la série de l’INS. Pour les télécharger à nouveau, suivez les liens du catalogue et de l’INS ci-dessous et vérifiez le millésime et les empreintes.
+- **Curation et arbitrages.** Conservez `decisions.json`, `identifiants.json`, `sources.json`, `references.json`, `territoires.json` et `comparaison_2023.json` avec l’édition. Une nouvelle collecte ne reconstitue pas ces choix ni les identités attribuées.
+- **Résultats.** Le répertoire `data/` contient les fichiers produits pour l’édition, dont le registre, les exports, la couche géographique et les éléments de revue.
+
 ## Annuaires et nomenclatures
 
 | Source | Utilisation dans le registre |
@@ -47,6 +53,6 @@ Ces coordonnées servent au contrôle interne. La [recherche de paires à vérif
 
 ## Réutilisation
 
-La réutilisation s’évalue séparément pour le code, les sources brutes, le registre documentaire, les séries statistiques et la couche géographique. L’accès public à un annuaire ne suffit pas à établir les droits de redistribution des contenus dérivés. Ceux des annuaires Web et du portail ministériel restent à confirmer, en particulier pour les libellés bilingues.
+Le code relève de la [licence MIT](LICENSE). La [CC BY 4.0](LICENSE-DATA.md) couvre la documentation originale et la compilation éditoriale du projet, à l’exclusion des sources tierces. L’accès public à un annuaire ne suffit pas à établir les droits de redistribution des contenus dérivés. Ceux des annuaires Web et du portail ministériel restent à confirmer, en particulier pour les libellés bilingues.
 
 Conservez les provenances et les transformations lors d’un export. Réservez les dossiers de collecte et les fichiers de revue au contrôle qualité. Les rattachements de soins, les conventions CNAM et les relations financières demandent chacun une preuve spécifique.

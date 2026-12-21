@@ -7,11 +7,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Vérifier les empreintes et la liste des fichiers suivis
+        shell: bash
+        run: |
+          sha256sum -c --strict SHA256.txt
+          git ls-files -- ':!SHA256.txt' | diff -u - <(cut -c67- SHA256.txt | LC_ALL=C sort)
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - run: python -m pip install -r requirements-pipeline.txt
-      - run: python -m pytest -q
+      - name: Tester le registre et la parité des schémas JSON et OpenAPI
+        run: python -m pytest -q
       - run: docker build -t finess-tn:test .
       - name: Vérifier le démarrage de l’API dans Docker
         run: |
