@@ -1,0 +1,20 @@
+name: Vérification du registre
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -r requirements-pipeline.txt
+      - run: python -m pytest -q
+      - run: docker build -t finess-tn:test .
+      - run: |
+          docker run --rm -d --name finess-test -p 127.0.0.1:18000:8000 finess-tn:test
+          trap 'docker stop finess-test' EXIT
+          curl --fail --retry 6 --retry-connrefused --retry-delay 2 http://127.0.0.1:18000/healthz
+

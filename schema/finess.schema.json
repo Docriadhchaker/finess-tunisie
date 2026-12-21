@@ -1,0 +1,595 @@
+{
+ "$defs": {
+  "Assertion": {
+   "additionalProperties": false,
+   "properties": {
+    "dimension": {
+     "enum": [
+      "categorie",
+      "statut_juridique",
+      "classe_portail",
+      "budget",
+      "rattachement",
+      "nom",
+      "decision"
+     ],
+     "title": "Dimension",
+     "type": "string"
+    },
+    "valeur": {
+     "title": "Valeur",
+     "type": "string"
+    },
+    "source_url": {
+     "title": "Source Url",
+     "type": "string"
+    },
+    "date_document": {
+     "anyOf": [
+      {
+       "format": "date",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Date Document"
+    },
+    "debut_effet": {
+     "anyOf": [
+      {
+       "format": "date",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Debut Effet"
+    },
+    "fin_effet": {
+     "anyOf": [
+      {
+       "format": "date",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Fin Effet"
+    },
+    "date_verification": {
+     "format": "date",
+     "title": "Date Verification",
+     "type": "string"
+    }
+   },
+   "required": [
+    "dimension",
+    "valeur",
+    "source_url",
+    "date_verification"
+   ],
+   "title": "Assertion",
+   "type": "object"
+  },
+  "Fiche": {
+   "additionalProperties": false,
+   "properties": {
+    "tn_finess_id": {
+     "pattern": "^TN-FINESS-(EG|EJ|SI|UN)-[0-9a-f]{32}$",
+     "title": "Tn Finess Id",
+     "type": "string"
+    },
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "reference": {
+     "title": "Reference",
+     "type": "string"
+    },
+    "perimetre": {
+     "enum": [
+      "socle",
+      "complement",
+      "unite",
+      "revue"
+     ],
+     "title": "Perimetre",
+     "type": "string"
+    },
+    "nom_fr": {
+     "minLength": 1,
+     "title": "Nom Fr",
+     "type": "string"
+    },
+    "nom_ar": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Nom Ar"
+    },
+    "alias": {
+     "default": [],
+     "items": {
+      "type": "string"
+     },
+     "title": "Alias",
+     "type": "array"
+    },
+    "categorie": {
+     "enum": [
+      "EPS",
+      "HR",
+      "HC",
+      "CSB",
+      "PMI",
+      "SALLE",
+      "UNITE"
+     ],
+     "title": "Categorie",
+     "type": "string"
+    },
+    "categorie_source": {
+     "title": "Categorie Source",
+     "type": "string"
+    },
+    "facility_type": {
+     "enum": [
+      "CHU",
+      "HOPITAL",
+      "INSTITUT_SPECIALISE",
+      "CENTRE_SPECIALISE",
+      "COMPLEXE_SANITAIRE",
+      "CLINIQUE_DENTAIRE",
+      "HR",
+      "HC",
+      "CSB",
+      "SALLE",
+      "PMI",
+      "UNITE"
+     ],
+     "title": "Facility Type",
+     "type": "string"
+    },
+    "care_level": {
+     "anyOf": [
+      {
+       "enum": [
+        1,
+        2,
+        3
+       ],
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Care Level"
+    },
+    "niveau_csb": {
+     "anyOf": [
+      {
+       "enum": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Niveau Csb"
+    },
+    "legal_status": {
+     "anyOf": [
+      {
+       "enum": [
+        "EPS",
+        "EPA",
+        "prive",
+        "autre"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Legal Status"
+    },
+    "university_status": {
+     "anyOf": [
+      {
+       "enum": [
+        "HU",
+        "non_universitaire"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "University Status"
+    },
+    "statut": {
+     "default": "inconnu",
+     "enum": [
+      "actif",
+      "ferme",
+      "en_renovation",
+      "inconnu"
+     ],
+     "title": "Statut",
+     "type": "string"
+    },
+    "code_gouv_sante": {
+     "pattern": "^[0-9]{2}$",
+     "title": "Code Gouv Sante",
+     "type": "string"
+    },
+    "gouvernorat": {
+     "title": "Gouvernorat",
+     "type": "string"
+    },
+    "delegation": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Delegation"
+    },
+    "localite": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Localite"
+    },
+    "code_postal": {
+     "anyOf": [
+      {
+       "pattern": "^[0-9]{4}$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Code Postal"
+    },
+    "adresse": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Adresse"
+    },
+    "code_source": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Code Source"
+    },
+    "source": {
+     "title": "Source",
+     "type": "string"
+    },
+    "date_ressource": {
+     "anyOf": [
+      {
+       "format": "date",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Date Ressource"
+    },
+    "date_verification": {
+     "format": "date",
+     "title": "Date Verification",
+     "type": "string"
+    },
+    "rangs": {
+     "default": [],
+     "items": {
+      "type": "integer"
+     },
+     "title": "Rangs",
+     "type": "array"
+    },
+    "sources": {
+     "items": {
+      "type": "string"
+     },
+     "minItems": 1,
+     "title": "Sources",
+     "type": "array"
+    },
+    "historique": {
+     "items": {
+      "$ref": "#/$defs/Assertion"
+     },
+     "minItems": 1,
+     "title": "Historique",
+     "type": "array"
+    },
+    "alertes": {
+     "default": [],
+     "items": {
+      "type": "string"
+     },
+     "title": "Alertes",
+     "type": "array"
+    },
+    "entite_juridique": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/PersonneMorale"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "rattachement_id": {
+     "anyOf": [
+      {
+       "pattern": "^TN-FINESS-(EG|EJ|SI|UN)-[0-9a-f]{32}$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Rattachement Id"
+    },
+    "sites": {
+     "default": [],
+     "items": {
+      "$ref": "#/$defs/Site"
+     },
+     "title": "Sites",
+     "type": "array"
+    }
+   },
+   "required": [
+    "tn_finess_id",
+    "id",
+    "reference",
+    "perimetre",
+    "nom_fr",
+    "categorie",
+    "categorie_source",
+    "facility_type",
+    "code_gouv_sante",
+    "gouvernorat",
+    "source",
+    "date_verification",
+    "sources",
+    "historique"
+   ],
+   "title": "Fiche",
+   "type": "object"
+  },
+  "PersonneMorale": {
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "pattern": "^TN-FINESS-(EG|EJ|SI|UN)-[0-9a-f]{32}$",
+     "title": "Id",
+     "type": "string"
+    },
+    "nom": {
+     "title": "Nom",
+     "type": "string"
+    },
+    "legal_status": {
+     "enum": [
+      "EPS",
+      "EPA",
+      "prive",
+      "autre"
+     ],
+     "title": "Legal Status",
+     "type": "string"
+    },
+    "convention_cnam": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Convention Cnam"
+    },
+    "texte_creation": {
+     "title": "Texte Creation",
+     "type": "string"
+    },
+    "source_url": {
+     "title": "Source Url",
+     "type": "string"
+    },
+    "date_verification": {
+     "format": "date",
+     "title": "Date Verification",
+     "type": "string"
+    },
+    "debut": {
+     "anyOf": [
+      {
+       "format": "date",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Debut"
+    },
+    "fin": {
+     "anyOf": [
+      {
+       "format": "date",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Fin"
+    }
+   },
+   "required": [
+    "id",
+    "nom",
+    "legal_status",
+    "texte_creation",
+    "source_url",
+    "date_verification"
+   ],
+   "title": "PersonneMorale",
+   "type": "object"
+  },
+  "Site": {
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "pattern": "^TN-FINESS-(EG|EJ|SI|UN)-[0-9a-f]{32}$",
+     "title": "Id",
+     "type": "string"
+    },
+    "longitude": {
+     "maximum": 180,
+     "minimum": -180,
+     "title": "Longitude",
+     "type": "number"
+    },
+    "latitude": {
+     "maximum": 90,
+     "minimum": -90,
+     "title": "Latitude",
+     "type": "number"
+    },
+    "osm": {
+     "title": "Osm",
+     "type": "string"
+    },
+    "nom_osm": {
+     "title": "Nom Osm",
+     "type": "string"
+    },
+    "nom_ar_osm": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Nom Ar Osm"
+    },
+    "date_objet": {
+     "format": "date",
+     "title": "Date Objet",
+     "type": "string"
+    },
+    "methode": {
+     "enum": [
+      "noeud",
+      "point_interieur"
+     ],
+     "title": "Methode",
+     "type": "string"
+    },
+    "source_url": {
+     "title": "Source Url",
+     "type": "string"
+    },
+    "attribution": {
+     "default": "© contributeurs OpenStreetMap · ODbL 1.0",
+     "title": "Attribution",
+     "type": "string"
+    },
+    "precision": {
+     "default": "Position indicative, entrée non vérifiée",
+     "title": "Precision",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "longitude",
+    "latitude",
+    "osm",
+    "nom_osm",
+    "nom_ar_osm",
+    "date_objet",
+    "methode",
+    "source_url"
+   ],
+   "title": "Site",
+   "type": "object"
+  }
+ },
+ "items": {
+  "$ref": "#/$defs/Fiche"
+ },
+ "type": "array",
+ "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

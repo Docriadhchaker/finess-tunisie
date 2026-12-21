@@ -1,0 +1,119 @@
+[
+ {
+  "tn_finess_id": "TN-FINESS-UN-cda79e33e7ec4b05983c8302df37a85a",
+  "id": "TN-FINESS-UN-cda79e33e7ec4b05983c8302df37a85a",
+  "reference": "WEB-HR-31-003",
+  "perimetre": "unite",
+  "nom_fr": "Centre de maternité de Béja",
+  "nom_ar": null,
+  "alias": [],
+  "categorie": "UNITE",
+  "categorie_source": "HR",
+  "facility_type": "UNITE",
+  "care_level": null,
+  "niveau_csb": null,
+  "legal_status": null,
+  "university_status": null,
+  "statut": "inconnu",
+  "code_gouv_sante": "31",
+  "gouvernorat": "BEJA",
+  "delegation": null,
+  "localite": null,
+  "code_postal": null,
+  "adresse": null,
+  "code_source": null,
+  "source": "annuaire_ms",
+  "date_ressource": null,
+  "date_verification": "2026-12-21",
+  "rangs": [],
+  "sources": [
+   "https://santetunisie.rns.tn/fr/component/hopitauxregionaux/?idg=31&start=0",
+   "https://santetunisie.rns.tn/fr/component/hopitauxregionaux/?idg=100&start=15",
+   "https://jort.tn/view/journal-officiel/fr/2024/146/arrete-2024-12-03-ministere-economie/"
+  ],
+  "historique": [
+   {
+    "dimension": "categorie",
+    "valeur": "HR",
+    "source_url": "https://santetunisie.rns.tn/fr/component/hopitauxregionaux/?idg=31&start=0",
+    "date_document": null,
+    "debut_effet": null,
+    "fin_effet": null,
+    "date_verification": "2026-12-21"
+   },
+   {
+    "dimension": "rattachement",
+    "valeur": "WEB-HR-31-001",
+    "source_url": "https://jort.tn/view/journal-officiel/fr/2024/146/arrete-2024-12-03-ministere-economie/",
+    "date_document": null,
+    "debut_effet": null,
+    "fin_effet": null,
+    "date_verification": "2026-12-21"
+   }
+  ],
+  "alertes": [
+   "rattachement_documentaire"
+  ],
+  "entite_juridique": null,
+  "rattachement_id": "TN-FINESS-EG-a079e6e7fc00402997bac93da584f37f",
+  "sites": []
+ },
+ {
+  "tn_finess_id": "TN-FINESS-UN-7cd8f8a6c0a247d99bb6acfbd1c68e4f",
+  "id": "TN-FINESS-UN-7cd8f8a6c0a247d99bb6acfbd1c68e4f",
+  "reference": "WEB-HR-41-002",
+  "perimetre": "unite",
+  "nom_fr": "Unité chirurgicale des Aghlabites",
+  "nom_ar": null,
+  "alias": [],
+  "categorie": "UNITE",
+  "categorie_source": "HR",
+  "facility_type": "UNITE",
+  "care_level": null,
+  "niveau_csb": null,
+  "legal_status": null,
+  "university_status": null,
+  "statut": "inconnu",
+  "code_gouv_sante": "41",
+  "gouvernorat": "KAIROUAN",
+  "delegation": null,
+  "localite": null,
+  "code_postal": null,
+  "adresse": null,
+  "code_source": null,
+  "source": "annuaire_ms",
+  "date_ressource": null,
+  "date_verification": "2026-12-21",
+  "rangs": [],
+  "sources": [
+   "https://santetunisie.rns.tn/fr/component/hopitauxregionaux/?idg=41&start=0",
+   "https://santetunisie.rns.tn/fr/component/hopitauxregionaux/?idg=100&start=15",
+   "https://www.marchespublics.gov.tn/fr/appels-doffres/Tender-104983",
+   "https://www.mehat.gov.tn/wp-content/uploads/2024/02/AtlasKairouanFrv2.pdf#page=65"
+  ],
+  "historique": [
+   {
+    "dimension": "categorie",
+    "valeur": "HR",
+    "source_url": "https://santetunisie.rns.tn/fr/component/hopitauxregionaux/?idg=41&start=0",
+    "date_document": null,
+    "debut_effet": null,
+    "fin_effet": null,
+    "date_verification": "2026-12-21"
+   },
+   {
+    "dimension": "rattachement",
+    "valeur": "WEB-HR-41-001",
+    "source_url": "https://www.marchespublics.gov.tn/fr/appels-doffres/Tender-104983",
+    "date_document": null,
+    "debut_effet": null,
+    "fin_effet": null,
+    "date_verification": "2026-12-21"
+   }
+  ],
+  "alertes": [],
+  "entite_juridique": null,
+  "rattachement_id": "TN-FINESS-EG-093a594d8c9e454e86a55ad7c77aaeed",
+  "sites": []
+ }
+]

@@ -1,0 +1,219 @@
+﻿reference_a;reference_b;nom_a;nom_b;score_nom;distance_m;score_confiance;alertes;decision
+CSB-1256;EPS-0003;CSB AZIZA OTHMANA;Hôpital Aziza Othmana;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-1097;CSB-1103;CSB EZZOUHOUR;EZZOUHOUR;100;;80;types_distincts;a_verifier
+EPS-0002;EPS-0007;Hôpital d’enfants Béchir Hamza de Tunis;Institut Hédi Raïs d’ophtalmologie de Tunis;53;68.991;51;gouvernorat_seul|coimplantation_possible;a_verifier
+EPS-0002;EPS-0009;Hôpital d’enfants Béchir Hamza de Tunis;Institut Salah Azaïez;44;96.452;39;gouvernorat_seul|coimplantation_possible;a_verifier
+CSB-0602;HC-0056;CSB ETTADHAMEN;HOPITAL ETTADHAMEN;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-0223;WEB-HR-13-001;CSB BEN AROUS;Hôpital régional de Ben Arous;100;3749.126;75;gouvernorat_seul|types_distincts|ecart_geo;a_verifier
+CSB-0427;CSB-0429;CSB RADES;RADES;100;;80;types_distincts;a_verifier
+CSB-0384;CSB-0385;CSB MANOUBA;MANOUBA;100;;80;types_distincts;a_verifier
+CSB-0826;CSB-1320;CSB BOUARGOUB;BOUARGOUB;100;;80;types_distincts;a_verifier
+CSB-1315;WEB-HR-21-003;CSB MENZEL TEMIME;Hôpital régional de Menzel Temime;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-1319;CSB-0838;EL HAOUARIA;EL HAOUARIA;100;;80;types_distincts;a_verifier
+HC-0086;CSB-1159;HOPITAL DE BENI KHALLED;BENI KHALLED;100;;75;gouvernorat_seul|types_distincts;a_verifier
+HC-0032;CSB-0998;HOPITAL DE GROMBALIA;GROMBALIA;100;;75;gouvernorat_seul|types_distincts;a_verifier
+HC-0089;CSB-1160;HOPITAL DE KELIBIA;KELIBIA;100;;75;gouvernorat_seul|types_distincts;a_verifier
+HC-0033;CSB-1321;HOPITAL DE KORBA;KORBA;100;;75;gouvernorat_seul|types_distincts;a_verifier
+HC-0006;CSB-0839;HOPITAL DE SOLIMAN;SOLIMAN;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-1107;HC-0059;NADHOUR;HOPITAL ENNADHOUR;88;;67;gouvernorat_seul|types_distincts;a_verifier
+CSB-1107;CSB-1271;NADHOUR;NADHOUR;100;;80;types_distincts;a_verifier
+CSB-0948;WEB-HR-22-001;ZAGHOUAN;Hôpital régional de Zaghouan;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-0948;CSB-1109;ZAGHOUAN;ZAGHOUAN;100;;80;types_distincts;a_verifier
+HC-0058;CSB-1432;HOPITAL DU FAHS;FAHS;100;;75;gouvernorat_seul|types_distincts;a_verifier
+HC-0059;CSB-1271;HOPITAL ENNADHOUR;NADHOUR;88;;67;gouvernorat_seul|types_distincts;a_verifier
+WEB-HR-22-001;CSB-1109;Hôpital régional de Zaghouan;ZAGHOUAN;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-1274;CSB-1111;S SOINS SOUAR;S SOINS SOUGLAS;86;;71;;a_verifier
+CSB-0634;HC-0085;CSB EL ALIA;HOPITAL EL ALIA;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-0634;CSB-0643;CSB EL ALIA;EL ALIA;100;;80;types_distincts;a_verifier
+CSB-0635;CSB-0041;CSB GHAR EL MELH;GHAR EL MELH;100;;80;types_distincts;a_verifier
+CSB-0436;MS-23-JOUMINE;CSB JOUMINE;Hôpital de Joumine;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-0637;HC-0057;CSB MATEUR;HOPITAL DE MATEUR;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-0637;CSB-0042;CSB MATEUR;MATEUR;100;;80;types_distincts;a_verifier
+CSB-0238;CSB-0444;CSB MENZEL JEMIL;MENZEL JEMIL;100;;80;types_distincts;a_verifier
+CSB-0037;CSB-0644;CSB RAS-JEBEL;RAS JEBEL;100;;80;types_distincts;a_verifier
+CSB-0440;HC-0002;CSB SEJNANE;HOPITAL DE SEJNANE;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-0440;CSB-0043;CSB SEJNANE;SEJNANE;100;;80;types_distincts;a_verifier
+HC-0057;CSB-0042;HOPITAL DE MATEUR;MATEUR;100;;75;gouvernorat_seul|types_distincts;a_verifier
+HC-0002;CSB-0043;HOPITAL DE SEJNANE;SEJNANE;100;;75;gouvernorat_seul|types_distincts;a_verifier
+HC-0085;CSB-0643;HOPITAL EL ALIA;EL ALIA;100;;75;gouvernorat_seul|types_distincts;a_verifier
+WEB-HR-23-001;CSB-0243;Hôpital régional de Menzel Bourguiba;MENZEL BOURGUIBA;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-0207;HC-0031;CSB TESTOUR;HOPITAL DE TESTOUR;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-0207;CSB-0020;CSB TESTOUR;TESTOUR;100;;80;types_distincts;a_verifier
+CSB-0612;HC-0004;GOUBELLAT;HOPITAL DE GUEBELLAT;89;;68;gouvernorat_seul|types_distincts;a_verifier
+CSB-0612;CSB-0219;GOUBELLAT;GOUBELLAT;100;;80;types_distincts;a_verifier
+CSB-0416;HC-0088;NEFZA;HOPITAL DE NEFZA;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-0416;CSB-0621;NEFZA;NEFZA;100;;80;types_distincts;a_verifier
+HC-0004;CSB-0219;HOPITAL DE GUEBELLAT;GOUBELLAT;89;;68;gouvernorat_seul|types_distincts;a_verifier
+HC-0088;CSB-0621;HOPITAL DE NEFZA;NEFZA;100;;75;gouvernorat_seul|types_distincts;a_verifier
+HC-0061;CSB-0019;HOPITAL DE TEBOURSOUK;TEBOURSOUK;100;;75;gouvernorat_seul|types_distincts;a_verifier
+HC-0031;CSB-0020;HOPITAL DE TESTOUR;TESTOUR;100;;75;gouvernorat_seul|types_distincts;a_verifier
+WEB-HR-31-001;CSB-0018;Hôpital régional de Béja;BEJA;100;;75;gouvernorat_seul|types_distincts;a_verifier
+WEB-HR-31-002;CSB-0420;Hôpital régional de Medjez el-Bab;MEDJEZ EL BAB;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-0078;CSB-0494;CSB BENI MTIR;BENI MTIR;100;;80;types_distincts;a_verifier
+CSB-0682;HC-0003;CSB FERNANA;HOPITAL DE FERNANA;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-0080;HC-0087;CSB GHARDIMAOU;HOPITAL DE GHARDIMAOU;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-0080;CSB-0092;CSB GHARDIMAOU;GHARDIMAOU;100;;80;types_distincts;a_verifier
+CSB-0284;HC-0060;CSB TABARKA;Hôpital régional de Tabarka;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-0284;CSB-0495;CSB TABARKA;TABARKA;100;;80;types_distincts;a_verifier
+HC-0001;CSB-0493;HOPITAL DE AIN DRAHAM;AIN DRAHIM;90;;68;gouvernorat_seul|types_distincts;a_verifier
+HC-0029;CSB-0694;HOPITAL DE BOU SALEM;BOUSALEM;94;;71;gouvernorat_seul|types_distincts;a_verifier
+HC-0087;CSB-0092;HOPITAL DE GHARDIMAOU;GHARDIMAOU;100;;75;gouvernorat_seul|types_distincts;a_verifier
+WEB-HR-32-001;CSB-0293;Hôpital régional de Jendouba;JENDOUBA;100;;75;gouvernorat_seul|types_distincts;a_verifier
+HC-0060;CSB-0495;Hôpital régional de Tabarka;TABARKA;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-0546;HC-0063;CSB DAHMANI;HOPITAL DE DAHMANI;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-0145;HC-0034;CSB EL KSOUR;HOPITAL D'EL KSOUR;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-0148;CSB-0354;CSB KALAAT ESSENAM;KALAAT ESSENAN;93;;75;types_distincts;a_verifier
+CSB-0350;CSB-0354;CSB KALAAT SENAN;KALAAT ESSENAN;92;;75;types_distincts;a_verifier
+CSB-0150;HC-0102;CSB NEBEUR;HOPITAL DE NEBER;91;;69;gouvernorat_seul|types_distincts;a_verifier
+HC-0102;CSB-0756;HOPITAL DE NEBER;NEBEIR;91;;69;gouvernorat_seul|types_distincts;a_verifier
+HC-0007;CSB-0153;HOPITAL DE SAKIET SIDI YOUSSEF;SAKIET SIDI YOUSSEF;100;;75;gouvernorat_seul|types_distincts;a_verifier
+HC-0008;CSB-0154;HOPITAL DE TAJEROUINE;TAJEROUINE;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-0761;CSB-0159;S SOINS SIDI KHIAR 1;S SOINS SIDI KHIAR 2;95;;77;;a_verifier
+CSB-0887;HC-0009;CSB GAAFOUR;HOPITAL DE GAAFOUR;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-0887;CSB-1380;CSB GAAFOUR;GAAFOUR;100;;80;types_distincts;a_verifier
+CSB-1051;HC-0065;CSB KESRA;HOPITAL DE KESRA;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-0892;HC-0010;CSB ROUHIA;HOPITAL DE ROUHIA;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-1053;HC-0010;CSB ROUHIA;HOPITAL DE ROUHIA;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-1054;WEB-HR-34-001;CSB SILIANA;Hôpital régional de Siliana;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-1054;CSB-1059;CSB SILIANA;SILIANA;100;;80;types_distincts;a_verifier
+HC-0064;CSB-0896;HOPITAL DE BOUARADA;BOUARADA;100;;75;gouvernorat_seul|types_distincts;a_verifier
+HC-0009;CSB-1380;HOPITAL DE GAAFOUR;GAAFOUR;100;;75;gouvernorat_seul|types_distincts;a_verifier
+HC-0036;CSB-1221;HOPITAL DE MAKTHAR;MOKTHAR;86;;66;gouvernorat_seul|types_distincts;a_verifier
+WEB-HR-34-001;CSB-1059;Hôpital régional de Siliana;SILIANA;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-0704;MS-41-CHRARDA;CHRADA;Hôpital de Chrarda;92;;70;gouvernorat_seul|types_distincts;a_verifier
+CSB-0298;CSB-0313;CSB KHEBLIA SUD;KHEBLIA SUD;100;;80;types_distincts;a_verifier
+CSB-0300;HC-0038;CSB SBIKHA;HOPITAL DE SBIKHA;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-0300;CSB-0113;CSB SBIKHA;SBIKHA;100;;80;types_distincts;a_verifier
+CSB-0504;HC-0066;EL ALA;HOPITAL D'EL ALA;100;;75;gouvernorat_seul|types_distincts;a_verifier
+HC-0093;CSB-0512;HOPITAL DE BOUHAJLA;BOUHAJLA;100;;75;gouvernorat_seul|types_distincts;a_verifier
+HC-0037;CSB-0713;HOPITAL DE HAFFOUZ;HAFFOUZ;100;;75;gouvernorat_seul|types_distincts;a_verifier
+HC-0095;CSB-0714;HOPITAL DE NASRALLAH;NASRALLAH;100;;75;gouvernorat_seul|types_distincts;a_verifier
+HC-0038;CSB-0113;HOPITAL DE SBIKHA;SBIKHA;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-0727;HC-0096;CSB SBEITLA;HOPITAL DE SBEITLA;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-0727;CSB-0532;CSB SBEITLA;SBEITLA;100;;80;types_distincts;a_verifier
+CSB-0126;HC-0068;CSB SBIBA;HOPITAL DE SBIBA;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-0126;CSB-0732;CSB SBIBA;SBIBA;100;;80;types_distincts;a_verifier
+CSB-0728;HC-0069;CSB THALA;HOPITAL DE THALA;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-0728;CSB-0130;CSB THALA;THALA;100;;80;types_distincts;a_verifier
+CSB-0128;HC-0012;FERIANA;HOPITAL DE FERIANA;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-0531;HC-0075;MAGEL BEL ABBES;HOPITAL DE MAJEL BELABBES;90;;68;gouvernorat_seul|types_distincts;a_verifier
+HC-0096;CSB-0532;HOPITAL DE SBEITLA;SBEITLA;100;;75;gouvernorat_seul|types_distincts;a_verifier
+HC-0068;CSB-0732;HOPITAL DE SBIBA;SBIBA;100;;75;gouvernorat_seul|types_distincts;a_verifier
+HC-0069;CSB-0130;HOPITAL DE THALA;THALA;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-1356;HC-0107;BIR EL HFAY;HOPITAL DE BIR EL HAFEY;87;;67;gouvernorat_seul|types_distincts;a_verifier
+CSB-1198;CSB-1035;ENNOUR EST;ENNOUR OUEST;91;;74;;a_verifier
+CSB-1362;CSB-1203;OM LAADHAM II;OMLAADHAM I;92;;75;;a_verifier
+CSB-1042;HC-0023;REGUEB;HOPITAL DE REGUEB;100;;75;gouvernorat_seul|types_distincts;a_verifier
+HC-0024;CSB-1044;HOPITAL DE MAZZOUNA;MEZZOUNA;88;;67;gouvernorat_seul|types_distincts;a_verifier
+HC-0079;CSB-1367;HOPITAL DE OULED HAFFOUZ;OULED HAFFOUZ;100;;75;gouvernorat_seul|types_distincts;a_verifier
+WEB-HR-43-001;CSB-1208;Hôpital régional de Sidi Bouzid;SIDI BOUZID;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-0902;HC-0014;CSB BOUFICHA;HOPITAL DE BOUFICHA;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-1064;CSB-0915;CSB ENFIDHA;ENFIDHA;100;;80;types_distincts;a_verifier
+CSB-0904;CSB-1238;CSB HAMMAM SOUSSE;HAMMAM SOUSSE;100;;80;types_distincts;a_verifier
+CSB-1388;CSB-1239;CSB KALAA KEBIRA;KALAA KEBIRA;100;;80;types_distincts;a_verifier
+CSB-1388;HC-0070;CSB KALAA KEBIRA;HOPITAL KALAA KEBIRA;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-1228;HC-0054;CSB KALAA SGHIRA;HOPITAL DE KALAA SGHIRA;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-1076;HC-0040;SIDI BOU ALI;HOPITAL DE SIDI BOUALI;96;;72;gouvernorat_seul|types_distincts;a_verifier
+WEB-HR-51-001;CSB-1077;Hôpital régional de M’saken;MSAKEN;92;;70;gouvernorat_seul|types_distincts;a_verifier
+CSB-1239;HC-0070;KALAA KEBIRA;HOPITAL KALAA KEBIRA;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-1290;HC-0046;BEMBLA;HOPITAL DE BEMBLA;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-1290;CSB-1303;BEMBLA;BEMBLA;100;;80;types_distincts;a_verifier
+CSB-0966;CSB-0821;BENI HASSEN;BENI HASSEN;100;;80;types_distincts;a_verifier
+CSB-0967;HC-0071;BOUHAJAR;HOPITAL DE BOUHJAR;93;;70;gouvernorat_seul|types_distincts;a_verifier
+CSB-0969;CSB-0979;JAMMEL;JAMMEL;100;;80;types_distincts;a_verifier
+CSB-1294;HC-0042;KSIBET MEDIOUNI;HOPITAL DE KSIBET EL MEDIOUNI;91;;69;gouvernorat_seul|types_distincts;a_verifier
+CSB-1294;CSB-1141;KSIBET MEDIOUNI;KSIBET MEDIOUNI;100;;80;types_distincts;a_verifier
+CSB-1136;CSB-1298;N°II;N°III;89;;73;;a_verifier
+CSB-0816;HC-0015;OUARDANINE;HOPITAL DE OUARDANINE;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-0816;CSB-0980;OUARDANINE;OUARDANINE;100;;80;types_distincts;a_verifier
+CSB-1299;HC-0099;SAHLINE;HOPITAL DE SAHLINE;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-0978;HC-0043;ZERAMDINE;HOPITAL DE ZERAMDINE;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-0978;CSB-1305;ZERAMDINE;ZERAMDINE;100;;80;types_distincts;a_verifier
+HC-0098;CSB-1140;HOPITAL BEKALTA;BEKALTA;100;;75;gouvernorat_seul|types_distincts;a_verifier
+HC-0046;CSB-1303;HOPITAL DE BEMBLA;BEMBLA;100;;75;gouvernorat_seul|types_distincts;a_verifier
+HC-0042;CSB-1141;HOPITAL DE KSIBET EL MEDIOUNI;KSIBET MEDIOUNI;91;;69;gouvernorat_seul|types_distincts;a_verifier
+HC-0015;CSB-0980;HOPITAL DE OUARDANINE;OUARDANINE;100;;75;gouvernorat_seul|types_distincts;a_verifier
+HC-0043;CSB-1305;HOPITAL DE ZERAMDINE;ZERAMDINE;100;;75;gouvernorat_seul|types_distincts;a_verifier
+HC-0072;CSB-1142;HOPITAL TEBOULBA;TEBOULBA;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-0364;HC-0073;CSB EL JEM;HOPITAL DE D'EL JEM;86;;66;gouvernorat_seul|types_distincts;a_verifier
+CSB-0364;CSB-0375;CSB EL JEM;EL JEM;100;;80;types_distincts;a_verifier
+CSB-0568;CSB-0778;CSB MAHDIA;MAHDIA;100;;80;types_distincts;a_verifier
+CSB-0569;CSB-0167;CSB OULED ABDALLAH;CSB OULED JABALLAH;93;;75;;a_verifier
+CSB-0771;HC-0074;CSB SIDI ALOUANE;HOPITAL DE SIDI ALOUANE;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-0170;HC-0045;CSB SOUASSI;HOPITAL DE SOUASSI;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-0170;CSB-0175;CSB SOUASSI;SOUASSI;100;;80;types_distincts;a_verifier
+HC-0016;CSB-0174;HOPITAL DE CHEBBA;CHEBBA;100;;75;gouvernorat_seul|types_distincts;a_verifier
+HC-0073;CSB-0375;HOPITAL DE D'EL JEM;EL JEM;86;;66;gouvernorat_seul|types_distincts;a_verifier
+HC-0017;CSB-0577;HOPITAL DE KSOUR ESSAF;KSOUR ESSAF;100;;75;gouvernorat_seul|types_distincts;a_verifier
+HC-0045;CSB-0175;HOPITAL DE SOUASSI;SOUASSI;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-0779;CSB-0177;S SOINS CHAHDA EST;S SOINS CHAHDA SUD;89;;73;;a_verifier
+CSB-0849;EPS-0006;CSB HEDI CHAKER;Hôpital Hédi Chaker;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-0850;WEB-HR-61-003;CSB MAHRES;Hôpital régional de Mahrès;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-0850;CSB-1354;CSB MAHRES;MAHRES;100;;80;types_distincts;a_verifier
+CSB-1024;WEB-HR-61-002;JEBENIANA;Hôpital régional de Jebiniana;89;;68;gouvernorat_seul|types_distincts;a_verifier
+CSB-1024;CSB-0870;JEBENIANA;JEBENIANA;100;;80;types_distincts;a_verifier
+CSB-1026;CSB-1193;MENZEL CHAKER;MENZEL CHAKER;100;;80;types_distincts;a_verifier
+WEB-HR-61-002;CSB-0870;Hôpital régional de Jebiniana;JEBENIANA;89;;68;gouvernorat_seul|types_distincts;a_verifier
+WEB-HR-61-003;CSB-1354;Hôpital régional de Mahrès;MAHRES;100;;75;gouvernorat_seul|types_distincts;a_verifier
+HC-0047;CSB-0275;HOPITAL DE EL GUETAR;EL GUETTAR;95;;72;gouvernorat_seul|types_distincts;a_verifier
+HC-0021;CSB-0477;HOPITAL DE M’DHILLA;MDHILLA;93;;70;gouvernorat_seul|types_distincts;a_verifier
+WEB-HR-71-002;CSB-0678;Hôpital régional de Métlaoui;METLAOUI;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-1249;HC-0022;CSB DGACHE;HOPITAL DE DEGACHE;92;;70;gouvernorat_seul|types_distincts;a_verifier
+CSB-1249;CSB-1253;CSB DGACHE;DGACHE;100;;80;types_distincts;a_verifier
+CSB-1411;CSB-1091;CSB ESSOUNNI;ESSOUNNI;100;;80;types_distincts;a_verifier
+CSB-1413;HC-0078;CSB TAMAGHZA;HOPITAL DE TAMEGHZA;88;;67;gouvernorat_seul|types_distincts;a_verifier
+HC-0022;CSB-1253;HOPITAL DE DEGACHE;DGACHE;92;;70;gouvernorat_seul|types_distincts;a_verifier
+HC-0048;CSB-1092;Hôpital régional de Nefta;NEFTA;100;;75;gouvernorat_seul|types_distincts;a_verifier
+WEB-HR-72-001;CSB-0931;Hôpital régional de Tozeur;TOZEUR;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-1415;CSB-1414;S SOINS TYPE 1 FRID;S SOINS TYPE 1 MIDES;87;;72;;a_verifier
+CSB-1414;CSB-1094;S SOINS TYPE 1 MIDES;S SOINS TYPE 1 SONDES;88;;72;;a_verifier
+CSB-0132;CSB-0743;CSB 1 DOUZ;1 DOUZ;100;;80;types_distincts;a_verifier
+CSB-0333;CSB-0141;CSB 2 DOUZ;2 DOUZ;100;;80;types_distincts;a_verifier
+CSB-0135;WEB-HR-73-001;CSB KEBILI;Hôpital régional de Kébili;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-0135;CSB-0142;CSB KEBILI;KEBILI;100;;80;types_distincts;a_verifier
+CSB-0339;HC-0025;CSB SOUK LAHAD;HOPITAL DE SOUK EL AHAD;91;;69;gouvernorat_seul|types_distincts;a_verifier
+CSB-0341;HC-0109;FAOUAR;HOPITAL DE FAOUAR;100;;75;gouvernorat_seul|types_distincts;a_verifier
+WEB-HR-73-001;CSB-0142;Hôpital régional de Kébili;KEBILI;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-0455;HC-0055;EL HAMMA;Hôpital d’El Hamma;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-0455;CSB-0056;EL HAMMA;EL HAMMA;100;;80;types_distincts;a_verifier
+CSB-0456;HC-0051;MARETH;HOPITAL DE MARETH;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-0456;CSB-0257;MARETH;MARETH;100;;80;types_distincts;a_verifier
+CSB-0053;CSB-0258;MATMATA NOUVELLE;MATMATA NOUVELLE;100;;80;types_distincts;a_verifier
+CSB-0255;CSB-0459;METOUIA;METOUIA;100;;80;types_distincts;a_verifier
+CSB-0657;HC-0081;OUEDREF;HOPITAL DE OUEDHREF;93;;70;gouvernorat_seul|types_distincts;a_verifier
+HC-0055;CSB-0056;Hôpital d’El Hamma;EL HAMMA;100;;75;gouvernorat_seul|types_distincts;a_verifier
+HC-0051;CSB-0257;HOPITAL DE MARETH;MARETH;100;;75;gouvernorat_seul|types_distincts;a_verifier
+CSB-0663;CSB-0664;S SOINS TOUJANE;S SOINS TOUNINE;87;;72;;a_verifier
+CSB-0465;CSB-0665;S SOINS ZERKINE II;S SOINS ZERKIRE I;91;;74;;a_verifier
+WEB-HR-82-003;CSB-0400;Hôpital régional de Ben Guerdane;BEN GARDANE;87;;67;gouvernorat_seul|types_distincts;a_verifier
+WEB-HR-82-004;CSB-1283;Hôpital régional de Zarzis;ZARZIS;100;;75;gouvernorat_seul|types_distincts;a_verifier
+HC-0110;CSB-1085;HOPITAL DE GHOMRASSEN;GHOMRASSEN;100;;75;gouvernorat_seul|types_distincts;a_verifier
+WEB-HR-83-001;CSB-0925;Hôpital régional de Tataouine;TATAOUINE;100;;75;gouvernorat_seul|types_distincts;a_verifier
+HC-0070;HC-0097;HOPITAL KALAA KEBIRA;Hôpital Habib Bayar de Kalaâ Kébira;;;;homonymie_locale;observation_isolee_non_fusionnee
+CSB-0941;;DAT EL OMRANE;;;;;nature_a_verifier;attribut_a_confirmer
+CSB-0428;;DAT MEGRINE;;;;;nature_a_verifier;attribut_a_confirmer
+CSB-0832;;CSB MATERNITE SOMAA;;;;;nature_a_verifier;attribut_a_confirmer
+MS-23-JOUMINE;;Hôpital de Joumine;;;;;libelle_budgetaire_regional;attribut_a_confirmer
+CSB-0008;;CONSULTATION EXTERNE BEJA;;;;;nature_a_verifier;attribut_a_confirmer
+JO-2024-233;;Hôpital de Kalet Snen;;;;;libelle_budgetaire_regional;attribut_a_confirmer
+MS-33-SERS;;Hôpital de Sers;;;;;libelle_budgetaire_regional;attribut_a_confirmer
+MS-41-CHRARDA;;Hôpital de Chrarda;;;;;libelle_budgetaire_regional;attribut_a_confirmer
+CSB-0119;;CSB DAT;;;;;nature_a_verifier;attribut_a_confirmer
+HC-0039;;HOPITAL DE FOUSSANA;;;;;sans_adresse;attribut_a_confirmer
+HC-0075;;HOPITAL DE MAJEL BELABBES;;;;;sans_adresse;attribut_a_confirmer
+HC-0014;;HOPITAL DE BOUFICHA;;;;;sans_adresse;attribut_a_confirmer
+CSB-1292;;C2;;;;;nom_court;attribut_a_confirmer
+CSB-0975;;R6;;;;;nom_court;attribut_a_confirmer
+HC-0019;;HOPITAL DE BOUMERDES;;;;;sans_adresse;attribut_a_confirmer
+HC-0103;;HOPITAL DE BIR ALI BEN KHLIFA;;;;;sans_adresse;attribut_a_confirmer
+JO-2024-232;;Hôpital de Hencha;;;;;libelle_budgetaire_regional;attribut_a_confirmer
+HC-0020;;HOPITAL DE SKHIRA;;;;;sans_adresse;attribut_a_confirmer
+HC-0052;;HOPITAL DE DOUZ;;;;;sans_adresse;attribut_a_confirmer
+HC-0109;;HOPITAL DE FAOUAR;;;;;sans_adresse;attribut_a_confirmer
+HC-0025;;HOPITAL DE SOUK EL AHAD;;;;;sans_adresse;attribut_a_confirmer
+HC-0055;;Hôpital d’El Hamma;;;;;classement_divergent;attribut_a_confirmer
+HC-0053;;HOPITAL DE BENI KHEDECHE;;;;;sans_adresse;attribut_a_confirmer
+HC-0083;;HOPITAL DE MIDOUN;;;;;sans_adresse;attribut_a_confirmer
+HC-0026;;HOPITAL DE SIDI MAKHLOUF;;;;;sans_adresse;attribut_a_confirmer
+HC-0110;;HOPITAL DE GHOMRASSEN;;;;;sans_adresse;attribut_a_confirmer
+HC-0084;;HOPITAL DE REMADA;;;;;sans_adresse;attribut_a_confirmer

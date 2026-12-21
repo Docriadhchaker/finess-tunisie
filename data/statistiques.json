@@ -1,0 +1,288 @@
+{
+ "source": {
+  "titre": "Infrastructure de santé publique",
+  "producteur": "Ministère de la Santé",
+  "diffuseur": "Institut national de la statistique de Tunisie",
+  "url": "https://www.ins.tn/statistiques/122",
+  "modification": "2026-02-11",
+  "collecte_utc": "2026-12-21T21:18:34.539305+00:00",
+  "licence": "Conditions de réutilisation INS",
+  "conditions": "https://ins.tn/conditions-utilisation",
+  "sha256": "f99f77b3b4789cbcf4316a1d4b73270ea605259504a99b5a9057b8962de890fe",
+  "controle": "45 cellules concordantes sur 45 entre le CSV et le tableau de l’INS"
+ },
+ "niveau": "Tunisie",
+ "unite": "nombre",
+ "data": [
+  {
+   "annee": 2016,
+   "categorie": "HG",
+   "libelle": "Hôpitaux généraux",
+   "nombre": 24
+  },
+  {
+   "annee": 2016,
+   "categorie": "IS",
+   "libelle": "Instituts, centres et Hôpitaux spécialisés",
+   "nombre": 12
+  },
+  {
+   "annee": 2016,
+   "categorie": "HR",
+   "libelle": "Hôpitaux régionaux",
+   "nombre": 32
+  },
+  {
+   "annee": 2016,
+   "categorie": "HC",
+   "libelle": "Hôpitaux de circonscription",
+   "nombre": 108
+  },
+  {
+   "annee": 2016,
+   "categorie": "CSB",
+   "libelle": "Centres de santé de base",
+   "nombre": 2135
+  },
+  {
+   "annee": 2017,
+   "categorie": "HG",
+   "libelle": "Hôpitaux généraux",
+   "nombre": 24
+  },
+  {
+   "annee": 2017,
+   "categorie": "IS",
+   "libelle": "Instituts, centres et Hôpitaux spécialisés",
+   "nombre": 12
+  },
+  {
+   "annee": 2017,
+   "categorie": "HR",
+   "libelle": "Hôpitaux régionaux",
+   "nombre": 35
+  },
+  {
+   "annee": 2017,
+   "categorie": "HC",
+   "libelle": "Hôpitaux de circonscription",
+   "nombre": 108
+  },
+  {
+   "annee": 2017,
+   "categorie": "CSB",
+   "libelle": "Centres de santé de base",
+   "nombre": 2157
+  },
+  {
+   "annee": 2018,
+   "categorie": "HG",
+   "libelle": "Hôpitaux généraux",
+   "nombre": 24
+  },
+  {
+   "annee": 2018,
+   "categorie": "IS",
+   "libelle": "Instituts, centres et Hôpitaux spécialisés",
+   "nombre": 12
+  },
+  {
+   "annee": 2018,
+   "categorie": "HR",
+   "libelle": "Hôpitaux régionaux",
+   "nombre": 35
+  },
+  {
+   "annee": 2018,
+   "categorie": "HC",
+   "libelle": "Hôpitaux de circonscription",
+   "nombre": 110
+  },
+  {
+   "annee": 2018,
+   "categorie": "CSB",
+   "libelle": "Centres de santé de base",
+   "nombre": 2161
+  },
+  {
+   "annee": 2019,
+   "categorie": "HG",
+   "libelle": "Hôpitaux généraux",
+   "nombre": 24
+  },
+  {
+   "annee": 2019,
+   "categorie": "IS",
+   "libelle": "Instituts, centres et Hôpitaux spécialisés",
+   "nombre": 13
+  },
+  {
+   "annee": 2019,
+   "categorie": "HR",
+   "libelle": "Hôpitaux régionaux",
+   "nombre": 35
+  },
+  {
+   "annee": 2019,
+   "categorie": "HC",
+   "libelle": "Hôpitaux de circonscription",
+   "nombre": 110
+  },
+  {
+   "annee": 2019,
+   "categorie": "CSB",
+   "libelle": "Centres de santé de base",
+   "nombre": 2176
+  },
+  {
+   "annee": 2020,
+   "categorie": "HG",
+   "libelle": "Hôpitaux généraux",
+   "nombre": 24
+  },
+  {
+   "annee": 2020,
+   "categorie": "IS",
+   "libelle": "Instituts, centres et Hôpitaux spécialisés",
+   "nombre": 13
+  },
+  {
+   "annee": 2020,
+   "categorie": "HR",
+   "libelle": "Hôpitaux régionaux",
+   "nombre": 35
+  },
+  {
+   "annee": 2020,
+   "categorie": "HC",
+   "libelle": "Hôpitaux de circonscription",
+   "nombre": 110
+  },
+  {
+   "annee": 2020,
+   "categorie": "CSB",
+   "libelle": "Centres de santé de base",
+   "nombre": 2113
+  },
+  {
+   "annee": 2021,
+   "categorie": "HG",
+   "libelle": "Hôpitaux généraux",
+   "nombre": 24
+  },
+  {
+   "annee": 2021,
+   "categorie": "IS",
+   "libelle": "Instituts, centres et Hôpitaux spécialisés",
+   "nombre": 13
+  },
+  {
+   "annee": 2021,
+   "categorie": "HR",
+   "libelle": "Hôpitaux régionaux",
+   "nombre": 35
+  },
+  {
+   "annee": 2021,
+   "categorie": "HC",
+   "libelle": "Hôpitaux de circonscription",
+   "nombre": 110
+  },
+  {
+   "annee": 2021,
+   "categorie": "CSB",
+   "libelle": "Centres de santé de base",
+   "nombre": 2105
+  },
+  {
+   "annee": 2022,
+   "categorie": "HG",
+   "libelle": "Hôpitaux généraux",
+   "nombre": 24
+  },
+  {
+   "annee": 2022,
+   "categorie": "IS",
+   "libelle": "Instituts, centres et Hôpitaux spécialisés",
+   "nombre": 13
+  },
+  {
+   "annee": 2022,
+   "categorie": "HR",
+   "libelle": "Hôpitaux régionaux",
+   "nombre": 35
+  },
+  {
+   "annee": 2022,
+   "categorie": "HC",
+   "libelle": "Hôpitaux de circonscription",
+   "nombre": 110
+  },
+  {
+   "annee": 2022,
+   "categorie": "CSB",
+   "libelle": "Centres de santé de base",
+   "nombre": 2105
+  },
+  {
+   "annee": 2023,
+   "categorie": "HG",
+   "libelle": "Hôpitaux généraux",
+   "nombre": 24
+  },
+  {
+   "annee": 2023,
+   "categorie": "IS",
+   "libelle": "Instituts, centres et Hôpitaux spécialisés",
+   "nombre": 13
+  },
+  {
+   "annee": 2023,
+   "categorie": "HR",
+   "libelle": "Hôpitaux régionaux",
+   "nombre": 35
+  },
+  {
+   "annee": 2023,
+   "categorie": "HC",
+   "libelle": "Hôpitaux de circonscription",
+   "nombre": 110
+  },
+  {
+   "annee": 2023,
+   "categorie": "CSB",
+   "libelle": "Centres de santé de base",
+   "nombre": 2102
+  },
+  {
+   "annee": 2024,
+   "categorie": "HG",
+   "libelle": "Hôpitaux généraux",
+   "nombre": 28
+  },
+  {
+   "annee": 2024,
+   "categorie": "IS",
+   "libelle": "Instituts, centres et Hôpitaux spécialisés",
+   "nombre": 13
+  },
+  {
+   "annee": 2024,
+   "categorie": "HR",
+   "libelle": "Hôpitaux régionaux",
+   "nombre": 31
+  },
+  {
+   "annee": 2024,
+   "categorie": "HC",
+   "libelle": "Hôpitaux de circonscription",
+   "nombre": 112
+  },
+  {
+   "annee": 2024,
+   "categorie": "CSB",
+   "libelle": "Centres de santé de base",
+   "nombre": 2104
+  }
+ ]
+}

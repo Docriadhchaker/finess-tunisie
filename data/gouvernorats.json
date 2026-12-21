@@ -1,0 +1,317 @@
+{
+ "attribution": "Ministère de la Santé de Tunisie · catalogue cc-by et nomenclatures publiques. Réutilisation indépendante. Sources par fiche et /v1/meta.",
+ "data": [
+  {
+   "code_gouv_sante": "11",
+   "nom_fr": "TUNIS",
+   "nom_ar": "تونس",
+   "effectifs": {
+    "CSB": 33,
+    "HC": 0,
+    "HR": 1,
+    "EPS": 12,
+    "PMI": 7,
+    "SALLE": 0
+   }
+  },
+  {
+   "code_gouv_sante": "12",
+   "nom_fr": "ARIANA",
+   "nom_ar": "أريانة",
+   "effectifs": {
+    "CSB": 13,
+    "HC": 1,
+    "HR": 1,
+    "EPS": 1,
+    "PMI": 1,
+    "SALLE": 0
+   }
+  },
+  {
+   "code_gouv_sante": "13",
+   "nom_fr": "BEN AROUS",
+   "nom_ar": "بن عروس",
+   "effectifs": {
+    "CSB": 21,
+    "HC": 0,
+    "HR": 1,
+    "EPS": 1,
+    "PMI": 1,
+    "SALLE": 11
+   }
+  },
+  {
+   "code_gouv_sante": "14",
+   "nom_fr": "MANOUBA",
+   "nom_ar": "منوبة",
+   "effectifs": {
+    "CSB": 40,
+    "HC": 1,
+    "HR": 0,
+    "EPS": 2,
+    "PMI": 1,
+    "SALLE": 0
+   }
+  },
+  {
+   "code_gouv_sante": "21",
+   "nom_fr": "NABEUL",
+   "nom_ar": "نابل",
+   "effectifs": {
+    "CSB": 56,
+    "HC": 8,
+    "HR": 2,
+    "EPS": 1,
+    "PMI": 8,
+    "SALLE": 29
+   }
+  },
+  {
+   "code_gouv_sante": "22",
+   "nom_fr": "ZAGHOUAN",
+   "nom_ar": "زغوان",
+   "effectifs": {
+    "CSB": 19,
+    "HC": 2,
+    "HR": 1,
+    "EPS": 1,
+    "PMI": 3,
+    "SALLE": 16
+   }
+  },
+  {
+   "code_gouv_sante": "23",
+   "nom_fr": "BIZERTE",
+   "nom_ar": "بنزرت",
+   "effectifs": {
+    "CSB": 45,
+    "HC": 5,
+    "HR": 1,
+    "EPS": 1,
+    "PMI": 8,
+    "SALLE": 13
+   }
+  },
+  {
+   "code_gouv_sante": "31",
+   "nom_fr": "BEJA",
+   "nom_ar": "باجة",
+   "effectifs": {
+    "CSB": 60,
+    "HC": 5,
+    "HR": 2,
+    "EPS": 0,
+    "PMI": 6,
+    "SALLE": 8
+   }
+  },
+  {
+   "code_gouv_sante": "32",
+   "nom_fr": "JENDOUBA",
+   "nom_ar": "جندوبة",
+   "effectifs": {
+    "CSB": 58,
+    "HC": 4,
+    "HR": 2,
+    "EPS": 0,
+    "PMI": 6,
+    "SALLE": 12
+   }
+  },
+  {
+   "code_gouv_sante": "33",
+   "nom_fr": "LE KEF",
+   "nom_ar": "الكاف",
+   "effectifs": {
+    "CSB": 44,
+    "HC": 7,
+    "HR": 1,
+    "EPS": 0,
+    "PMI": 5,
+    "SALLE": 23
+   }
+  },
+  {
+   "code_gouv_sante": "34",
+   "nom_fr": "SILIANA",
+   "nom_ar": "سليانة",
+   "effectifs": {
+    "CSB": 43,
+    "HC": 8,
+    "HR": 1,
+    "EPS": 0,
+    "PMI": 4,
+    "SALLE": 8
+   }
+  },
+  {
+   "code_gouv_sante": "41",
+   "nom_fr": "KAIROUAN",
+   "nom_ar": "القيروان",
+   "effectifs": {
+    "CSB": 59,
+    "HC": 9,
+    "HR": 0,
+    "EPS": 1,
+    "PMI": 8,
+    "SALLE": 9
+   }
+  },
+  {
+   "code_gouv_sante": "42",
+   "nom_fr": "KASSERINE",
+   "nom_ar": "القصرين",
+   "effectifs": {
+    "CSB": 60,
+    "HC": 6,
+    "HR": 1,
+    "EPS": 0,
+    "PMI": 3,
+    "SALLE": 4
+   }
+  },
+  {
+   "code_gouv_sante": "43",
+   "nom_fr": "SIDI BOUZID",
+   "nom_ar": "سيدي بوزيد",
+   "effectifs": {
+    "CSB": 48,
+    "HC": 8,
+    "HR": 1,
+    "EPS": 0,
+    "PMI": 4,
+    "SALLE": 7
+   }
+  },
+  {
+   "code_gouv_sante": "51",
+   "nom_fr": "SOUSSE",
+   "nom_ar": "سوسة",
+   "effectifs": {
+    "CSB": 60,
+    "HC": 5,
+    "HR": 1,
+    "EPS": 2,
+    "PMI": 6,
+    "SALLE": 4
+   }
+  },
+  {
+   "code_gouv_sante": "52",
+   "nom_fr": "MONASTIR",
+   "nom_ar": "المنستير",
+   "effectifs": {
+    "CSB": 60,
+    "HC": 9,
+    "HR": 2,
+    "EPS": 2,
+    "PMI": 11,
+    "SALLE": 5
+   }
+  },
+  {
+   "code_gouv_sante": "53",
+   "nom_fr": "MAHDIA",
+   "nom_ar": "المهدية",
+   "effectifs": {
+    "CSB": 55,
+    "HC": 10,
+    "HR": 0,
+    "EPS": 1,
+    "PMI": 5,
+    "SALLE": 20
+   }
+  },
+  {
+   "code_gouv_sante": "61",
+   "nom_fr": "SFAX",
+   "nom_ar": "صفاقس",
+   "effectifs": {
+    "CSB": 94,
+    "HC": 3,
+    "HR": 3,
+    "EPS": 2,
+    "PMI": 4,
+    "SALLE": 3
+   }
+  },
+  {
+   "code_gouv_sante": "71",
+   "nom_fr": "GAFSA",
+   "nom_ar": "قفصة",
+   "effectifs": {
+    "CSB": 45,
+    "HC": 6,
+    "HR": 2,
+    "EPS": 0,
+    "PMI": 5,
+    "SALLE": 3
+   }
+  },
+  {
+   "code_gouv_sante": "72",
+   "nom_fr": "TOZEUR",
+   "nom_ar": "توزر",
+   "effectifs": {
+    "CSB": 18,
+    "HC": 3,
+    "HR": 2,
+    "EPS": 0,
+    "PMI": 4,
+    "SALLE": 7
+   }
+  },
+  {
+   "code_gouv_sante": "73",
+   "nom_fr": "KEBILI",
+   "nom_ar": "قبلي",
+   "effectifs": {
+    "CSB": 38,
+    "HC": 3,
+    "HR": 1,
+    "EPS": 0,
+    "PMI": 3,
+    "SALLE": 1
+   }
+  },
+  {
+   "code_gouv_sante": "81",
+   "nom_fr": "GABES",
+   "nom_ar": "قابس",
+   "effectifs": {
+    "CSB": 40,
+    "HC": 4,
+    "HR": 1,
+    "EPS": 0,
+    "PMI": 4,
+    "SALLE": 25
+   }
+  },
+  {
+   "code_gouv_sante": "82",
+   "nom_fr": "MEDENINE",
+   "nom_ar": "مدنين",
+   "effectifs": {
+    "CSB": 58,
+    "HC": 3,
+    "HR": 3,
+    "EPS": 1,
+    "PMI": 3,
+    "SALLE": 18
+   }
+  },
+  {
+   "code_gouv_sante": "83",
+   "nom_fr": "TATAOUINE",
+   "nom_ar": "تطاوين",
+   "effectifs": {
+    "CSB": 26,
+    "HC": 2,
+    "HR": 1,
+    "EPS": 0,
+    "PMI": 2,
+    "SALLE": 5
+   }
+  }
+ ]
+}

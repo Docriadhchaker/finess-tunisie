@@ -1,0 +1,2417 @@
+{
+ "type": "FeatureCollection",
+ "attribution": "© contributeurs OpenStreetMap · ODbL 1.0",
+ "source": {
+  "titre": "Objets OpenStreetMap en Tunisie · extrait Geofabrik",
+  "producteur": "© les contributeurs d’OpenStreetMap",
+  "licence": "ODbL 1.0",
+  "conditions": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "url": "https://www.openstreetmap.org/copyright",
+  "fichier": "https://download.geofabrik.de/africa/tunisia/tunisia-261220.osm.pbf",
+  "collecte_utc": "2026-12-21T10:54:11.032122+00:00",
+  "sha256_pbf": "e196e0c51d4ce07a3d68897120aa49e55fe829e9aa72e8b4051b579fa59b74e1",
+  "sha256": "02046e99db784b3c49d4023ffdc72912137210ae7ba1be6d259cd36bad735f03",
+  "traitement": "109 objets OSM, nœuds ou points intérieurs. Liens indicatifs aux fiches."
+ },
+ "limites": "Fiches documentaires. Activité, accès et soins non vérifiés. Ne pas utiliser pour une orientation médicale.",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "node/11071410165",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.7113987,
+     36.9497401
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-csb-fd281b2e2ad17c95",
+    "tn_finess_id": "TN-FINESS-EG-e9ed609aecce4e29a235cc5e4a8445aa",
+    "site_id": "TN-FINESS-SI-2ba199ff1d694d01a2d6928e2f32f37a",
+    "nom_osm": "مركز الصحة الاساسية ملولة",
+    "nom_ar_osm": "مركز الصحة الاساسية ملولة",
+    "lien": "https://www.openstreetmap.org/node/11071410165",
+    "date_objet": "2023-07-27",
+    "methode": "noeud",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/3191322586",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.2163059,
+     36.7548429
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-csb-8b9c1df62f808487",
+    "tn_finess_id": "TN-FINESS-EG-5006dedbc6584051b6f5e6c4bc716fa9",
+    "site_id": "TN-FINESS-SI-a3cca28a689a49f1bfbda87207febf2f",
+    "nom_osm": "مستوصف بن عروس",
+    "nom_ar_osm": "مستوصف بن عروس",
+    "lien": "https://www.openstreetmap.org/node/3191322586",
+    "date_objet": "2020-10-22",
+    "methode": "noeud",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/12241588359",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.1399678,
+     36.0759076
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-csb-2a6020f671480d54",
+    "tn_finess_id": "TN-FINESS-EG-66ca39212dca4eefa8fb4256450b6417",
+    "site_id": "TN-FINESS-SI-5f0399f322334eaaaf77a8973be6b05f",
+    "nom_osm": "مستوصف القفي",
+    "nom_ar_osm": "مستوصف القفي",
+    "lien": "https://www.openstreetmap.org/node/12241588359",
+    "date_objet": "2024-10-10",
+    "methode": "noeud",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11070591270",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.8170176,
+     35.1837555
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-csb-b3494b9056b78360",
+    "tn_finess_id": "TN-FINESS-EG-20bcee99121b444fa8c95be670f58fb6",
+    "site_id": "TN-FINESS-SI-15d30dd6817e44c1af4ddfe4fa3c8116",
+    "nom_osm": "مركز الصحة الأساسية الكبارة",
+    "nom_ar_osm": "مركز الصحة الأساسية الكبارة",
+    "lien": "https://www.openstreetmap.org/node/11070591270",
+    "date_objet": "2023-07-27",
+    "methode": "noeud",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/1525168378",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.4396885,
+     35.5659288
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-csb-e334db9cfec32de4",
+    "tn_finess_id": "TN-FINESS-EG-c0d37f2b77a64d04840a783bbaf3c6e7",
+    "site_id": "TN-FINESS-SI-7609fa1e26aa401d8cc535eafe45d80b",
+    "nom_osm": "centre de santé de base Haidra",
+    "nom_ar_osm": null,
+    "lien": "https://www.openstreetmap.org/way/1525168378",
+    "date_objet": "2026-06-01",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11093196521",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.4009348,
+     36.2814903
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-csb-43c663ad0100ab15",
+    "tn_finess_id": "TN-FINESS-EG-e44575cb184a429eab82693376d8fd59",
+    "site_id": "TN-FINESS-SI-ec33100f3cb849218f2b07667a84a453",
+    "nom_osm": "مستوصف واد الزانة",
+    "nom_ar_osm": "مستوصف واد الزانة",
+    "lien": "https://www.openstreetmap.org/node/11093196521",
+    "date_objet": "2023-08-06",
+    "methode": "noeud",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/9843640697",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.7328061,
+     33.6964423
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-csb-fa394a11e5e5e83d",
+    "tn_finess_id": "TN-FINESS-EG-b1be5d9b83e74fd6947477c0f239d956",
+    "site_id": "TN-FINESS-SI-d3d854f8caae407a9ab56450d44e03e8",
+    "nom_osm": "Dispensaire El Jorf",
+    "nom_ar_osm": null,
+    "lien": "https://www.openstreetmap.org/node/9843640697",
+    "date_objet": "2022-06-24",
+    "methode": "noeud",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11069842147",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.7988604,
+     34.3997032
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-csb-20fab10de372b0b8",
+    "tn_finess_id": "TN-FINESS-EG-fd942e334f7b4ba6b16a9c98a4fc01bd",
+    "site_id": "TN-FINESS-SI-03677e1f2c0b4885a644b757cacb33a3",
+    "nom_osm": "مركز الصحة الأساسية بالقصر",
+    "nom_ar_osm": "مركز الصحة الأساسية بالقصر",
+    "lien": "https://www.openstreetmap.org/node/11069842147",
+    "date_objet": "2023-07-26",
+    "methode": "noeud",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11068957195",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.1599566,
+     36.6854
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-csb-f61bd318c64f6b14",
+    "tn_finess_id": "TN-FINESS-EG-72a030c3029b4add874e47169b23bf14",
+    "site_id": "TN-FINESS-SI-f0cd09cb68c14ce489dfc577a3b7880f",
+    "nom_osm": "مركز الصحة الاساسية المحمدية",
+    "nom_ar_osm": "مركز الصحة الاساسية المحمدية",
+    "lien": "https://www.openstreetmap.org/node/11068957195",
+    "date_objet": "2026-05-07",
+    "methode": "noeud",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/790430461",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.9711826,
+     33.5427861
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-csb-0bc2a18f9156a11a",
+    "tn_finess_id": "TN-FINESS-EG-85345b36bdf14b618ff305ef11392cba",
+    "site_id": "TN-FINESS-SI-fc73016707a448d8a2c6930d87fa3833",
+    "nom_osm": "مركز الصحة مطماطة",
+    "nom_ar_osm": "مركز الصحة مطماطة",
+    "lien": "https://www.openstreetmap.org/way/790430461",
+    "date_objet": "2023-07-16",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11073588498",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.826972,
+     36.891296
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-csb-85e270ea6a1a8356",
+    "tn_finess_id": "TN-FINESS-EG-0be2c44346b649f79e4d2b5a891a8988",
+    "site_id": "TN-FINESS-SI-df7467117e5e45daa14f3e5baa212f1a",
+    "nom_osm": "مركز الرعاية الصحية الأساسية بالوراهنية",
+    "nom_ar_osm": "مركز الرعاية الصحية الأساسية بالوراهنية",
+    "lien": "https://www.openstreetmap.org/node/11073588498",
+    "date_objet": "2026-05-29",
+    "methode": "noeud",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11091609148",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.8570311,
+     33.727564
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-csb-241819615e92d588",
+    "tn_finess_id": "TN-FINESS-EG-c5917651ed6a4583962ef1cbf83e466d",
+    "site_id": "TN-FINESS-SI-bc3786f556b14ec6a4c2c29a73684902",
+    "nom_osm": "مركز الصحة الاساسية بقلالة",
+    "nom_ar_osm": "مركز الصحة الاساسية بقلالة",
+    "lien": "https://www.openstreetmap.org/node/11091609148",
+    "date_objet": "2024-06-15",
+    "methode": "noeud",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11078702140",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.8979804,
+     35.6457249
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-csb-677df11852e2ec92",
+    "tn_finess_id": "TN-FINESS-EG-bdbef25868dd4278bc05990d4ab9e606",
+    "site_id": "TN-FINESS-SI-8388bcc9bba5451cb7b92dcaab132ee5",
+    "nom_osm": "مركز الصحة الأساسية الشريف",
+    "nom_ar_osm": "مركز الصحة الأساسية الشريف",
+    "lien": "https://www.openstreetmap.org/node/11078702140",
+    "date_objet": "2023-07-31",
+    "methode": "noeud",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/527653931",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.949052,
+     35.6519291
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-csb-8bf3cd0d8e604ec2",
+    "tn_finess_id": "TN-FINESS-EG-90b5350fc85d458098537ae60a088115",
+    "site_id": "TN-FINESS-SI-5e600636bd934362a263ad4c8aa5ff94",
+    "nom_osm": "مستوصف السكرين - الرحمة",
+    "nom_ar_osm": "مستوصف السكرين - الرحمة",
+    "lien": "https://www.openstreetmap.org/way/527653931",
+    "date_objet": "2020-11-18",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/1576453666",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.7811441,
+     36.4699653
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-csb-739b63bfcf68629c",
+    "tn_finess_id": "TN-FINESS-EG-714628eb5dfc4acd94febe659f26a4ce",
+    "site_id": "TN-FINESS-SI-5c6e569cbe4040ad9f7438e260ce7c9a",
+    "nom_osm": "مستوصف بني خيار",
+    "nom_ar_osm": "مستوصف بني خيار",
+    "lien": "https://www.openstreetmap.org/way/1576453666",
+    "date_objet": "2026-11-08",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/8201932262",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.7449689,
+     34.9469958
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-csb-7790f18856db6bc3",
+    "tn_finess_id": "TN-FINESS-EG-d75113fc24b34a59a1ac3e3cde0780d5",
+    "site_id": "TN-FINESS-SI-b540bcc380bb437a9dd88db7448935b4",
+    "nom_osm": "مركز الصحة الأساسية الغرابة",
+    "nom_ar_osm": "مركز الصحة الأساسية الغرابة",
+    "lien": "https://www.openstreetmap.org/node/8201932262",
+    "date_objet": "2020-12-07",
+    "methode": "noeud",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/186973389",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.6077758,
+     35.215106
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-csb-3d7a13cfe87afd6c",
+    "tn_finess_id": "TN-FINESS-EG-c0584b686fd941b3b44e820166152ee2",
+    "site_id": "TN-FINESS-SI-20d832a090664578a05f8bd1af1fbdb3",
+    "nom_osm": "مركز الصحة الاساسية بالمكارم",
+    "nom_ar_osm": "مركز الصحة الاساسية بالمكارم",
+    "lien": "https://www.openstreetmap.org/way/186973389",
+    "date_objet": "2020-11-18",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/658753708",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.4218294,
+     32.9062996
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-csb-fb87a73506ea1dee",
+    "tn_finess_id": "TN-FINESS-EG-b77b6d632c6044fe9e521245949bb701",
+    "site_id": "TN-FINESS-SI-9c13fd8eca434e8d9d798cf99f155975",
+    "nom_osm": "مركز صحة أساسية الرقبة",
+    "nom_ar_osm": "مركز صحة أساسية الرقبة",
+    "lien": "https://www.openstreetmap.org/way/658753708",
+    "date_objet": "2022-05-26",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/10003979917",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.8453086,
+     36.3307677
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-csb-c068cb7fbb54fc3c",
+    "tn_finess_id": "TN-FINESS-EG-ba08f8c55ff84f24888009976d012a36",
+    "site_id": "TN-FINESS-SI-44f8f9c7febd487b9a2515ecae541eb4",
+    "nom_osm": "Centre de Santé de Base El Amayem",
+    "nom_ar_osm": null,
+    "lien": "https://www.openstreetmap.org/node/10003979917",
+    "date_objet": "2022-09-06",
+    "methode": "noeud",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/558871122",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.990521,
+     35.6413405
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-csb-c7e148c642fb87ac",
+    "tn_finess_id": "TN-FINESS-EG-f26a048b40974604a70bf79ccadfb028",
+    "site_id": "TN-FINESS-SI-f0f9a5bc9163463d94b2534e4b6287a9",
+    "nom_osm": "مستوصف الفاضلين",
+    "nom_ar_osm": "مستوصف الفاضلين",
+    "lien": "https://www.openstreetmap.org/way/558871122",
+    "date_objet": "2020-11-18",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11069359746",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.7756807,
+     35.027449
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-csb-8fda804ce66fb726",
+    "tn_finess_id": "TN-FINESS-EG-364237f0138d4be48924fd3caaa1d4fd",
+    "site_id": "TN-FINESS-SI-abf21ee299e345a98919136a0883cbbe",
+    "nom_osm": "مستوصف دخان",
+    "nom_ar_osm": "مستوصف دخان",
+    "lien": "https://www.openstreetmap.org/node/11069359746",
+    "date_objet": "2024-07-03",
+    "methode": "noeud",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/10127587458",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.7955772,
+     34.7815904
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-csb-170dd11bdcf67856",
+    "tn_finess_id": "TN-FINESS-EG-c9f1957664ca4cfabe3ab33fd5d9f172",
+    "site_id": "TN-FINESS-SI-79a55d0bc0424290b27311ce58a72eab",
+    "nom_osm": "مركز الصحة الأساسية بالسلطنية",
+    "nom_ar_osm": "مركز الصحة الأساسية بالسلطنية",
+    "lien": "https://www.openstreetmap.org/node/10127587458",
+    "date_objet": "2026-12-19",
+    "methode": "noeud",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11059719286",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.7955178,
+     35.0004956
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-csb-a70f2251a1457075",
+    "tn_finess_id": "TN-FINESS-EG-d5357415ae9547cc96ad4b676279cf33",
+    "site_id": "TN-FINESS-SI-26395b59420e47aca9ba58c676a06c98",
+    "nom_osm": "مركز الصحة الأساسية الطهاهرة",
+    "nom_ar_osm": "مركز الصحة الأساسية الطهاهرة",
+    "lien": "https://www.openstreetmap.org/node/11059719286",
+    "date_objet": "2023-07-21",
+    "methode": "noeud",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/1088430371",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.331034,
+     32.694836
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-csb-258d68d1de7fb1b6",
+    "tn_finess_id": "TN-FINESS-EG-289b6e0dfded476aae30f1f6ccb655ca",
+    "site_id": "TN-FINESS-SI-384af4dc4bef4a078cd8c5b596bf3024",
+    "nom_osm": "مركز الصحة الأساسية ببير ثلاثين",
+    "nom_ar_osm": "مركز الصحة الأساسية ببير ثلاثين",
+    "lien": "https://www.openstreetmap.org/way/1088430371",
+    "date_objet": "2022-08-23",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11062788039",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.5001823,
+     34.9293749
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-csb-2231c3bd5245b174",
+    "tn_finess_id": "TN-FINESS-EG-13896f7f54254887bcdb1917cf756679",
+    "site_id": "TN-FINESS-SI-a77998e5db2444a9a5c47850dc5878d3",
+    "nom_osm": "مركز الصحة الأساسية بالزيتونة",
+    "nom_ar_osm": "مركز الصحة الأساسية بالزيتونة",
+    "lien": "https://www.openstreetmap.org/node/11062788039",
+    "date_objet": "2023-07-23",
+    "methode": "noeud",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11066308168",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.5747698,
+     35.6698637
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-csb-bbf29a139fa94945",
+    "tn_finess_id": "TN-FINESS-EG-9e5d7726db5c41728c679afda6810aa2",
+    "site_id": "TN-FINESS-SI-85ae71b8d782455f970deac8bfed65ee",
+    "nom_osm": "مركز الصحة الاساسية بني ربيعة",
+    "nom_ar_osm": "مركز الصحة الاساسية بني ربيعة",
+    "lien": "https://www.openstreetmap.org/node/11066308168",
+    "date_objet": "2023-07-25",
+    "methode": "noeud",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11054368149",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.1934244,
+     36.7526083
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-csb-1f65f4d27fe8452a",
+    "tn_finess_id": "TN-FINESS-EG-02ebf6e1554b4a6f8cb43007e2d3d040",
+    "site_id": "TN-FINESS-SI-68148325dd124fd2baf0e9c3578106cc",
+    "nom_osm": "مركز الصحة الأساسية الكبارية",
+    "nom_ar_osm": "مركز الصحة الأساسية الكبارية",
+    "lien": "https://www.openstreetmap.org/node/11054368149",
+    "date_objet": "2023-07-19",
+    "methode": "noeud",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/662901320",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.8945764,
+     35.6270557
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-csb-111075f04a6a6636",
+    "tn_finess_id": "TN-FINESS-EG-7b0a6620d5634b35a651492bc4dacf70",
+    "site_id": "TN-FINESS-SI-ef0c0a9b0bc74efd8f5578ae2658df8f",
+    "nom_osm": "Dispensaire Moknine D3",
+    "nom_ar_osm": null,
+    "lien": "https://www.openstreetmap.org/way/662901320",
+    "date_objet": "2019-01-13",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/662899137",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.8903755,
+     35.6642432
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-csb-8ee818cea28a9377",
+    "tn_finess_id": "TN-FINESS-EG-6af49ad4f86144a7a0a575ea7d70d35c",
+    "site_id": "TN-FINESS-SI-37582084b40e43dc8f1fa8f324c72170",
+    "nom_osm": "مستوصف صيادة 1",
+    "nom_ar_osm": "مستوصف صيادة 1",
+    "lien": "https://www.openstreetmap.org/way/662899137",
+    "date_objet": "2023-08-25",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/790430460",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.574238,
+     35.7337193
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-csb-77a3d5187c306dfb",
+    "tn_finess_id": "TN-FINESS-EG-b383f6b7294a47709d32d97d3a1cc980",
+    "site_id": "TN-FINESS-SI-529977f1ad384d20a69d65762ab3681a",
+    "nom_osm": "Csb nord msaken",
+    "nom_ar_osm": null,
+    "lien": "https://www.openstreetmap.org/way/790430460",
+    "date_objet": "2021-05-16",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/1090507651",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.2889083,
+     32.8567232
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-csb-20352570e9844173",
+    "tn_finess_id": "TN-FINESS-EG-39c4380dcee242efac47f6ce006b4db8",
+    "site_id": "TN-FINESS-SI-e604895f9730458ab74aa8fe289185df",
+    "nom_osm": "مركز الصحة الأساسية بالدويرات",
+    "nom_ar_osm": "مركز الصحة الأساسية بالدويرات",
+    "lien": "https://www.openstreetmap.org/way/1090507651",
+    "date_objet": "2022-08-30",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/9032301588",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.817381,
+     32.9935631
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-csb-e45f53753739d359",
+    "tn_finess_id": "TN-FINESS-EG-ca60540d620b45e28a406ea6d209c565",
+    "site_id": "TN-FINESS-SI-c3645d14a03643249695042d02120a6a",
+    "nom_osm": "Centre de Santé de Base Smar",
+    "nom_ar_osm": null,
+    "lien": "https://www.openstreetmap.org/node/9032301588",
+    "date_objet": "2021-08-24",
+    "methode": "noeud",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/485607316",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.6965387,
+     36.6493099
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-hc-40c7b0be3f377fc5",
+    "tn_finess_id": "TN-FINESS-EG-fe094726ce8b484cb15cd3d819713b53",
+    "site_id": "TN-FINESS-SI-810b58573aab4d0dabbb55a486771ca4",
+    "nom_osm": "المستشفى المحلي فرنانة",
+    "nom_ar_osm": "المستشفى المحلي فرنانة",
+    "lien": "https://www.openstreetmap.org/way/485607316",
+    "date_objet": "2020-03-10",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/676026048",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.0167823,
+     37.0526727
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-hc-de9a30a38cd3f1a2",
+    "tn_finess_id": "TN-FINESS-EG-e1c8a4f5dfc4446da877252cb1582a23",
+    "site_id": "TN-FINESS-SI-7ede5047559040aaa65ff97c77d3aac8",
+    "nom_osm": "Hôpital De Haouaria",
+    "nom_ar_osm": null,
+    "lien": "https://www.openstreetmap.org/way/676026048",
+    "date_objet": "2021-05-16",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/678653585",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.4814069,
+     36.709781
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-hc-ac5baa6a77e45574",
+    "tn_finess_id": "TN-FINESS-EG-b7a1c65b7b5441c7a408935002cad648",
+    "site_id": "TN-FINESS-SI-009f843e4ee24504bbfbad3b1f29f995",
+    "nom_osm": "Hôpital de Soliman",
+    "nom_ar_osm": null,
+    "lien": "https://www.openstreetmap.org/way/678653585",
+    "date_objet": "2025-06-05",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/1280837704",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.5530697,
+     35.3908924
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-hc-3e9b6a944eaf77ea",
+    "tn_finess_id": "TN-FINESS-EG-14ba68ec5acb4c80b0288f20b614688b",
+    "site_id": "TN-FINESS-SI-d0ec5cddf8d34c21a5d401d23818bab7",
+    "nom_osm": "مستشفى حاجب العيون",
+    "nom_ar_osm": "مستشفى حاجب العيون",
+    "lien": "https://www.openstreetmap.org/way/1280837704",
+    "date_objet": "2026-03-25",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/400296324",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.3679858,
+     36.1342633
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-hc-146b14c67510d9f0",
+    "tn_finess_id": "TN-FINESS-EG-be0ab267c82c45a98ff89447ee794cc0",
+    "site_id": "TN-FINESS-SI-e96ab288e7c046ef858d2752e60fb482",
+    "nom_osm": "مستشفى النفيضة",
+    "nom_ar_osm": "مستشفى النفيضة",
+    "lien": "https://www.openstreetmap.org/way/400296324",
+    "date_objet": "2020-02-05",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/10883130720",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.0784536,
+     34.2954984
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-hc-d8bd2ff296961472",
+    "tn_finess_id": "TN-FINESS-EG-238be750e3214a268b6b4f17c9dc606a",
+    "site_id": "TN-FINESS-SI-c8f24876c9bf4333adc33973e1927375",
+    "nom_osm": "المستشفى المحلي بالصخيرة",
+    "nom_ar_osm": "المستشفى المحلي بالصخيرة",
+    "lien": "https://www.openstreetmap.org/node/10883130720",
+    "date_objet": "2026-12-17",
+    "methode": "noeud",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "relation/18585202",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.7491991,
+     34.2868125
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-hc-1de99fc1a4f51d1b",
+    "tn_finess_id": "TN-FINESS-EG-1e0a7a0e717e47a7b6082d5a31beb23c",
+    "site_id": "TN-FINESS-SI-d300f15250a84df49ec86736f2d7d428",
+    "nom_osm": "المستشفى المحلي بالمظيلة",
+    "nom_ar_osm": "المستشفى المحلي بالمظيلة",
+    "lien": "https://www.openstreetmap.org/relation/18585202",
+    "date_objet": "2025-01-21",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/755383321",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.4778093,
+     33.5081391
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-hc-c8c48411bcb85ce2",
+    "tn_finess_id": "TN-FINESS-EG-04bdb572ff5546eba86c9381aee91b92",
+    "site_id": "TN-FINESS-SI-87ed614b51bd4241a394b43e6e1db85c",
+    "nom_osm": "مستشفى سيدي مخلوف",
+    "nom_ar_osm": "مستشفى سيدي مخلوف",
+    "lien": "https://www.openstreetmap.org/way/755383321",
+    "date_objet": "2019-12-14",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/3048742285",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.8274533,
+     36.8457213
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-hc-d3f03b925f504fe6",
+    "tn_finess_id": "TN-FINESS-EG-b765f50c71a043cdb3c7c3ae974065aa",
+    "site_id": "TN-FINESS-SI-e6ab9d2177194fcf8cfec71156f8c255",
+    "nom_osm": "المستشفى المحلي بطبربة",
+    "nom_ar_osm": "المستشفى المحلي بطبربة",
+    "lien": "https://www.openstreetmap.org/node/3048742285",
+    "date_objet": "2020-11-18",
+    "methode": "noeud",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/215498157",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.1251293,
+     37.2107878
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-hc-9146a8582189025c",
+    "tn_finess_id": "TN-FINESS-EG-efdd9b8006ff4d9ba2d04ffe38f63ba9",
+    "site_id": "TN-FINESS-SI-ff5917cac8bc43b38c657fde5a793f62",
+    "nom_osm": "المستشفى المحلي حسان بلخوجة براس الجبل",
+    "nom_ar_osm": "المستشفى المحلي حسان بلخوجة براس الجبل",
+    "lien": "https://www.openstreetmap.org/way/215498157",
+    "date_objet": "2024-11-02",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/590862322",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.9674312,
+     36.6072875
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-hc-ed59c81837f67698",
+    "tn_finess_id": "TN-FINESS-EG-6812c57a0693443cb809a6bb3a1354f7",
+    "site_id": "TN-FINESS-SI-5d10ac5f13844d4281dc91298b70d1bd",
+    "nom_osm": "مستشفى بوسالم",
+    "nom_ar_osm": "مستشفى بوسالم",
+    "lien": "https://www.openstreetmap.org/way/590862322",
+    "date_objet": "2025-04-18",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/477096434",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.8536974,
+     36.56995
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-hc-53ce684358ebb3d1",
+    "tn_finess_id": "TN-FINESS-EG-243944d4ee6546adb93eca16aa6a1ec9",
+    "site_id": "TN-FINESS-SI-4905f23f16fe4106bda221ea78acf81d",
+    "nom_osm": "مستشفى قربة",
+    "nom_ar_osm": "مستشفى قربة",
+    "lien": "https://www.openstreetmap.org/way/477096434",
+    "date_objet": "2020-08-04",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/255132469",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.2804407,
+     33.627495
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-hc-f91dcaa67ea30c28",
+    "tn_finess_id": "TN-FINESS-EG-49268c7b2200411a95424e982eb0c295",
+    "site_id": "TN-FINESS-SI-a6994bb264954dd9ab6bddbce9151a49",
+    "nom_osm": "مستشفى مارث",
+    "nom_ar_osm": "مستشفى مارث",
+    "lien": "https://www.openstreetmap.org/way/255132469",
+    "date_objet": "2025-06-20",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/246289920",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.0217894,
+     33.4754969
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-hc-b1643b9f184e60d3",
+    "tn_finess_id": "TN-FINESS-EG-c84aaceb3f73467b96d75eac134ea509",
+    "site_id": "TN-FINESS-SI-620485bc3c0d4d828f9b5390dd96774b",
+    "nom_osm": "المستشفى المحلي بدوز",
+    "nom_ar_osm": "المستشفى المحلي بدوز",
+    "lien": "https://www.openstreetmap.org/way/246289920",
+    "date_objet": "2025-02-28",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/9779374112",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.80998,
+     33.8943123
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-hc-5cd15c13b4e9de3f",
+    "tn_finess_id": "TN-FINESS-EG-db5178cfaffc4213a9079e2de8679c1a",
+    "site_id": "TN-FINESS-SI-c5fff464a94c4407b6bb27c499715edf",
+    "nom_osm": "Hôpital de Circonscription El Hamma",
+    "nom_ar_osm": null,
+    "lien": "https://www.openstreetmap.org/node/9779374112",
+    "date_objet": "2022-05-29",
+    "methode": "noeud",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/382858792",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.0965808,
+     36.8329102
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-hc-578573f4550c8b02",
+    "tn_finess_id": "TN-FINESS-EG-a92c6f506f3e4464af7b7a86db1dd527",
+    "site_id": "TN-FINESS-SI-477ce63e8cc14b7182fda69e0b40ff9d",
+    "nom_osm": "مستشفى التّضامن",
+    "nom_ar_osm": "مستشفى التّضامن",
+    "lien": "https://www.openstreetmap.org/way/382858792",
+    "date_objet": "2024-03-26",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/207216169",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.5885617,
+     36.6912747
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-hc-dce5a2d856891446",
+    "tn_finess_id": "TN-FINESS-EG-091d0c33a88e466196629dee74bba497",
+    "site_id": "TN-FINESS-SI-8e3de86a67fb4c0c9089762b76137dde",
+    "nom_osm": "Hôpital Circonscription Fattouma Limam - Menzel Bouzelfa",
+    "nom_ar_osm": null,
+    "lien": "https://www.openstreetmap.org/way/207216169",
+    "date_objet": "2021-05-16",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/9988092253",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.5654162,
+     35.6161868
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-hc-2b6e332cc7f2f66e",
+    "tn_finess_id": "TN-FINESS-EG-6a56111cbd1f4c67a8456e484b950559",
+    "site_id": "TN-FINESS-SI-c0190b2382794e24aae9dcd863d71a63",
+    "nom_osm": "Hôpital El Alaa",
+    "nom_ar_osm": null,
+    "lien": "https://www.openstreetmap.org/node/9988092253",
+    "date_objet": "2022-08-30",
+    "methode": "noeud",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/14064073918",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.676991,
+     35.5677787
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-hc-5d548bbd94c89f10",
+    "tn_finess_id": "TN-FINESS-EG-2ac21dc74bf74939a54fb37990b0a8e5",
+    "site_id": "TN-FINESS-SI-d9e5e051cae146adab1c06f6d64e4371",
+    "nom_osm": "hôpital thala",
+    "nom_ar_osm": null,
+    "lien": "https://www.openstreetmap.org/node/14064073918",
+    "date_objet": "2026-07-31",
+    "methode": "noeud",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/527141171",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.9693389,
+     35.6414308
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-hc-6fb2f4535521fcb3",
+    "tn_finess_id": "TN-FINESS-EG-0dae64ab636b49e98b5ad45f10b7c5dd",
+    "site_id": "TN-FINESS-SI-f5751378423a4e6cb9e75485f0ae59ef",
+    "nom_osm": "Hôpital Téboulba",
+    "nom_ar_osm": null,
+    "lien": "https://www.openstreetmap.org/way/527141171",
+    "date_objet": "2021-05-16",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/270173764",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.253278,
+     34.5361901
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-hc-4d88ec08432bd412",
+    "tn_finess_id": "TN-FINESS-EG-37f55bfdf0d64f9697d81385d0978c64",
+    "site_id": "TN-FINESS-SI-f6b873cd58d24592a9942b247a670aa4",
+    "nom_osm": "المستشفى المحلي بالسند",
+    "nom_ar_osm": "المستشفى المحلي بالسند",
+    "lien": "https://www.openstreetmap.org/way/270173764",
+    "date_objet": "2021-05-16",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/613931208",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.1659742,
+     34.3930019
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-hc-c021a11d096d2a36",
+    "tn_finess_id": "TN-FINESS-EG-9f7de9ec216f4b3d8cf9608053ba810a",
+    "site_id": "TN-FINESS-SI-b6a724a1d19e4724ad204f4885ca906f",
+    "nom_osm": "المستشفى المحلي بالرديف",
+    "nom_ar_osm": "المستشفى المحلي بالرديف",
+    "lien": "https://www.openstreetmap.org/way/613931208",
+    "date_objet": "2024-03-28",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/831754622",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.8715894,
+     35.0826589
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-hc-97dba3489eccb6ff",
+    "tn_finess_id": "TN-FINESS-EG-cf1da76a547d47b0bf611a0c8a79de08",
+    "site_id": "TN-FINESS-SI-afe90d6c4a3947ef97049d1258d60636",
+    "nom_osm": "مستشفى أولاد حفوز",
+    "nom_ar_osm": "مستشفى أولاد حفوز",
+    "lien": "https://www.openstreetmap.org/way/831754622",
+    "date_objet": "2020-07-29",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/178377873",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.9728461,
+     33.9780409
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-hc-8e92a76aaa23df52",
+    "tn_finess_id": "TN-FINESS-EG-28af549d57774278a3657fda0934e295",
+    "site_id": "TN-FINESS-SI-914d5e77751d45bdbb82050849a9c324",
+    "nom_osm": "المستشفى المحلي بوذرف",
+    "nom_ar_osm": "المستشفى المحلي بوذرف",
+    "lien": "https://www.openstreetmap.org/way/178377873",
+    "date_objet": "2021-07-26",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/1030152910",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.5886517,
+     36.6485629
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-hc-bf6448e436e5c8c6",
+    "tn_finess_id": "TN-FINESS-EG-afc1e56c15c54f31bb7a552cda36543c",
+    "site_id": "TN-FINESS-SI-125caab42d3841f5ad916b96a4a3a99f",
+    "nom_osm": "المستشفى المحلي ببني خلاد",
+    "nom_ar_osm": "المستشفى المحلي ببني خلاد",
+    "lien": "https://www.openstreetmap.org/way/1030152910",
+    "date_objet": "2024-03-26",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/383330694",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.4372129,
+     36.4445104
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-hc-f685cb112656808c",
+    "tn_finess_id": "TN-FINESS-EG-abd4e39061ff455cbeb1126925bf6034",
+    "site_id": "TN-FINESS-SI-801e7eabf34f46f991af284b8fd199f9",
+    "nom_osm": "المستشفى المحلي بغار الدماء",
+    "nom_ar_osm": "المستشفى المحلي بغار الدماء",
+    "lien": "https://www.openstreetmap.org/way/383330694",
+    "date_objet": "2021-05-21",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/208118856",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.0910484,
+     36.854083
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-hc-5024ca19b3f14e88",
+    "tn_finess_id": "TN-FINESS-EG-b3b506703f114155b2c0750f04cb8f6f",
+    "site_id": "TN-FINESS-SI-7960ab2baca844548c678eed3fadc364",
+    "nom_osm": "Hôpital de kélibia",
+    "nom_ar_osm": null,
+    "lien": "https://www.openstreetmap.org/way/208118856",
+    "date_objet": "2026-08-13",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/286356261",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.0464607,
+     35.3969469
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-hc-5fdc83e9825aa4fa",
+    "tn_finess_id": "TN-FINESS-EG-b2a1bcb55b3e43a9823c11934298d54b",
+    "site_id": "TN-FINESS-SI-1ae0b1bd451645408ccee5716150ef87",
+    "nom_osm": "Hopital de circonscription de Bouhajla",
+    "nom_ar_osm": null,
+    "lien": "https://www.openstreetmap.org/way/286356261",
+    "date_objet": "2024-09-12",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/1324864861",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.5372589,
+     35.8895247
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-hc-4e70ad684300f852",
+    "tn_finess_id": "TN-FINESS-EG-cbd571a8fce4426bb139a29168095944",
+    "site_id": "TN-FINESS-SI-343a64c5300d40b2807a9d3283aa4e6b",
+    "nom_osm": "مستشفى حبيب بيار القلعة الكبرى",
+    "nom_ar_osm": "مستشفى حبيب بيار القلعة الكبرى",
+    "lien": "https://www.openstreetmap.org/way/1324864861",
+    "date_objet": "2024-10-17",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/9836287724",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.9906407,
+     35.6179107
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-hc-2907d978ccd0276d",
+    "tn_finess_id": "TN-FINESS-EG-cdc201e1e44a4ffcba91a1fe56d993dc",
+    "site_id": "TN-FINESS-SI-85e5976faa074bb5804acbbc677c9319",
+    "nom_osm": "Hôpital de Bekalta",
+    "nom_ar_osm": null,
+    "lien": "https://www.openstreetmap.org/node/9836287724",
+    "date_objet": "2022-06-21",
+    "methode": "noeud",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/838158417",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.7085181,
+     35.7541396
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-hc-bb31ea9db057ac03",
+    "tn_finess_id": "TN-FINESS-EG-17649c09174b4f50bd18e67291de6e3c",
+    "site_id": "TN-FINESS-SI-755533df5ca24cc193395f9247c202c7",
+    "nom_osm": "Hôpital Local de Sahline",
+    "nom_ar_osm": null,
+    "lien": "https://www.openstreetmap.org/way/838158417",
+    "date_objet": "2020-08-18",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/9988859679",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.7695243,
+     36.2961083
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-hc-226865cee0cb8294",
+    "tn_finess_id": "TN-FINESS-EG-bbfb8ac3d1d84090a7938d1a0bbe9104",
+    "site_id": "TN-FINESS-SI-9036f490074e4c3c864cdd1175534b40",
+    "nom_osm": "Hôpital Nebeur",
+    "nom_ar_osm": null,
+    "lien": "https://www.openstreetmap.org/node/9988859679",
+    "date_objet": "2022-08-30",
+    "methode": "noeud",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/852895109",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2052784,
+     34.9365595
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-hc-59c3c83e975ea8e9",
+    "tn_finess_id": "TN-FINESS-EG-73c575f6ff8e45dfac93074863c346e7",
+    "site_id": "TN-FINESS-SI-3dc60c1697ff46f68ff280521955e3b4",
+    "nom_osm": "Hôpital Bir El Hfey",
+    "nom_ar_osm": null,
+    "lien": "https://www.openstreetmap.org/way/852895109",
+    "date_objet": "2020-09-29",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/9944920276",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.6636946,
+     33.3613593
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-hc-063b348df21f1398",
+    "tn_finess_id": "TN-FINESS-EG-1b3c115fc48044a9bd73a8dcac983809",
+    "site_id": "TN-FINESS-SI-4f7c893269e1463b871cc014823e6dc9",
+    "nom_osm": "Hopital El Fouar",
+    "nom_ar_osm": null,
+    "lien": "https://www.openstreetmap.org/node/9944920276",
+    "date_objet": "2022-08-10",
+    "methode": "noeud",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/95139152",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.1548422,
+     36.8020089
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-eps-02546c7a2fd55b66",
+    "tn_finess_id": "TN-FINESS-EG-f57b451073614c6cbb79408705010096",
+    "site_id": "TN-FINESS-SI-4d18ab0c96244ceab9a10575850feebb",
+    "nom_osm": "مستشفى الرابطة",
+    "nom_ar_osm": "مستشفى الرابطة",
+    "lien": "https://www.openstreetmap.org/way/95139152",
+    "date_objet": "2023-03-02",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/180268049",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.1590299,
+     36.8065319
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-eps-3786596c9e6a20dd",
+    "tn_finess_id": "TN-FINESS-EG-70e3d3b396ec456483cb093a6c887e3a",
+    "site_id": "TN-FINESS-SI-266b98bc519d4da7b49b0d2a4502b26b",
+    "nom_osm": "مستشفى الأطفال",
+    "nom_ar_osm": "مستشفى الأطفال",
+    "lien": "https://www.openstreetmap.org/way/180268049",
+    "date_objet": "2026-11-30",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/93674308",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.2913581,
+     36.8670243
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-eps-03f5f5227f2f3e23",
+    "tn_finess_id": "TN-FINESS-EG-1e25f972fe1f4fadb4723eb327f89001",
+    "site_id": "TN-FINESS-SI-88543c2cfbf443cda53e4ebdcbd990f4",
+    "nom_osm": "مستشفى المنجي سليم",
+    "nom_ar_osm": "مستشفى المنجي سليم",
+    "lien": "https://www.openstreetmap.org/way/93674308",
+    "date_objet": "2026-11-05",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/27944768",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.5903075,
+     35.8372576
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-eps-07a29bbb2bc26c2d",
+    "tn_finess_id": "TN-FINESS-EG-fb1419d2ec1c482db73114d41e677f37",
+    "site_id": "TN-FINESS-SI-05d6e5df38144e06b24de52e3dd64b7f",
+    "nom_osm": "المستشفى الجامعي بسهلول",
+    "nom_ar_osm": "المستشفى الجامعي بسهلول",
+    "lien": "https://www.openstreetmap.org/way/27944768",
+    "date_objet": "2024-12-27",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/44051866",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.7500962,
+     34.741008
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-eps-1c1e7dd395277678",
+    "tn_finess_id": "TN-FINESS-EG-7e363105d5b144cc8829286af3e6bdbd",
+    "site_id": "TN-FINESS-SI-7e97c832872c48c394ba6832a4102218",
+    "nom_osm": "مستشفى الهادي شاكر بصفاقس",
+    "nom_ar_osm": "مستشفى الهادي شاكر بصفاقس",
+    "lien": "https://www.openstreetmap.org/way/44051866",
+    "date_objet": "2024-01-17",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/180268051",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.1597346,
+     36.8062762
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-eps-fb05e3a4fd414241",
+    "tn_finess_id": "TN-FINESS-EG-e2dc40946f6943c4a08576fd34d1ce2a",
+    "site_id": "TN-FINESS-SI-0100777d1a194bd3b5bad0e3a4beda90",
+    "nom_osm": "معهد الهادي الرايس لأمراض العيون",
+    "nom_ar_osm": "معهد الهادي الرايس لأمراض العيون",
+    "lien": "https://www.openstreetmap.org/way/180268051",
+    "date_objet": "2026-11-30",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/95130049",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.1609203,
+     36.8027639
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-eps-54dceace177a2e3e",
+    "tn_finess_id": "TN-FINESS-EG-8907c20b5b9d4309bf766fcec834e587",
+    "site_id": "TN-FINESS-SI-85b6058a23e14a049d6ea305d3982d1b",
+    "nom_osm": "مستشفى شارل نيكول",
+    "nom_ar_osm": "مستشفى شارل نيكول",
+    "lien": "https://www.openstreetmap.org/way/95130049",
+    "date_objet": "2026-11-18",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/180268053",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.1583075,
+     36.8071784
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-eps-a3b8082676737671",
+    "tn_finess_id": "TN-FINESS-EG-15d824835de54a7b85dfd8bbb5872baa",
+    "site_id": "TN-FINESS-SI-b974b0a084f54af0b5d8f14f97698ad4",
+    "nom_osm": "معهد صالح عزيز",
+    "nom_ar_osm": "معهد صالح عزيز",
+    "lien": "https://www.openstreetmap.org/way/180268053",
+    "date_objet": "2025-01-01",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/91736991",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.0832433,
+     36.8107491
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-eps-23c17d02c8981f11",
+    "tn_finess_id": "TN-FINESS-EG-8e9666951bb94c74a8e10e3ff0dec899",
+    "site_id": "TN-FINESS-SI-06069834e3744591a9b49487bfdf5696",
+    "nom_osm": "مستشفى الرازي",
+    "nom_ar_osm": "مستشفى الرازي",
+    "lien": "https://www.openstreetmap.org/way/91736991",
+    "date_objet": "2026-12-05",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/1317469437",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.627462,
+     35.8292332
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-eps-5d69d8eebaecbcc9",
+    "tn_finess_id": "TN-FINESS-EG-819b6551256a48fd9a39c84de94a21f8",
+    "site_id": "TN-FINESS-SI-9cb037400e1e4279a7e68e45e354a169",
+    "nom_osm": "Hospital F. Hached",
+    "nom_ar_osm": null,
+    "lien": "https://www.openstreetmap.org/way/1317469437",
+    "date_objet": "2026-12-07",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/221633097",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.8339765,
+     35.7703992
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-eps-f78e09938196a61d",
+    "tn_finess_id": "TN-FINESS-EG-095de931d40f4c15995a6499705493cd",
+    "site_id": "TN-FINESS-SI-0bd74df774c44d8ba9812fb971d57954",
+    "nom_osm": "مستشفى فطومة بورقيبة",
+    "nom_ar_osm": "مستشفى فطومة بورقيبة",
+    "lien": "https://www.openstreetmap.org/way/221633097",
+    "date_objet": "2026-11-04",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "relation/7675537",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.1033695,
+     36.8137581
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-eps-44b2bc7630aeda9b",
+    "tn_finess_id": "TN-FINESS-EG-0c7478dc0680452e8c9cb1552769b931",
+    "site_id": "TN-FINESS-SI-55bef683a5d14180854f0b70ce89118a",
+    "nom_osm": "معهد محمد القصاب للجبر وتقويم الأعضاء",
+    "nom_ar_osm": "معهد محمد القصاب للجبر وتقويم الأعضاء",
+    "lien": "https://www.openstreetmap.org/relation/7675537",
+    "date_objet": "2019-02-12",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/180239414",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.156669,
+     36.8007328
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-eps-f7b4508bee650d4e",
+    "tn_finess_id": "TN-FINESS-EG-848785230486437783dd65e55fdcd0f0",
+    "site_id": "TN-FINESS-SI-3f1c763504f54092bcae26fde9b66155",
+    "nom_osm": "مركز التوليد وطب الرضيع",
+    "nom_ar_osm": "مركز التوليد وطب الرضيع",
+    "lien": "https://www.openstreetmap.org/way/180239414",
+    "date_objet": "2021-05-17",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/672867831",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.177086,
+     36.7864099
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-eps-169290a84182891f",
+    "tn_finess_id": "TN-FINESS-EG-c033e8a00d2f496285402094db93798f",
+    "site_id": "TN-FINESS-SI-aeedf96d5bb644dcaebc3b4d96eb60fe",
+    "nom_osm": "مستشفى حبيب ثامر",
+    "nom_ar_osm": "مستشفى حبيب ثامر",
+    "lien": "https://www.openstreetmap.org/way/672867831",
+    "date_objet": "2026-12-04",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/109374548",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.1782133,
+     36.8692407
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-eps-19165617baba0011",
+    "tn_finess_id": "TN-FINESS-EG-e66574becb004323a0ee4e3d408fefdf",
+    "site_id": "TN-FINESS-SI-6b81a40c2a074c5f8c5ebba190b2e319",
+    "nom_osm": "مستشفى عبد الرحمان مامي للأمراض الصدرية",
+    "nom_ar_osm": "مستشفى عبد الرحمان مامي للأمراض الصدرية",
+    "lien": "https://www.openstreetmap.org/way/109374548",
+    "date_objet": "2026-12-02",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/44051865",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.7483055,
+     34.7403089
+    ]
+   },
+   "properties": {
+    "id_fiche": "tn-eps-4fceb42e83582cd4",
+    "tn_finess_id": "TN-FINESS-EG-f1e0dcde70e44238bd42a7aa25e71433",
+    "site_id": "TN-FINESS-SI-85be0f0e292d45e5becad59f274b6d39",
+    "nom_osm": "مستشفى الحبيب بورقيبة بصفاقس",
+    "nom_ar_osm": "مستشفى الحبيب بورقيبة بصفاقس",
+    "lien": "https://www.openstreetmap.org/way/44051865",
+    "date_objet": "2026-12-17",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/109870085",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.1829425,
+     36.8678088
+    ]
+   },
+   "properties": {
+    "id_fiche": "TN-FINESS-EG-3b856c7368f94453b8648286aa91a531",
+    "tn_finess_id": "TN-FINESS-EG-3b856c7368f94453b8648286aa91a531",
+    "site_id": "TN-FINESS-SI-95d55f8c5b7e4515b9626814d1869d36",
+    "nom_osm": "مستشفى محمود الماطري بأريانة",
+    "nom_ar_osm": "مستشفى محمود الماطري بأريانة",
+    "lien": "https://www.openstreetmap.org/way/109870085",
+    "date_objet": "2025-05-24",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/366043780",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.2478274,
+     36.7325308
+    ]
+   },
+   "properties": {
+    "id_fiche": "TN-FINESS-EG-0cfd4c5924074087b590aec96ee7778b",
+    "tn_finess_id": "TN-FINESS-EG-0cfd4c5924074087b590aec96ee7778b",
+    "site_id": "TN-FINESS-SI-c377ad54999543aa8f941365873c697c",
+    "nom_osm": "المستشفى الجهوي ببن عروس",
+    "nom_ar_osm": "المستشفى الجهوي ببن عروس",
+    "lien": "https://www.openstreetmap.org/way/366043780",
+    "date_objet": "2021-05-17",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/244662752",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.7318236,
+     36.453694
+    ]
+   },
+   "properties": {
+    "id_fiche": "TN-FINESS-EG-11888192cc7f495182f77f620e36af31",
+    "tn_finess_id": "TN-FINESS-EG-11888192cc7f495182f77f620e36af31",
+    "site_id": "TN-FINESS-SI-738d809083e9448bb7a34628917f7e56",
+    "nom_osm": "Hôpital de Nabeul",
+    "nom_ar_osm": null,
+    "lien": "https://www.openstreetmap.org/way/244662752",
+    "date_objet": "2022-11-29",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/176163176",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.6741148,
+     36.4375133
+    ]
+   },
+   "properties": {
+    "id_fiche": "TN-FINESS-EG-cf9cf19ba07b43498eccf707aaa3b000",
+    "tn_finess_id": "TN-FINESS-EG-cf9cf19ba07b43498eccf707aaa3b000",
+    "site_id": "TN-FINESS-SI-8723d185dbe64ad48224feaddeccb282",
+    "nom_osm": "المستشفى الجامعي محمد الطاهر المعموري بنابل",
+    "nom_ar_osm": "المستشفى الجامعي محمد الطاهر المعموري بنابل",
+    "lien": "https://www.openstreetmap.org/way/176163176",
+    "date_objet": "2026-12-08",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/387025967",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.9975595,
+     36.7782096
+    ]
+   },
+   "properties": {
+    "id_fiche": "TN-FINESS-EG-c9421fd3865e40e58e11ae02a7992e98",
+    "tn_finess_id": "TN-FINESS-EG-c9421fd3865e40e58e11ae02a7992e98",
+    "site_id": "TN-FINESS-SI-46662e60ef5b437db7524547702abb3b",
+    "nom_osm": "المستشفى الجهوي بمنزل تميم",
+    "nom_ar_osm": "المستشفى الجهوي بمنزل تميم",
+    "lien": "https://www.openstreetmap.org/way/387025967",
+    "date_objet": "2021-05-16",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/789974884",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.1323476,
+     36.4167229
+    ]
+   },
+   "properties": {
+    "id_fiche": "TN-FINESS-EG-b25b067c61be47908b07e978bc764087",
+    "tn_finess_id": "TN-FINESS-EG-b25b067c61be47908b07e978bc764087",
+    "site_id": "TN-FINESS-SI-f40fc2ce1616449ba54f05bcd43e5587",
+    "nom_osm": "المستشفى الجهوي بزغوان",
+    "nom_ar_osm": "المستشفى الجهوي بزغوان",
+    "lien": "https://www.openstreetmap.org/way/789974884",
+    "date_objet": "2021-05-20",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/115930428",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.7967279,
+     37.1611902
+    ]
+   },
+   "properties": {
+    "id_fiche": "TN-FINESS-EG-601aa53bc49340bda8c58673aae71284",
+    "tn_finess_id": "TN-FINESS-EG-601aa53bc49340bda8c58673aae71284",
+    "site_id": "TN-FINESS-SI-075bce711a964edf87e1295d47605377",
+    "nom_osm": "المستشفى الجهوي بمنزل بورقيبة",
+    "nom_ar_osm": "المستشفى الجهوي بمنزل بورقيبة",
+    "lien": "https://www.openstreetmap.org/way/115930428",
+    "date_objet": "2025-03-26",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/673937424",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.8605618,
+     37.2698214
+    ]
+   },
+   "properties": {
+    "id_fiche": "TN-FINESS-EG-d45a20f180044ac9aa3ee2ddb77487a5",
+    "tn_finess_id": "TN-FINESS-EG-d45a20f180044ac9aa3ee2ddb77487a5",
+    "site_id": "TN-FINESS-SI-66e19fb2a537474481af2dab37031b7c",
+    "nom_osm": "Hôpital Régional Habib Bougatfa",
+    "nom_ar_osm": null,
+    "lien": "https://www.openstreetmap.org/way/673937424",
+    "date_objet": "2021-05-17",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/294594060",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.5980579,
+     36.6443801
+    ]
+   },
+   "properties": {
+    "id_fiche": "TN-FINESS-EG-50da3288cb8b470b89ae43032dea0d1d",
+    "tn_finess_id": "TN-FINESS-EG-50da3288cb8b470b89ae43032dea0d1d",
+    "site_id": "TN-FINESS-SI-a8927138aef743338ed6364c5bb16085",
+    "nom_osm": "المستشفى الجهوي بمجاز الباب Hôpital Régional de Mejez El Bab 1",
+    "nom_ar_osm": "1 المستشفى الجهوي بمجاز الباب",
+    "lien": "https://www.openstreetmap.org/way/294594060",
+    "date_objet": "2026-05-05",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/279258650",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.75805,
+     36.5138615
+    ]
+   },
+   "properties": {
+    "id_fiche": "TN-FINESS-EG-1cf4097984944cd79f16c7556f70f0d8",
+    "tn_finess_id": "TN-FINESS-EG-1cf4097984944cd79f16c7556f70f0d8",
+    "site_id": "TN-FINESS-SI-43e3c8919b144a0d90241173f1b5cf36",
+    "nom_osm": "المستشفى الجهوي بجندوبة",
+    "nom_ar_osm": "المستشفى الجهوي بجندوبة",
+    "lien": "https://www.openstreetmap.org/way/279258650",
+    "date_objet": "2026-03-07",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/289499057",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.3749684,
+     36.0805286
+    ]
+   },
+   "properties": {
+    "id_fiche": "TN-FINESS-EG-83af5738e64e495290db1fdee5e9a182",
+    "tn_finess_id": "TN-FINESS-EG-83af5738e64e495290db1fdee5e9a182",
+    "site_id": "TN-FINESS-SI-8f417e9e43d549bcbeea4997a0bea443",
+    "nom_osm": "المستشفى الجهوي بسليانة",
+    "nom_ar_osm": "المستشفى الجهوي بسليانة",
+    "lien": "https://www.openstreetmap.org/way/289499057",
+    "date_objet": "2022-12-11",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/594778096",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.0957248,
+     35.6839294
+    ]
+   },
+   "properties": {
+    "id_fiche": "TN-FINESS-EG-093a594d8c9e454e86a55ad7c77aaeed",
+    "tn_finess_id": "TN-FINESS-EG-093a594d8c9e454e86a55ad7c77aaeed",
+    "site_id": "TN-FINESS-SI-492fb7c5cab746aea085e75f0827132c",
+    "nom_osm": "مستشفى ابن الجزار",
+    "nom_ar_osm": "مستشفى ابن الجزار",
+    "lien": "https://www.openstreetmap.org/way/594778096",
+    "date_objet": "2021-05-16",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/521241282",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.7927171,
+     35.17569
+    ]
+   },
+   "properties": {
+    "id_fiche": "TN-FINESS-EG-134798dbb53e413faa6e1f99e8cd58fc",
+    "tn_finess_id": "TN-FINESS-EG-134798dbb53e413faa6e1f99e8cd58fc",
+    "site_id": "TN-FINESS-SI-7b9ac015cbb94b50bd695be648b19e49",
+    "nom_osm": "المستشفى الجهوي بالقصرين",
+    "nom_ar_osm": "المستشفى الجهوي بالقصرين",
+    "lien": "https://www.openstreetmap.org/way/521241282",
+    "date_objet": "2021-05-17",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/173140958",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.4658589,
+     35.0242535
+    ]
+   },
+   "properties": {
+    "id_fiche": "TN-FINESS-EG-6e9011a54beb47fca9cbbfb3f0dc94ff",
+    "tn_finess_id": "TN-FINESS-EG-6e9011a54beb47fca9cbbfb3f0dc94ff",
+    "site_id": "TN-FINESS-SI-f5abd63819c74ef49a16fa4ffecd8ffd",
+    "nom_osm": "المستشفى الجهوي بسيدي بوزيد",
+    "nom_ar_osm": "المستشفى الجهوي بسيدي بوزيد",
+    "lien": "https://www.openstreetmap.org/way/173140958",
+    "date_objet": "2021-05-16",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/223109878",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.8891452,
+     35.6505582
+    ]
+   },
+   "properties": {
+    "id_fiche": "TN-FINESS-EG-fd2c5e786614451da8e1f111a7f98e0c",
+    "tn_finess_id": "TN-FINESS-EG-fd2c5e786614451da8e1f111a7f98e0c",
+    "site_id": "TN-FINESS-SI-3b3068bf4d04457c949a5ab926776daa",
+    "nom_osm": "المستشفى الجهوي الحاج علي صوة",
+    "nom_ar_osm": "المستشفى الجهوي الحاج علي صوة",
+    "lien": "https://www.openstreetmap.org/way/223109878",
+    "date_objet": "2024-10-24",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/664275290",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.9094454,
+     35.6334601
+    ]
+   },
+   "properties": {
+    "id_fiche": "TN-FINESS-EG-835199f64c624c359e16acfc82130b06",
+    "tn_finess_id": "TN-FINESS-EG-835199f64c624c359e16acfc82130b06",
+    "site_id": "TN-FINESS-SI-7e827d1ff47f41bf8fe2f82a292a9919",
+    "nom_osm": "المستشفى الجهوي محمد بن صالح",
+    "nom_ar_osm": "المستشفى الجهوي محمد بن صالح",
+    "lien": "https://www.openstreetmap.org/way/664275290",
+    "date_objet": "2026-08-22",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/94575640",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.0329145,
+     35.509792
+    ]
+   },
+   "properties": {
+    "id_fiche": "TN-FINESS-EG-85ca64fd8c2448f4916a41a01f0ef763",
+    "tn_finess_id": "TN-FINESS-EG-85ca64fd8c2448f4916a41a01f0ef763",
+    "site_id": "TN-FINESS-SI-ea024a7ea2474cfb8ce1871afc5ec2fa",
+    "nom_osm": "المستشفى الجامعي الطاهر صفر",
+    "nom_ar_osm": "المستشفى الجامعي الطاهر صفر",
+    "lien": "https://www.openstreetmap.org/way/94575640",
+    "date_objet": "2026-12-08",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/242336866",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2014087,
+     34.7084259
+    ]
+   },
+   "properties": {
+    "id_fiche": "TN-FINESS-EG-fa89bb2e3095495f9989c0e1e1d9cb51",
+    "tn_finess_id": "TN-FINESS-EG-fa89bb2e3095495f9989c0e1e1d9cb51",
+    "site_id": "TN-FINESS-SI-ab4b3ae8a68a4664885f5239116c3d21",
+    "nom_osm": "المستشفى الجهوي بقرقنة",
+    "nom_ar_osm": "المستشفى الجهوي بقرقنة",
+    "lien": "https://www.openstreetmap.org/way/242336866",
+    "date_objet": "2026-03-07",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/703429147",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.9074813,
+     35.0269448
+    ]
+   },
+   "properties": {
+    "id_fiche": "TN-FINESS-EG-b8860fc5531c467398bb9d230277ad30",
+    "tn_finess_id": "TN-FINESS-EG-b8860fc5531c467398bb9d230277ad30",
+    "site_id": "TN-FINESS-SI-e9c6e38cea2b406180dcd75a8ce12167",
+    "nom_osm": "المستشفى الجهوي بجبنيانة",
+    "nom_ar_osm": "المستشفى الجهوي بجبنيانة",
+    "lien": "https://www.openstreetmap.org/way/703429147",
+    "date_objet": "2026-12-17",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/315013251",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.5062964,
+     34.5274939
+    ]
+   },
+   "properties": {
+    "id_fiche": "TN-FINESS-EG-1b74593ce99446d0b94e7c3a08f2ad9f",
+    "tn_finess_id": "TN-FINESS-EG-1b74593ce99446d0b94e7c3a08f2ad9f",
+    "site_id": "TN-FINESS-SI-c74bac23c79a404fba55e042ab1ee542",
+    "nom_osm": "المستشفى الجهوي بالمحرس",
+    "nom_ar_osm": "المستشفى الجهوي بالمحرس",
+    "lien": "https://www.openstreetmap.org/way/315013251",
+    "date_objet": "2026-12-17",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "relation/22985908",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.79612,
+     34.4197004
+    ]
+   },
+   "properties": {
+    "id_fiche": "TN-FINESS-EG-9732f4366efb4901855276e11284c038",
+    "tn_finess_id": "TN-FINESS-EG-9732f4366efb4901855276e11284c038",
+    "site_id": "TN-FINESS-SI-d3f3da177a0942fa80f5c9b241e64786",
+    "nom_osm": "المستشفى الجهوي حسين بوزيان بقفصة",
+    "nom_ar_osm": "المستشفى الجهوي حسين بوزيان بقفصة",
+    "lien": "https://www.openstreetmap.org/relation/22985908",
+    "date_objet": "2026-12-09",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/207342076",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.1291897,
+     33.916476
+    ]
+   },
+   "properties": {
+    "id_fiche": "TN-FINESS-EG-d4fae45b101c43a091875f3519c9bea6",
+    "tn_finess_id": "TN-FINESS-EG-d4fae45b101c43a091875f3519c9bea6",
+    "site_id": "TN-FINESS-SI-2f3a1483bd71406ebade203a0169a1f3",
+    "nom_osm": "المستشفى الجهوي بتوزر",
+    "nom_ar_osm": "المستشفى الجهوي بتوزر",
+    "lien": "https://www.openstreetmap.org/way/207342076",
+    "date_objet": "2021-05-17",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/246427793",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.9734727,
+     33.7184709
+    ]
+   },
+   "properties": {
+    "id_fiche": "TN-FINESS-EG-43285a7bb6b345f08ff8e9f54e952bf5",
+    "tn_finess_id": "TN-FINESS-EG-43285a7bb6b345f08ff8e9f54e952bf5",
+    "site_id": "TN-FINESS-SI-80fa0cb4ae6b4de89265348868e468e0",
+    "nom_osm": "المستشفى الجهوي بقبلي",
+    "nom_ar_osm": "المستشفى الجهوي بقبلي",
+    "lien": "https://www.openstreetmap.org/way/246427793",
+    "date_objet": "2021-05-16",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/167468346",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.1151618,
+     33.8634604
+    ]
+   },
+   "properties": {
+    "id_fiche": "TN-FINESS-EG-7e741c4f57a348dbb27c4376ef29794a",
+    "tn_finess_id": "TN-FINESS-EG-7e741c4f57a348dbb27c4376ef29794a",
+    "site_id": "TN-FINESS-SI-63d8c1343b9745918e4c55c2c569c19f",
+    "nom_osm": "المستشفى الجهوي بقابس محمد بن ساسي",
+    "nom_ar_osm": "المستشفى الجهوي بقابس محمد بن ساسي",
+    "lien": "https://www.openstreetmap.org/way/167468346",
+    "date_objet": "2021-05-16",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/252496177",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.8651915,
+     33.8681133
+    ]
+   },
+   "properties": {
+    "id_fiche": "TN-FINESS-EG-759051c222744c05b5db0358aa02f68f",
+    "tn_finess_id": "TN-FINESS-EG-759051c222744c05b5db0358aa02f68f",
+    "site_id": "TN-FINESS-SI-3c347d3f124c4fb2b7fa7fadb64d6428",
+    "nom_osm": "مستشفى الصادق مقدم",
+    "nom_ar_osm": "مستشفى الصادق مقدم",
+    "lien": "https://www.openstreetmap.org/way/252496177",
+    "date_objet": "2022-03-10",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/679112991",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2186616,
+     33.1351374
+    ]
+   },
+   "properties": {
+    "id_fiche": "TN-FINESS-EG-96ec29c869bb4989b92b0000d1a6677d",
+    "tn_finess_id": "TN-FINESS-EG-96ec29c869bb4989b92b0000d1a6677d",
+    "site_id": "TN-FINESS-SI-107f6d5520fd45c79c23ccc2e89b0ae3",
+    "nom_osm": "المستشفى الجهوي ببن قردان",
+    "nom_ar_osm": "المستشفى الجهوي ببن قردان",
+    "lien": "https://www.openstreetmap.org/way/679112991",
+    "date_objet": "2021-05-16",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "way/1064056844",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.460515,
+     32.9850296
+    ]
+   },
+   "properties": {
+    "id_fiche": "TN-FINESS-EG-182c7a42cdea445ea8ba4c2b88e371da",
+    "tn_finess_id": "TN-FINESS-EG-182c7a42cdea445ea8ba4c2b88e371da",
+    "site_id": "TN-FINESS-SI-213460faf97e4c378f1f1a7cd091f59b",
+    "nom_osm": "المستشفى الجهوي بتطاوين",
+    "nom_ar_osm": "المستشفى الجهوي بتطاوين",
+    "lien": "https://www.openstreetmap.org/way/1064056844",
+    "date_objet": "2025-03-16",
+    "methode": "point_interieur",
+    "statut": "rapprochement_indicatif"
+   }
+  }
+ ]
+}

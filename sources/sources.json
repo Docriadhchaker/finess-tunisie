@@ -1,0 +1,68 @@
+{
+  "csb": {
+    "titre": "Centres de Soins de Santé de Base en Tunisie",
+    "producteur": "Ministère de la Santé",
+    "jeu": "74134555-7893-40c1-b078-4543a22a0772",
+    "ressource": "bfac161d-f88e-4d9d-9357-ee2daea99f4f",
+    "url": "https://catalog.data.gov.tn/fr/dataset/centres-de-soins-de-sante-de-base-en-tunisie",
+    "fichier": "https://catalog.data.gov.tn/dataset/74134555-7893-40c1-b078-4543a22a0772/resource/bfac161d-f88e-4d9d-9357-ee2daea99f4f/download/centres-de-soins-de-sante-de-base.json",
+    "modification": "2023-03-06",
+    "collecte_utc": "2026-12-21T21:15:44.695408+00:00",
+    "licence": "cc-by",
+    "conditions": "https://data.gov.tn/fr/licences-de-r%C3%A9utilisation-des-donn%C3%A9es-publiques-ouvertes/licence-creative-commons-attribution-cc-by/",
+    "indicateur_ckan_isopen": false,
+    "sha256": "e513d65fe932c5d6d576ae3aa453d1cd980fd499eeccf83407ab76241f2f3aa7"
+  },
+  "hc": {
+    "titre": "Liste des hopitaux de circonscription en Tunisie",
+    "producteur": "Ministère de la Santé",
+    "jeu": "a8a27221-d8ab-4097-8f83-c8b51574fcd1",
+    "ressource": "e7d69053-9e4d-49d6-943b-ce8d84854759",
+    "url": "https://catalog.data.gov.tn/fr/dataset/liste-des-hopitaux-de-circonscription-en-tunisie",
+    "fichier": "https://catalog.data.gov.tn/dataset/a8a27221-d8ab-4097-8f83-c8b51574fcd1/resource/e7d69053-9e4d-49d6-943b-ce8d84854759/download/hopitaux_de_circonscription.csv",
+    "modification": "2023-03-06",
+    "collecte_utc": "2026-12-21T21:15:44.332913+00:00",
+    "licence": "cc-by",
+    "conditions": "https://data.gov.tn/fr/licences-de-r%C3%A9utilisation-des-donn%C3%A9es-publiques-ouvertes/licence-creative-commons-attribution-cc-by/",
+    "indicateur_ckan_isopen": false,
+    "sha256": "b0012875a32617b82e6b98d83abb7a69d813ef8e3c658f6a0881c468cb360b55"
+  },
+  "eps": {
+    "titre": "Liste des établissements publics de santé en Tunisie",
+    "producteur": "Ministère de la Santé",
+    "jeu": "b742f243-d615-4edc-9bc1-7666c417cca6",
+    "ressource": "2cd164ed-755e-4a58-80ed-01b241f90546",
+    "url": "https://catalog.data.gov.tn/fr/dataset/liste-des-etablissements-publics-de-sante-en-tunisie",
+    "fichier": "https://catalog.data.gov.tn/dataset/b742f243-d615-4edc-9bc1-7666c417cca6/resource/2cd164ed-755e-4a58-80ed-01b241f90546/download/etablissements_public_de_sante.csv",
+    "modification": "2023-03-06",
+    "collecte_utc": "2026-12-21T21:15:44.708470+00:00",
+    "licence": "cc-by",
+    "conditions": "https://data.gov.tn/fr/licences-de-r%C3%A9utilisation-des-donn%C3%A9es-publiques-ouvertes/licence-creative-commons-attribution-cc-by/",
+    "indicateur_ckan_isopen": false,
+    "sha256": "4c4e1773056bea444e6c10b179cc3e12bea778b2aec29cb78c1a9d106f838d8f"
+  },
+  "ins": {
+    "titre": "Infrastructure de santé publique",
+    "producteur": "Ministère de la Santé",
+    "diffuseur": "Institut national de la statistique de Tunisie",
+    "url": "https://www.ins.tn/statistiques/122",
+    "modification": "2026-02-11",
+    "collecte_utc": "2026-12-21T21:18:34.539305+00:00",
+    "licence": "Conditions de réutilisation INS",
+    "conditions": "https://ins.tn/conditions-utilisation",
+    "sha256": "f99f77b3b4789cbcf4316a1d4b73270ea605259504a99b5a9057b8962de890fe",
+    "controle": "45 cellules concordantes sur 45 entre le CSV et le tableau de l’INS"
+  },
+  "osm": {
+    "titre": "Objets OpenStreetMap en Tunisie · extrait Geofabrik",
+    "producteur": "© les contributeurs d’OpenStreetMap",
+    "licence": "ODbL 1.0",
+    "conditions": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "url": "https://www.openstreetmap.org/copyright",
+    "fichier": "https://download.geofabrik.de/africa/tunisia/tunisia-261220.osm.pbf",
+    "collecte_utc": "2026-12-21T10:54:11.032122+00:00",
+    "sha256_pbf": "e196e0c51d4ce07a3d68897120aa49e55fe829e9aa72e8b4051b579fa59b74e1",
+    "sha256": "dfba8aa54e53015f96bfda83c9b08c11235e05b76ab6e959b1db503bb10a1561",
+    "traitement": "Sélection de 82 objets. Nœud ou point intérieur calculé sur la surface. Rattachement à une fiche proposé par le projet."
+  }
+}

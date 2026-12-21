@@ -1,0 +1,62 @@
+[
+ {
+  "tn_finess_id": "TN-FINESS-EG-c71e8facdf344c0b840bb4b4fcc4a36a",
+  "id": "tn-hc-224923ede082f928",
+  "reference": "HC-0070",
+  "perimetre": "revue",
+  "nom_fr": "HOPITAL KALAA KEBIRA",
+  "nom_ar": null,
+  "alias": [],
+  "categorie": "HC",
+  "categorie_source": "HC",
+  "facility_type": "HC",
+  "care_level": 1,
+  "niveau_csb": null,
+  "legal_status": null,
+  "university_status": null,
+  "statut": "inconnu",
+  "code_gouv_sante": "51",
+  "gouvernorat": "SOUSSE",
+  "delegation": null,
+  "localite": null,
+  "code_postal": null,
+  "adresse": "Kalaa Kébira, Sousse.",
+  "code_source": "hc_KALAA KEBIRA",
+  "source": "hc",
+  "date_ressource": "2023-03-06",
+  "date_verification": "2026-12-21",
+  "rangs": [
+   70
+  ],
+  "sources": [
+   "https://catalog.data.gov.tn/fr/dataset/liste-des-hopitaux-de-circonscription-en-tunisie",
+   "https://jort.tn/view/journal-officiel/fr/2025/148/loi-2025-17/"
+  ],
+  "historique": [
+   {
+    "dimension": "categorie",
+    "valeur": "HC",
+    "source_url": "https://catalog.data.gov.tn/fr/dataset/liste-des-hopitaux-de-circonscription-en-tunisie",
+    "date_document": "2023-03-06",
+    "debut_effet": null,
+    "fin_effet": null,
+    "date_verification": "2026-12-21"
+   },
+   {
+    "dimension": "decision",
+    "valeur": "Doublon potentiel de HC-0097. Pas de fusion. Hors agrégats.",
+    "source_url": "https://jort.tn/view/journal-officiel/fr/2025/148/loi-2025-17/",
+    "date_document": null,
+    "debut_effet": null,
+    "fin_effet": null,
+    "date_verification": "2026-12-21"
+   }
+  ],
+  "alertes": [
+   "identite_a_departager"
+  ],
+  "entite_juridique": null,
+  "rattachement_id": null,
+  "sites": []
+ }
+]

@@ -1,0 +1,122 @@
+[
+ {
+  "code_gouv_sante": "11",
+  "nom_fr": "TUNIS",
+  "nom_ar": "تونس"
+ },
+ {
+  "code_gouv_sante": "12",
+  "nom_fr": "ARIANA",
+  "nom_ar": "أريانة"
+ },
+ {
+  "code_gouv_sante": "13",
+  "nom_fr": "BEN AROUS",
+  "nom_ar": "بن عروس"
+ },
+ {
+  "code_gouv_sante": "14",
+  "nom_fr": "MANOUBA",
+  "nom_ar": "منوبة"
+ },
+ {
+  "code_gouv_sante": "21",
+  "nom_fr": "NABEUL",
+  "nom_ar": "نابل"
+ },
+ {
+  "code_gouv_sante": "22",
+  "nom_fr": "ZAGHOUAN",
+  "nom_ar": "زغوان"
+ },
+ {
+  "code_gouv_sante": "23",
+  "nom_fr": "BIZERTE",
+  "nom_ar": "بنزرت"
+ },
+ {
+  "code_gouv_sante": "31",
+  "nom_fr": "BEJA",
+  "nom_ar": "باجة"
+ },
+ {
+  "code_gouv_sante": "32",
+  "nom_fr": "JENDOUBA",
+  "nom_ar": "جندوبة"
+ },
+ {
+  "code_gouv_sante": "33",
+  "nom_fr": "LE KEF",
+  "nom_ar": "الكاف"
+ },
+ {
+  "code_gouv_sante": "34",
+  "nom_fr": "SILIANA",
+  "nom_ar": "سليانة"
+ },
+ {
+  "code_gouv_sante": "41",
+  "nom_fr": "KAIROUAN",
+  "nom_ar": "القيروان"
+ },
+ {
+  "code_gouv_sante": "42",
+  "nom_fr": "KASSERINE",
+  "nom_ar": "القصرين"
+ },
+ {
+  "code_gouv_sante": "43",
+  "nom_fr": "SIDI BOUZID",
+  "nom_ar": "سيدي بوزيد"
+ },
+ {
+  "code_gouv_sante": "51",
+  "nom_fr": "SOUSSE",
+  "nom_ar": "سوسة"
+ },
+ {
+  "code_gouv_sante": "52",
+  "nom_fr": "MONASTIR",
+  "nom_ar": "المنستير"
+ },
+ {
+  "code_gouv_sante": "53",
+  "nom_fr": "MAHDIA",
+  "nom_ar": "المهدية"
+ },
+ {
+  "code_gouv_sante": "61",
+  "nom_fr": "SFAX",
+  "nom_ar": "صفاقس"
+ },
+ {
+  "code_gouv_sante": "71",
+  "nom_fr": "GAFSA",
+  "nom_ar": "قفصة"
+ },
+ {
+  "code_gouv_sante": "72",
+  "nom_fr": "TOZEUR",
+  "nom_ar": "توزر"
+ },
+ {
+  "code_gouv_sante": "73",
+  "nom_fr": "KEBILI",
+  "nom_ar": "قبلي"
+ },
+ {
+  "code_gouv_sante": "81",
+  "nom_fr": "GABES",
+  "nom_ar": "قابس"
+ },
+ {
+  "code_gouv_sante": "82",
+  "nom_fr": "MEDENINE",
+  "nom_ar": "مدنين"
+ },
+ {
+  "code_gouv_sante": "83",
+  "nom_fr": "TATAOUINE",
+  "nom_ar": "تطاوين"
+ }
+]
