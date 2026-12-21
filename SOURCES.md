@@ -1,25 +1,52 @@
-# Sources et limites · 21 décembre 2026
+# Sources et conditions de diffusion
 
-Ce registre rassemble des observations datées et des décisions de rapprochement. La présence de deux diffuseurs ne suffit pas à garantir deux observations indépendantes.
+[Retour au registre](README.md) · [Décisions du 21 décembre 2026](CHANGELOG.md) · [Méthodologie](METHODOLOGIE.md)
 
-## Origine et nomenclature
+Pour vérifier une fiche, partez de son champ `historique`. Chaque élément renvoie au document qui étaye un nom, un classement, un statut ou un rattachement. Deux diffuseurs peuvent reprendre la même observation. Il faut donc remonter au producteur avant de considérer les sources comme indépendantes.
 
-- Ministère de la Santé, catalogue national, fichiers du 6 mars 2023. [CSB, PMI et salles](https://catalog.data.gov.tn/fr/dataset/centres-de-soins-de-sante-de-base-en-tunisie), [HC](https://catalog.data.gov.tn/fr/dataset/liste-des-hopitaux-de-circonscription-en-tunisie), [EPS](https://catalog.data.gov.tn/fr/dataset/liste-des-etablissements-publics-de-sante-en-tunisie). Les notices indiquent cc-by sans version, le champ CKAN isopen vaut false. Les producteurs, URLs, dates, empreintes et licences déclarées figurent dans sources/sources.json. Transformation par harmonisation des libellés, ventilation des catégories, regroupement de six répétitions, ajout des clés et suppression des contacts dans l’API.
-- Annuaires ministériels [HR](https://santetunisie.rns.tn/fr/component/hopitauxregionaux/?idg=100&start=0) et [EPS](https://santetunisie.rns.tn/fr/component/eps/?idg=100&start=0). Vues nationale et régionale vérifiées pour les 58 entrées. Les mises à jour de page ne datent pas les fiches individuelles.
-- Portail ministériel [en français](https://www.sante.tn/fr/etablissements-publiques) et [en arabe](https://www.sante.tn/ar/etablissements-publiques). Rapprochement par nom, nature et territoire, jamais par la seule position dans une page. Les mentions bilingues sont attribuées au portail. Le code d’une fiche reste stable si la page change.
-- [Carte sanitaire 2023](https://www.sante.tn/sites/default/files/2025-08/carte-sanitaire-2023_compressed.pdf#page=31), tableaux 6, 8 et 17. Les nomenclatures de première ligne ne permettent pas de déduire le niveau individuel d’un CSB.
-- [Projet annuel de performance Santé 2024, ministère des Finances](https://www.finances.gov.tn/sites/default/files/2024-01/%D8%A7%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D8%A7%D9%84%D8%B3%D9%86%D9%88%D9%8A%20%D9%84%D9%84%D8%A3%D8%AF%D8%A7%D8%A1%20%D9%84%D9%85%D9%87%D9%85%D8%A9%20%D8%A7%D9%84%D8%B5%D8%AD%D8%A9%202024.%D9%86%D9%87%D8%A7%D8%A6%D9%8A.pdf#page=142), p. 142 pour les textes de création des EPS historiques et p. 106–107 pour des hôpitaux prioritaires. Le programme de santé sert de source secondaire pour les anciens textes de création.
-- [Journal officiel du 6 février 2024](https://jort.tn/view/journal-officiel/fr/2024/020/), décrets 2024-106 à 109 pour Nabeul, Médenine, Bizerte et Kairouan. [JORT 57](https://lake.jort.tn/journal-officiel/fr/2024/057.pdf#page=3), décrets 2024-232 à 234 pour Hencha, Kalet Snen et la clinique de Monastir. [Décret 2023-295](https://jort.tn/view/journal-officiel/fr/2023/043/decret-2023-295/) pour la dénomination à Kasserine.
-- [Loi 2025-17 portant loi de finances pour 2026](https://jort.tn/view/journal-officiel/fr/2025/148/loi-2025-17/), tableaux de la mission Santé, pages imprimées 3394 à 3398. Les numéros 181–185 documentent une divergence nominative avec le portail de la Santé. Le découpage budgétaire ne fixe ni le niveau des soins ni le nombre des implantations.
-- [Appel d’offres de l’hôpital Ibn El Jazzar](https://www.marchespublics.gov.tn/fr/appels-doffres/Tender-104983) et [Atlas de Kairouan](https://www.mehat.gov.tn/wp-content/uploads/2024/02/AtlasKairouanFrv2.pdf#page=65) pour les Aghlabites. Pour Béja, la [désignation conjointe de la maternité et de l’hôpital régional](https://jort.tn/view/journal-officiel/fr/2024/146/arrete-2024-12-03-ministere-economie/) soutient un rattachement documentaire, à confirmer institutionnellement.
-- [Ministère de la Santé via INS](https://www.ins.tn/statistiques/122), Infrastructure de santé publique, 2016–2024, mise à jour du 11 février 2026. Les 45 valeurs ont été contrôlées. Maintenir attribution et date selon les [conditions de l’INS](https://ins.tn/conditions-utilisation).
+## Annuaires et nomenclatures
+
+| Source | Utilisation dans le registre |
+|---|---|
+| Catalogue national du ministère de la Santé, fichiers du 6 mars 2023 pour les [CSB, PMI et salles](https://catalog.data.gov.tn/fr/dataset/centres-de-soins-de-sante-de-base-en-tunisie), les [HC](https://catalog.data.gov.tn/fr/dataset/liste-des-hopitaux-de-circonscription-en-tunisie) et les [EPS](https://catalog.data.gov.tn/fr/dataset/liste-des-etablissements-publics-de-sante-en-tunisie) | Harmonisation des libellés, répartition en catégories, regroupement de six répétitions et attribution des identifiants. Les contacts bruts restent hors des réponses de l’API. |
+| Annuaires ministériels des [HR](https://santetunisie.rns.tn/fr/component/hopitauxregionaux/?idg=100&start=0) et des [EPS](https://santetunisie.rns.tn/fr/component/eps/?idg=100&start=0) | Comparaison des vues nationales et régionales pour les 58 entrées. La date de mise à jour d’une page renseigne sur la page entière, sans dater chaque fiche. |
+| Portail ministériel [en français](https://www.sante.tn/fr/etablissements-publiques) et [en arabe](https://www.sante.tn/ar/etablissements-publiques) | Les libellés bilingues sont attribués au portail. Le rapprochement s’appuie sur le nom, la nature de la structure et le territoire. La position d’une ligne peut changer sans affecter l’identifiant. |
+| [Carte sanitaire 2023](https://www.sante.tn/sites/default/files/2025-08/carte-sanitaire-2023_compressed.pdf#page=31), tableaux 6, 8 et 17 | Comparaison des nomenclatures de première ligne et des effectifs territoriaux. Les tableaux agrégés laissent le type individuel des CSB indéterminé. |
+
+[`sources/sources.json`](sources/sources.json) indique les producteurs, les URL, les dates, les empreintes et les licences déclarées. Les trois notices du catalogue mentionnent `cc-by` sans préciser de version, tandis que le champ CKAN `isopen` vaut `false`.
+
+## Classements et textes juridiques
+
+Les pièces suivantes permettent de distinguer le classement sanitaire, la personnalité juridique et la désignation budgétaire. Les [décisions par établissement](sources/decisions.json) et les [références documentaires](sources/references.json) conservent les liens utilisés pour cette édition.
+
+| Document | Éléments vérifiés |
+|---|---|
+| [Projet annuel de performance Santé 2024, ministère des Finances](https://www.finances.gov.tn/sites/default/files/2024-01/%D8%A7%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D8%A7%D9%84%D8%B3%D9%86%D9%88%D9%8A%20%D9%84%D9%84%D8%A3%D8%AF%D8%A7%D8%A1%20%D9%84%D9%85%D9%87%D9%85%D8%A9%20%D8%A7%D9%84%D8%B5%D8%AD%D8%A9%202024.%D9%86%D9%87%D8%A7%D8%A6%D9%8A.pdf#page=142) | Les pages 106 et 107 mentionnent des hôpitaux prioritaires. La page 142 fournit une source secondaire pour les textes de création des EPS historiques. |
+| [Journal officiel du 6 février 2024](https://jort.tn/view/journal-officiel/fr/2024/020/) | Les décrets `2024-106` à `2024-109` concernent Nabeul, Médenine, Bizerte et Kairouan. |
+| [JORT 57](https://lake.jort.tn/journal-officiel/fr/2024/057.pdf#page=3) | Les décrets `2024-232` à `2024-234` concernent Hencha, Kalet Snen et la clinique dentaire de Monastir. |
+| [Décret 2023-295](https://jort.tn/view/journal-officiel/fr/2023/043/decret-2023-295/) | Dénomination de l’hôpital de Kasserine. |
+| [Loi 2025-17 portant loi de finances pour 2026](https://jort.tn/view/journal-officiel/fr/2025/148/loi-2025-17/) | Les tableaux de la mission Santé, pages imprimées 3394 à 3398, permettent de comparer les libellés des lignes 181 à 185 et de rapprocher les lignes 186 à 216 des HR. Le niveau de soins et le nombre d’implantations doivent être établis à partir d’autres sources. |
+
+À Kairouan, l’[appel d’offres de l’hôpital Ibn El Jazzar](https://www.marchespublics.gov.tn/fr/appels-doffres/Tender-104983) et l’[Atlas de Kairouan](https://www.mehat.gov.tn/wp-content/uploads/2024/02/AtlasKairouanFrv2.pdf#page=65) étayent le rattachement de l’unité des Aghlabites. À Béja, la [désignation conjointe de la maternité et de l’hôpital régional](https://jort.tn/view/journal-officiel/fr/2024/146/arrete-2024-12-03-ministere-economie/) fournit un indice documentaire qui reste à confirmer institutionnellement.
+
+## Séries statistiques
+
+L’INS diffuse la série [*Infrastructure de santé publique*](https://www.ins.tn/statistiques/122) du ministère de la Santé pour les années 2016 à 2024. La mise à jour consultée date du 11 février 2026. Les 45 valeurs de [`sources/infrastructure.csv`](sources/infrastructure.csv) concordent avec le tableau de l’INS. Conservez la date et l’attribution prévues par les [conditions de l’INS](https://ins.tn/conditions-utilisation).
 
 ## Géographie
 
-© [contributeurs OpenStreetMap](https://www.openstreetmap.org/copyright). [Extrait Geofabrik](https://download.geofabrik.de/africa/tunisia.html). La couche des liens et points est livrée intégralement dans data/sites.geojson sous [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Conserver le crédit, le lien de licence et les conditions de partage à l’identique de la couche dérivée. Ne pas attribuer la licence du code à ces données.
+Les géométries publiées proviennent exclusivement d’OpenStreetMap. La couche complète de points et de liens [`data/sites.geojson`](data/sites.geojson) contient 109 objets, dont 28 nœuds et 81 points intérieurs. L’API indique la méthode dans `methode`. Un point intérieur situe la structure dans son emprise, sans repérer son entrée.
 
-Aux 82 points de l’édition précédente s’ajoutent 27 objets contrôlés sur la géométrie de leur emprise. Le contrôle interne compare les colonnes X et Y d’[AGEOS](https://www.arcgis.com/home/item.html?id=445b6989de9c419b971fa8c0ca312ebe) avec l’hypothèse WGS 84 / UTM 32N de l’audit géographique. Même délégation dans les [limites INS diffusées par HDX](https://data.humdata.org/dataset/cod-ab-tun), distance à l’emprise au plus 100 m et marge administrative minimale de 50 m. Les géométries diffusées sont exclusivement issues d’OSM. Une position intérieure ne représente pas l’entrée du bâtiment.
+**Attribution de la couche** · © [contributeurs OpenStreetMap](https://www.openstreetmap.org/copyright) · [Extrait Geofabrik](https://download.geofabrik.de/africa/tunisia.html) · [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Conservez le crédit et le lien de licence, ainsi que les conditions de partage à l’identique de la couche dérivée. Cette licence s’applique à la couche OSM indépendamment du choix de licence du code.
 
-## Conditions de diffusion
+### Contrôle des emprises
 
-Les réponses identifient les sources et les transformations. Les licences des annuaires Web et du portail ministériel restent à confirmer avant redistribution publique des enrichissements dérivés, en particulier des libellés bilingues. Aucun droit général n’est présumé par simple accès public. Les dossiers de collecte et de revue ne sont pas destinés à une publication automatique. Le code, les sources brutes, le répertoire, les statistiques et les points géographiques nécessitent des décisions de licence distinctes. Les données ne bénéficient d’aucune garantie sur l’activité présente. Les rattachements de soins, les conventions CNAM et les relations financières non établies ne sont pas déduits.
+Pour les 27 objets ajoutés aux 82 points antérieurs, l’audit a interprété les colonnes `X` et `Y` d’[AGEOS](https://www.arcgis.com/home/item.html?id=445b6989de9c419b971fa8c0ca312ebe) selon l’hypothèse WGS 84 / UTM 32N. Les points de contrôle devaient se trouver dans la même délégation selon les [limites INS diffusées par HDX](https://data.humdata.org/dataset/cod-ab-tun), à 100 m au plus de l’emprise et à au moins 50 m de la limite administrative.
+
+Ces coordonnées servent au contrôle interne. La [recherche de paires à vérifier](METHODOLOGIE.md#critères-de-rapprochement) applique un seuil distinct sur la distance entre deux points.
+
+## Réutilisation
+
+La réutilisation s’évalue séparément pour le code, les sources brutes, le registre documentaire, les séries statistiques et la couche géographique. L’accès public à un annuaire ne suffit pas à établir les droits de redistribution des contenus dérivés. Ceux des annuaires Web et du portail ministériel restent à confirmer, en particulier pour les libellés bilingues.
+
+Conservez les provenances et les transformations lors d’un export. Réservez les dossiers de collecte et les fichiers de revue au contrôle qualité. Les rattachements de soins, les conventions CNAM et les relations financières demandent chacun une preuve spécifique.

@@ -1,107 +1,169 @@
-# FINESS Tunisie · API 1.1.0
+# FINESS Tunisie
 
-Référentiel documentaire indépendant des structures sanitaires en Tunisie. Les identifiants TN-FINESS sont propres à ce projet. Ils ne constituent ni un identifiant administratif tunisien ni une immatriculation FINESS française.
+D’un annuaire tunisien à l’autre, un même hôpital peut apparaître sous plusieurs noms ou changer de catégorie. FINESS Tunisie rapproche ces mentions pour que chercheurs, ingénieurs et institutions puissent comparer les territoires et prototyper des services de santé numérique. L’édition du **21 décembre 2026** rassemble **1 607 fiches** consultables via l’**API 1.1.0**, avec des identifiants `TN-FINESS` propres au projet.
 
-**Édition du 21 décembre 2026.** Les sources couvrent plusieurs dates. La vérification est documentaire. L’ouverture, la disponibilité des spécialités et l’accès aux urgences sont inconnus. Les distances mesurent la séparation géographique de sites référencés et ne permettent pas de choisir une destination de soins.
+> **Périmètre et limites**
+>
+> La vérification est exclusivement documentaire. Le registre reste partiel et ses clés sont indépendantes des identifiants administratifs tunisiens et du FINESS français. La date de la source, celle de sa vérification et la date d’effet juridique peuvent différer.
+>
+> L’ouverture, les spécialités disponibles et l’accès aux urgences restent inconnus. Toutes les fiches portent `statut="inconnu"`. Les distances géodésiques concernent 109 sites dont les entrées restent à vérifier. Elles ne permettent pas d’orienter un patient.
 
-## Lancer en local
+## Que compte le registre ?
 
-Python 3.11, sans secret ni service externe. Depuis ce répertoire, dans un environnement virtuel actif, installer puis démarrer.
+Les fiches des 24 gouvernorats sont comptées une seule fois, par `categorie` et `perimetre`, à partir de [`data/clean_finess_tn.json`](data/clean_finess_tn.json).
 
-~~~sh
+| Catégorie | Libellé | `socle` | `complement` | Total |
+|---|---|---:|---:|---:|
+| `CSB` | Centre de santé de base | 1 093 | 0 | 1 093 |
+| `HC` | Hôpital de circonscription | 112 | 0 | 112 |
+| `HR` | Hôpital régional | 31 | 0 | 31 |
+| `EPS` | Établissement public de santé | 28 | 0 | 28 |
+| `SALLE` | Salle de soins | 0 | 231 | 231 |
+| `PMI` | Centre de protection maternelle et infantile | 0 | 112 | 112 |
+| **Ensemble** | | **1 264** | **343** | **1 607** |
+
+**Repères de lecture**
+
+- **Type de structure.** Le portail ministériel attribue la mention `HU` (hôpital universitaire) à 26 structures. Par convention, seuls les 18 hôpitaux de ce groupe sont classés comme centres hospitalo-universitaires (`CHU`). Ils font déjà partie des 28 `EPS`.
+- **Statut juridique.** Le champ `legal_status` distingue notamment les `EPS` des `EPA` (établissements publics à caractère administratif). Le conventionnement avec la Caisse nationale d’assurance maladie (CNAM) reste inconnu.
+- **Sources.** L’Institut national de la statistique (INS) diffuse les séries nationales. Les points proviennent d’OpenStreetMap (OSM), sous Open Database License (ODbL 1.0).
+
+## Pourquoi cette API ?
+
+Pour une analyse ponctuelle, vous pouvez ouvrir [`data/fiches.csv`](data/fiches.csv). Si vous intégrez le registre à une application, [`api.py`](api.py) vous évite de refaire les jointures et les calculs dans chaque client.
+
+- **Relier les sites aux fiches.** Pour respecter le régime de réutilisation propre à OSM (ODbL 1.0), la couche [`data/sites.geojson`](data/sites.geojson) reste séparée de `data/clean_finess_tn.json` et `data/fiches.csv`. Au démarrage, l’API utilise `properties.tn_finess_id` pour remplir en mémoire les tableaux `sites`, vides dans le JSON de référence.
+- **Conserver les anciens liens.** Pour préserver la compatibilité avec la première version, `/v1/etablissements` conserve le périmètre `socle`, qui compte désormais 1 264 fiches. Le détail accepte les références comme `HC-0060`, les anciennes clés `id` et les identifiants `tn_finess_id`.
+- **Chercher en français et en arabe.** L’API normalise les termes de recherche et combine les filtres territoriaux, sanitaires et juridiques. Le champ `nom_ar` est renseigné sur 57 fiches.
+- **Mesurer la proximité.** L’API calcule les distances sur l’ellipsoïde WGS 84 sans PostGIS et désactive la mise en cache de ces réponses avec `Cache-Control: no-store`.
+- **Intégrer le service.** Le contrat [`openapi.json`](openapi.json) décrit les paramètres et les modèles de réponse.
+
+### Deux pièges pour l’intégration
+
+1. **Le périmètre par défaut dépend de la route.** Sans filtre, `/v1/etablissements` utilise `socle`, tandis que `/etablissements`, `/v1/stats` et `/v1/etablissements/proximite` utilisent `tous`. Utilisez `perimetre=tous` pour comparer les résultats sur les 1 607 fiches. Sans `perimetre` explicite, les filtres `categorie=PMI` et `categorie=SALLE` sélectionnent `complement`.
+2. **Une fiche accessible en détail peut être hors décompte.** La route `/etablissements/{tn_finess_id}` résout aussi les deux unités rattachées et l’observation `HC-0070` en revue. Vérifiez `data.perimetre` avant de compter la fiche. Seuls `socle` et `complement` alimentent les listes et les agrégats.
+
+## Lancer et interroger le service
+
+Activez un environnement virtuel Python 3.11 et exécutez ces commandes à la racine du dépôt.
+
+```sh
 python -m pip install -r requirements.txt
 python -m uvicorn api:app --host 127.0.0.1 --port 8000 --no-access-log
-~~~
+```
 
-Ouvrir [Swagger UI](http://127.0.0.1:8000/docs), [OpenAPI](http://127.0.0.1:8000/openapi.json) ou la [sonde](http://127.0.0.1:8000/healthz). Les données et les routes fonctionnent hors ligne. Le navigateur accède au CDN de Swagger pour afficher /docs.
+Le service fonctionne hors ligne, sans clé d’accès. Vous pouvez vérifier le [démarrage](http://127.0.0.1:8000/healthz) et consulter le [contrat OpenAPI](http://127.0.0.1:8000/openapi.json) en local. L’interface [Swagger UI](http://127.0.0.1:8000/docs) charge ses ressources depuis un CDN.
 
-## Lire le registre
+### Exemple · retrouver un hôpital après un reclassement
 
-| Appel GET | Interprétation |
+Dans un second terminal, cherchez Tabarka avec sa référence historique.
+
+```sh
+curl -sS http://127.0.0.1:8000/etablissements/HC-0060
+```
+
+Cet extrait de la réponse montre comment distinguer la catégorie d’origine (`categorie_source`) de celle retenue dans le registre (`categorie`).
+
+```json
+{
+  "data": {
+    "reference": "HC-0060",
+    "nom_fr": "Hôpital régional de Tabarka",
+    "nom_ar": "المستشفى الجهوي بطبرقة",
+    "categorie": "HR",
+    "categorie_source": "HC",
+    "care_level": 2,
+    "statut": "inconnu",
+    "perimetre": "socle"
+  }
+}
+```
+
+### Routes en lecture
+
+| Requête `GET` | Résultat |
 |---|---|
-| /etablissements | Tous les types. 1 607 fiches, pages de 25, limite 100 |
-| /etablissements?categorie=HR&gouvernorat=21 | Hôpitaux régionaux du gouvernorat de Nabeul |
-| /etablissements?gouvernorat=Ariana&delegation=La%20Soukra&categorie=CSB&statut=inconnu | Filtre territorial sur la délégation source |
-| /etablissements?categorie=EPS | 28 fiches avec statut EPS documenté, dont 18 hôpitaux classés CHU dans la projection |
-| /etablissements?categorie=CHU | Type de structure, sous-ensemble des EPS de cette édition |
-| /etablissements/{tn_finess_id} | Détail, provenance, historique, sites, rattachements, entité juridique si documentée |
-| /etablissements/HC-0060 | Ancienne référence de Tabarka, classé HR, identifiant conservé |
-| /entites/{ej_id} | Entité et liens vers les structures |
-| /unites | Maternité de Béja et unité des Aghlabites, avec leur rattachement |
-| /etablissements/proximite?lat=36.8&lon=10.16&rayon_km=5 | Distance géodésique WGS 84, en km. Rayon strictement positif, au plus 500 |
-| /stats?gouvernorat=تونس | Comptes par catégorie, gouvernorat et type sur les fiches retenues |
-| /v1/statistiques?annee=2024 | Série ministérielle diffusée par l’INS. Les 45 valeurs du CSV concordent avec son tableau |
-| /v1/meta | Millésimes, sources, limites et attributions |
-| /v1/gouvernorats | Les 24 gouvernorats, codes de santé et libellés éditoriaux arabes |
-| /v1/sites.geojson | Les 109 objets de la couche OSM et les identifiants de liaison |
-| /v1/exports/fiches.csv et /v1/exports/fiches.json | Export documentaire sans ajout des géométries OSM |
+| `/etablissements` et `/v1/etablissements` | Liste paginée avec `page` et `limite`, 25 fiches par défaut et 100 au maximum par page. |
+| `/etablissements?categorie=HR&gouvernorat=21` | Hôpitaux régionaux du gouvernorat de Nabeul. |
+| `/etablissements?categorie=EPS` et `/etablissements?categorie=CHU` | Le filtre `categorie` accepte la catégorie de décompte ou le type de structure (`facility_type`). |
+| `/etablissements/{tn_finess_id}` et `/v1/etablissements/{tn_finess_id}` | Fiche, sources, historique, sites, unités et entité juridique lorsqu’elle est documentée. |
+| `/entites/{ej_id}` | Entité juridique et identifiants des structures associées. |
+| `/unites` | Unités et rattachements. |
+| `/etablissements/proximite?lat=36.8&lon=10.16&rayon_km=5` et `/v1/etablissements/proximite` | Sites par distance croissante. Les deux routes exigent `lat`, `lon` et `rayon_km`, avec `0 < rayon_km ≤ 500`. |
+| `/stats` et `/v1/stats` | Effectifs par catégorie, gouvernorat et type avec les filtres de la liste, sans `page` ni `limite`. |
+| `/v1/statistiques?annee=2024` | Série nationale du ministère de la Santé diffusée par l’INS, indépendante du décompte de `/stats`. |
+| `/v1/meta` | Sources, millésimes et attributions. |
+| `/v1/gouvernorats` | Codes santé et libellés français et arabes des gouvernorats. |
+| `/v1/sites.geojson` | Couche OSM avec les clés de liaison. Cherchez un libellé OSM avec `q` ou filtrez une fiche avec `id`. |
+| `/v1/exports/fiches.csv` et `/v1/exports/fiches.json` | Exports documentaires sans les géométries OSM. |
 
-La variante /v1/etablissements conserve le périmètre socle de la première API, porté à 1 264 fiches. Les filtres PMI et SALLE sélectionnent automatiquement le complément de 343 fiches. Utiliser perimetre=tous pour comparer avec /etablissements. La variante /v1/stats utilise toutes les catégories par défaut. Le paramètre q cherche les termes dans les noms, alias, adresses, références et codes. Les noms arabes sont facultatifs. Les recherches des libellés OSM se font dans /v1/sites.geojson?q=… . Le gouvernorat accepte son code santé ou son nom français ou arabe. Une délégation absente ne passe pas un filtre de délégation.
+Pour retrouver les CSB de La Soukra, combinez les filtres dans `/etablissements?gouvernorat=Ariana&delegation=La%20Soukra&categorie=CSB&statut=inconnu`. La recherche `q` porte sur les noms, alias, adresses, localités, références et codes. Pour `gouvernorat`, utilisez le code santé ou le nom français ou arabe, comme dans `/stats?gouvernorat=تونس`. Le filtre `delegation` écarte les fiches où cette valeur manque. Les filtres `code_postal`, `avec_gps` et `legal_status` permettent d’affiner la sélection.
 
-Les statuts sont actif, ferme, en_renovation, inconnu. Toutes les fiches de cette édition sont à inconnu. Un niveau de CSB absent ne devient jamais 1 par défaut. Le champ care_level est la ligne de soins et niveau_csb le type I à IV. Les valeurs null signifient « information non établie ». Les filtres legal_status, niveau_csb, care_level, avec_gps, code_postal, page et limite figurent dans le contrat. Erreurs 400 ou 422 sur les filtres invalides, 404 pour un identifiant inconnu. Les anciennes clés et références restent acceptées en lecture. Les six classes de décompte sont disjointes. Les effectifs par type et par statut se recoupent.
+Distinguez **la ligne de soins** (`care_level`, de 1 à 3) du **type de CSB** (`niveau_csb`, de 1 à 4). Les 1 093 CSB relèvent de la première ligne, mais leur type individuel reste `null`, sans attribution du niveau 1 par défaut. Dans les champs facultatifs, `null` signifie que l’information n’est pas établie.
+
+Le filtre `statut` accepte `actif`, `ferme`, `en_renovation` et `inconnu`. L’API renvoie `400` ou `422` pour un filtre invalide et `404` pour un identifiant inconnu.
 
 ## Ce qui change
 
-- Les 36 entrées de l’ancien annuaire régional sont tracées dans sources/decisions.json. La projection retient 29 HR, 5 hôpitaux universitaires au statut EPS et 2 unités. Le centre de maternité est associé à l’hôpital de Béja sur preuve documentaire. Les Aghlabites sont rattachés à Ibn El Jazzar. Aucune fusion des sites n’a été effectuée.
-- Tabarka et Nefta conservent les deux anciennes fiches HC et passent en HR. Leurs noms figurent au programme de performance 2024 et aux lignes 193 et 208 du budget 2026. Le passage au statut HR n’est pas daté arbitrairement. Les 31 HR retenus ont chacun un rapprochement avec une ligne distincte du budget 2026, de 186 à 216. Le budget n’établit pas à lui seul une catégorie de soins.
-- Sur les 22 entrées de l’annuaire EPS, 19 correspondent aux fiches historiques, y compris l’Institut national de neurologie et Mongi Ben Hamida. Trois s’ajoutent, l’Institut Pasteur, le centre de traumatologie et des grands brûlés et le complexe sanitaire de Djebel Oust. Les cinq anciens HR de Mahdia, Nabeul, Médenine, Bizerte et Kairouan et la clinique dentaire de Monastir portent le nombre de statuts EPS documentés à 28. Ce chiffre ne représente pas un total officiel de tous les EPS tunisiens. Les hôpitaux militaires sont hors périmètre.
-- Les cinq ajouts de circonscription sont Hencha, Kalet Snen, Sers, Joumine et Chrarda. Le portail de la Santé les classe HC, les lignes 181 à 185 de la loi de finances 2026 les qualifient de régionaux. Les deux premiers disposent aussi de décrets de création comme HC et EPA. Le classement sanitaire est retenu avec un avertissement. L’hôpital d’El Hamma a également un libellé divergent dans un document de performance.
-- HC-0070 est consultable en revue. Le lien possible avec HC-0097 à Kalaâ Kébira reste indécis. La seconde fiche a un nom distinctif attesté et une ligne budgétaire. Aucun contact ou point n’a été transféré.
-- Bilan de migration, 1 565 fiches antérieures, 43 nouvelles fiches autonomes et 1 ancienne observation isolée. Les 2 unités sont conservées hors agrégats. Les 1 093 CSB, 112 PMI et 231 salles restent séparés. La Carte sanitaire 2023 inclut notamment 92 PMI dans son total de 2 102 CSSB. Les 2 104 de 2024 sont un autre millésime. Les recoupements ne mesurent pas l’exhaustivité nationale.
+L’édition 1.1.0 documente les 36 entrées de l’annuaire régional et distingue les établissements autonomes des unités rattachées.
+Les établissements reclassés gardent leurs références historiques, tandis que les rapprochements incertains restent en revue, sans fusion.
+Le [journal de l’édition](CHANGELOG.md) détaille les décisions, les écarts entre sources et le passage de 1 565 à 1 607 fiches.
 
-## Identités et schémas
+## Reproduire l’édition
 
-**Les clés sont attribuées une seule fois**, sous la forme TN-FINESS-<classe>-<UUID v4 hexadécimal>. EG désigne la fiche de structure géographique, EJ la personne morale, SI le site, UN une unité. sources/identifiants.json conserve les clés affectées. Sauvegarder ce fichier avec chaque version. Une correction de nom, de coordonnées ou de classement ne modifie jamais la clé. Une nouvelle personnalité juridique reçoit une nouvelle EJ. Les anciennes personnes morales dissoutes ne sont pas reconstruites sans dossier d’identité. Le lien EJ vers EG est documenté pour 28 EPS et 2 EPA. Le conventionnement CNAM est une relation distincte et demeure inconnu.
+Installez les dépendances de développement dans une copie de travail. Les tests et la reconstruction s’exécutent ensuite hors ligne.
 
-Un rang de fichier est une preuve propre à un millésime. Les références historiques sont gelées. Lors d’une nouvelle collecte, faire correspondre les nouveaux rangs à ces références avant toute mise à jour. Si la même référence est réutilisée pour un autre établissement, créer une nouvelle ancre de registre. La commande normale refuse les clés absentes. Après approbation d’une nouvelle ancre dans une copie de travail, l’option --attribuer-nouveaux-ids alloue seulement les identifiants manquants. Ne jamais régénérer le registre entier.
-
-- schema/finess.schema.json valide le tableau des fiches. modeles.py vérifie aussi les relations métier.
-- schema/registre.sql sépare personnes morales, rattachements, adresses, implantations, conventions, assertions, observations et séries. Le code de gouvernorat santé et les codes de délégation d’autres systèmes sont des espaces de noms distincts. Un libellé de délégation non codé reste dans delegation_brute.
-- Les concepts sont inspirés de [FHIR R4 Organization](https://hl7.org/fhir/R4/organization.html) et [Location](https://hl7.org/fhir/R4/location.html). Ce service REST n’implémente pas un serveur FHIR et ne revendique aucune homologation.
-- La dernière vérification documentaire, la date de la source et la validité juridique ont des champs différents. Une date de signature ne suffit pas à déduire l’ouverture d’un site. Les codes HU sont des observations de portail. Le classement CHU des hôpitaux portant ce libellé est une convention de la projection. Les instituts et centres spécialisés conservent leur propre type.
-
-## Reproduction et import
-
-Dans un environnement de développement Python 3.11, installer les dépendances, lancer les contrôles et reconstruire le lot.
-
-~~~sh
+```sh
 python -m pip install -r requirements-pipeline.txt
 python -m pytest -q
 python pipeline.py --sortie lot_verifie
-~~~
+```
 
-La première construction est hors ligne. Le script lit les 1 571 lignes JSON et CSV du catalogue, contrôle leurs empreintes et leurs rangs, rejoue les six répétitions exactes et les décisions versionnées, puis valide les clés et les comptes. Les données de départ v1.json et les rapprochements sémantiques sont figés. Les contacts bruts des deux CSV d’entrée ne figurent jamais dans les réponses. L’export JSON de référence garde les tableaux sites vides. L’API les remplit depuis la couche OSM distincte lors du chargement. Les références croisées figurent dans properties.tn_finess_id.
+[`sources/v1.json`](sources/v1.json) conserve les 1 565 fiches historiques et leurs références. [`tests/test_v1.py`](tests/test_v1.py) vérifie la reconstruction, la continuité des identifiants, les décisions de classement et le comportement de l’API. Le test de reconstruction et `pipeline.py` régénèrent aussi `schema/finess.schema.json` dans le projet, même avec `--sortie`.
 
-~~~sh
+### Examiner de nouvelles sources
+
+Les deux collectes nécessitent un accès réseau. Choisissez un nouveau répertoire de sortie pour chaque commande.
+
+```sh
+# Collecter séparément les vues françaises et arabes des 24 gouvernorats
 python collecte.py recollecte_regions
+```
+
+```sh
+# Télécharger les ressources du catalogue, le tableau INS et les pages ministérielles
 python ingestion.py --collecte --sortie recollecte_sources
+```
+
+```sh
+# Comparer les fichiers locaux au registre et préparer la revue
 python ingestion.py "entree.xlsx" "points.geojson" "conventionnes.csv" --sortie imports_01
-~~~
+```
 
-La première commande pagine les vues françaises et arabes des 24 gouvernorats et conserve les langues sur des lignes distinctes. La deuxième télécharge les ressources du catalogue, le tableau INS et les pages ministérielles référencées dans les décisions, avec journal. Les fichiers .bin portent leur URL dans collecte.json. Les nouveaux lots restent séparés. Les données OSM peuvent être fournies sous forme d’export WGS 84, et les listes CNAM sous forme de fichiers institutionnels sans données de patients. Aucun accès CNAM privé n’est nécessaire. Les liens existants ne présument aucune convention.
+La [méthodologie](METHODOLOGIE.md) décrit les formats acceptés, les rapprochements et la validation humaine. Les clés `TN-FINESS` comportent une classe et un suffixe de 32 caractères hexadécimaux minuscules. Conservez [`sources/identifiants.json`](sources/identifiants.json) avec chaque édition pour garantir leur stabilité.
 
-La troisième commande accepte les CSV UTF-8 ou Windows-1252, XLS, XLSX, JSON et GeoJSON. Les candidats sont comparés entre eux et au registre. Les fichiers candidats.json et a_verifier.csv restent hors diffusion. Le blocage utilise le gouvernorat et, si disponibles des deux côtés, les délégations. Les noms FR et AR sont comparés dans leur langue après normalisation. Un score entier thefuzz supérieur à 85 ou une distance géodésique inférieure à 100 m déclenche une revue, y compris entre territoires pour la distance. Le score de priorité sur 100 additionne 65 % du score de nom, au plus 20 points pour la proximité, 10 pour le territoire et 5 pour la délégation. Ce score n’est pas une probabilité. Une distance faible entre deux établissements spécialisés ne justifie pas leur fusion.
+## Charger PostgreSQL et PostGIS en option
 
-Les correspondances nouvelles n’entrent dans clean_finess_tn.json qu’après inscription d’une décision documentée. Les seuils de contrôle de pipeline.py et les tests sont ceux de l’édition. Les ajuster explicitement pour changer le périmètre. Le fichier data/a_verifier.csv contient des paires et des attributs à examiner, dont des noms communs entre catégories distinctes. Les liens incertains sont exclus du registre. Des fiches documentées peuvent figurer dans la revue d’un attribut ou d’une relation.
+Pour travailler en SQL, partez d’une base vide compatible avec PostGIS. L’API continue à lire les fichiers JSON.
 
-## PostgreSQL et PostGIS facultatifs
-
-L’API livrée sert les fichiers JSON. L’import SQL facultatif s’effectue dans une base vide préparée pour PostGIS. Il ne modifie pas le moteur utilisé par l’API.
-
-~~~sh
+```sh
 python exporter_sql.py charger_lot.sql
 psql -v ON_ERROR_STOP=1 -f schema/registre.sql -f charger_lot.sql
-~~~
+```
 
-Le chargeur contrôle les totaux avant validation de sa transaction. Une seconde exécution sur le même schéma doit échouer. Le test local a utilisé PostgreSQL embarqué dans PGlite et son extension PostGIS expérimentale. Tester le déploiement sur l’instance PostgreSQL cible avant la bascule.
+Le schéma s’installe une seule fois et le chargeur contrôle les totaux avant de valider la transaction. Consultez la [note de validation SQL](CHANGELOG.md#validation-sql) avant la mise en production.
 
-## Déploiement et droits
+## Déployer avec Docker
 
-~~~sh
+```sh
 docker build -t finess-tn:1.1.0 .
 docker run --rm --read-only --cap-drop=ALL -p 127.0.0.1:8000:8000 finess-tn:1.1.0
-~~~
+```
 
-Le conteneur exécute un utilisateur non privilégié. Il ne contient ni originaux de collecte ni identifiants privés. [GitHub Actions](https://github.com/Docriadhchaker/finess-tunisie/actions/workflows/controle.yml) exécute les tests, construit l’image Linux et vérifie que `/healthz` confirme le chargement des 1 607 fiches. Le dépôt ne fournit aucun hébergement public de l’API. Installer derrière HTTPS, limiter les requêtes, contrôler les dépendances et éviter les journaux de requêtes de proximité. Le cache de proximité est désactivé. La lecture publique autorise CORS. Pour revenir en arrière, conserver l’image et le lot précédents.
+[GitHub Actions](https://github.com/Docriadhchaker/finess-tunisie/actions/workflows/controle.yml) exécute les tests, construit l’image Linux et vérifie le chargement des 1 607 fiches avec `/healthz`. Le conteneur utilise un compte non privilégié, sans sources brutes ni identifiants privés.
 
-Voir [SOURCES.md](SOURCES.md) pour les dates et les conditions de redistribution. Les droits de réutilisation de certains enrichissements ministériels restent à confirmer, en particulier pour les libellés bilingues. Le propriétaire du projet n’a pas encore choisi de licence pour le code. Lors du déploiement, n’exposer que le serveur et les exports prévus. Les fichiers de revue sont destinés au contrôle qualité.
+L’hébergement reste à prévoir. Pour un accès public, exposez uniquement l’API et ses exports derrière HTTPS, limitez le débit et évitez de journaliser les coordonnées des requêtes de proximité. CORS autorise la lecture depuis toute origine. Conservez l’image et le lot précédents pour pouvoir revenir en arrière.
+
+## Réutilisation
+
+La licence du code n’est pas encore définie. Les droits de redistribution de certains enrichissements ministériels, notamment les libellés bilingues, restent à confirmer. Consultez les [sources et conditions de diffusion](SOURCES.md) pour les attributions et les obligations propres à chaque jeu de données.
