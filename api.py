@@ -319,11 +319,11 @@ async def limits(request: Request, call_next):
 
 
 EDITION = hashlib.sha256(VERSION.encode() + b"\0" + empreintes).hexdigest()
-credits = dict(
-    attribution=meta["attribution"]
+credits = {
+    "attribution": meta["attribution"]
     + " Sites © contributeurs OpenStreetMap, ODbL 1.0, /v1/sites.geojson.",
-    limites=meta["limites"],
-)
+    "limites": meta["limites"],
+}
 
 
 def lookup(key):
@@ -450,7 +450,7 @@ def proximite(p: Annotated[Nearby, Query()]):
         tested += 1
         km = geodesic((p.lat, p.lon), (s["latitude"], s["longitude"])).km
         if km <= p.rayon_km:
-            out.append(dict(distance_km=round(km, 6), etablissement=x, site=s))
+            out.append({"distance_km": round(km, 6), "etablissement": x, "site": s})
     out.sort(key=lambda t: (t["distance_km"], t["site"]["id"]))
     return dict(**credits, total=len(out), sites_examines=tested, data=out)
 

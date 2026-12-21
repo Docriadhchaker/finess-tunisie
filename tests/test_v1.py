@@ -1,10 +1,11 @@
+import asyncio
 import hashlib
 import json
 from collections import Counter
 from pathlib import Path
 
 import pytest
-from fastapi.testclient import TestClient
+from httpx import ASGITransport, AsyncClient
 from jsonschema import Draft202012Validator
 from openpyxl import Workbook
 from pydantic import ValidationError
@@ -21,11 +22,20 @@ def js(f):
     return json.loads((root / f).read_text("utf8"))
 
 
-client = TestClient(app)
+def request(url, *, method="GET", **kwargs):
+    async def send():
+        async with AsyncClient(
+            transport=ASGITransport(app=app),
+            base_url="http://testserver",
+            follow_redirects=True,
+        ) as client:
+            return await client.request(method, url, **kwargs)
+
+    return asyncio.run(send())
 
 
 def get(url):
-    r = client.get(url)
+    r = request(url)
     assert r.status_code == 200, (url, r.text[:380])
     return r.json()
 
@@ -42,7 +52,7 @@ def test_schemas():
         assert response["content"]["application/json"]["schema"]["$ref"] == (
             "#/components/schemas/" + model
         )
-    assert spec["info"]["version"] == VERSION and client.get("/docs").status_code == 200
+    assert spec["info"]["version"] == VERSION and request("/docs").status_code == 200
     assert all(
         x in spec["paths"]
         for x in (
@@ -132,7 +142,7 @@ def test_variantes_gouvernorat(nom, code):
 
 @pytest.mark.parametrize("q", ["   ", " …?! ", "،؛؟"])
 def test_geo_filtre_vide(q):
-    r = client.get("/v1/sites.geojson", params={"q": q})
+    r = request("/v1/sites.geojson", params={"q": q})
     assert r.status_code == 400 and r.json() == {"detail": "Filtre vide"}
 
 
@@ -148,16 +158,21 @@ def test_exports_sans_disque_ni_sites(monkeypatch):
     export = get("/v1/exports/fiches.json")
     assert export["data"] == attendu
     assert all(not r["sites"] for r in export["data"])
-    r = client.get("/v1/exports/fiches.csv")
+    r = request("/v1/exports/fiches.csv")
     assert r.headers["content-type"] == "text/csv; charset=utf-8"
     assert r.content == csv
 
 
 def test_registre():
     x = get("/stats")
-    assert x["total"] == 1607 and x["par_categorie"] == dict(
-        HC=112, HR=31, CSB=1093, EPS=28, SALLE=231, PMI=112
-    )
+    assert x["total"] == 1607 and x["par_categorie"] == {
+        "HC": 112,
+        "HR": 31,
+        "CSB": 1093,
+        "EPS": 28,
+        "SALLE": 231,
+        "PMI": 112,
+    }
     assert len(x["par_gouvernorat"]) == 24 and x["geolocalises"] == 109
     assert get("/v1/etablissements")["total"] == 1264
     assert get("/v1/etablissements?perimetre=tous")["total"] == 1607
@@ -188,7 +203,7 @@ def test_pagination():
     assert get("/etablissements?page=99")["data"] == []
     assert len(get("/v1/exports/fiches.json")["data"]) == 1607
     assert (
-        client.get("/v1/exports/fiches.csv").content
+        request("/v1/exports/fiches.csv").content
         == (root / "data/fiches.csv").read_bytes()
     )
 
@@ -272,13 +287,13 @@ def test_geo():
     assert get(url + "0.001&categorie=CSB")["total"] == 0
     assert get("/v1/sites.geojson?id=HC-0070")["features"] == []
     assert get("/v1/sites.geojson?q=نيكول")["features"]
-    assert client.get(url + "10").headers["cache-control"] == "no-store"
+    assert request(url + "10").headers["cache-control"] == "no-store"
 
 
 def test_ins():
     limite = max(r["annee"] for r in js("data/statistiques.json")["data"])
     assert get(f"/v1/statistiques?annee={limite}")["data"]
-    assert client.get(f"/v1/statistiques?annee={limite + 1}").status_code == 422
+    assert request(f"/v1/statistiques?annee={limite + 1}").status_code == 422
     assert len(get("/v1/statistiques")["data"]) == 45
     assert [i["nombre"] for i in get("/v1/statistiques?annee=2024")["data"]] == [
         28,
@@ -312,31 +327,31 @@ def test_ins():
     ],
 )
 def test_bad(path):
-    assert client.get(path).status_code in (400, 422)
+    assert request(path).status_code in (400, 422)
 
 
 def test_http():
-    r = client.get("/stats")
-    assert client.head("/stats").content == b""
+    r = request("/stats")
+    assert request("/stats", method="HEAD").content == b""
     assert (
-        client.get("/stats", headers={"If-None-Match": r.headers["etag"]}).status_code
+        request("/stats", headers={"If-None-Match": r.headers["etag"]}).status_code
         == 304
     )
-    assert client.post("/stats").status_code == 405
-    assert client.get("/etablissements/aucun").status_code == 404
-    assert client.get("/sources/v1.json").status_code == 404
+    assert request("/stats", method="POST").status_code == 405
+    assert request("/etablissements/aucun").status_code == 404
+    assert request("/sources/v1.json").status_code == 404
     assert get("/healthz")["status"] == "ok"
 
 
 def test_etag_ordre_des_filtres():
-    tag = client.get("/stats?categorie=HR&gouvernorat=21").headers["etag"]
+    tag = request("/stats?categorie=HR&gouvernorat=21").headers["etag"]
     headers = {"If-None-Match": tag}
     assert (
-        client.get("/stats?gouvernorat=21&categorie=HR", headers=headers).status_code
+        request("/stats?gouvernorat=21&categorie=HR", headers=headers).status_code
         == 304
     )
     assert (
-        client.get("/stats?gouvernorat=21&categorie=HC", headers=headers).status_code
+        request("/stats?gouvernorat=21&categorie=HC", headers=headers).status_code
         == 200
     )
 
@@ -363,22 +378,22 @@ def test_import(tmp_path):
     p = tmp_path / "osm.geojson"
     p.write_text(
         json.dumps(
-            dict(
-                type="FeatureCollection",
-                features=[
-                    dict(
-                        type="Feature",
-                        id="w/1",
-                        geometry=dict(type="Point", coordinates=[10, 36]),
-                        properties={"name:ar": "مركز"},
-                    )
+            {
+                "type": "FeatureCollection",
+                "features": [
+                    {
+                        "type": "Feature",
+                        "id": "w/1",
+                        "geometry": {"type": "Point", "coordinates": [10, 36]},
+                        "properties": {"name:ar": "مركز"},
+                    }
                 ],
-            )
+            }
         )
     )
     x = importer(p)[0]
     assert x["longitude"] == 10 and x["nom_ar"] == "مركز"
-    other = x | dict(latitude=36.0005, nom_ar="تجربة", reference="2")
+    other = x | {"latitude": 36.0005, "nom_ar": "تجربة", "reference": "2"}
     assert comparer([x, other])[0]["distance_m"] < 100
-    assert not comparer([x, other | dict(latitude=36.0012)])
-    assert not comparer([a, b | dict(delegation="Autre")])
+    assert not comparer([x, other | {"latitude": 36.0012}])
+    assert not comparer([a, b | {"delegation": "Autre"}])
