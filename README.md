@@ -140,7 +140,7 @@ python ingestion.py --collecte --sortie recollecte_sources
 python ingestion.py "entree.xlsx" "points.geojson" "conventionnes.csv" --sortie imports_01
 ```
 
-La [méthodologie](METHODOLOGIE.md) décrit les formats acceptés, les rapprochements et la validation humaine. Les clés `TN-FINESS` comportent une classe et un suffixe de 32 caractères hexadécimaux minuscules. Conservez [`sources/identifiants.json`](sources/identifiants.json) avec chaque édition pour garantir leur stabilité.
+La [méthodologie](METHODOLOGIE.md) décrit les formats acceptés, les rapprochements et la validation humaine. Les clés `TN-FINESS` comportent une classe suivie d’un UUID v4 écrit en 32 caractères hexadécimaux minuscules, sans tirets. Conservez [`sources/identifiants.json`](sources/identifiants.json) avec chaque édition pour garantir leur stabilité.
 
 ## Charger PostgreSQL et PostGIS en option
 

@@ -82,7 +82,7 @@
    "additionalProperties": false,
    "properties": {
     "tn_finess_id": {
-     "pattern": "^TN-FINESS-(EG|EJ|SI|UN)-[0-9a-f]{32}$",
+     "pattern": "^TN-FINESS-(EG|EJ|SI|UN)-[0-9a-f]{12}4[0-9a-f]{3}[89ab][0-9a-f]{15}$",
      "title": "Tn Finess Id",
      "type": "string"
     },
@@ -122,7 +122,6 @@
      "title": "Nom Ar"
     },
     "alias": {
-     "default": [],
      "items": {
       "type": "string"
      },
@@ -337,7 +336,6 @@
      "type": "string"
     },
     "rangs": {
-     "default": [],
      "items": {
       "type": "integer"
      },
@@ -361,7 +359,6 @@
      "type": "array"
     },
     "alertes": {
-     "default": [],
      "items": {
       "type": "string"
      },
@@ -382,7 +379,7 @@
     "rattachement_id": {
      "anyOf": [
       {
-       "pattern": "^TN-FINESS-(EG|EJ|SI|UN)-[0-9a-f]{32}$",
+       "pattern": "^TN-FINESS-(EG|EJ|SI|UN)-[0-9a-f]{12}4[0-9a-f]{3}[89ab][0-9a-f]{15}$",
        "type": "string"
       },
       {
@@ -393,7 +390,6 @@
      "title": "Rattachement Id"
     },
     "sites": {
-     "default": [],
      "items": {
       "$ref": "#/$defs/Site"
      },
@@ -424,7 +420,7 @@
    "additionalProperties": false,
    "properties": {
     "id": {
-     "pattern": "^TN-FINESS-(EG|EJ|SI|UN)-[0-9a-f]{32}$",
+     "pattern": "^TN-FINESS-(EG|EJ|SI|UN)-[0-9a-f]{12}4[0-9a-f]{3}[89ab][0-9a-f]{15}$",
      "title": "Id",
      "type": "string"
     },
@@ -509,7 +505,7 @@
    "additionalProperties": false,
    "properties": {
     "id": {
-     "pattern": "^TN-FINESS-(EG|EJ|SI|UN)-[0-9a-f]{32}$",
+     "pattern": "^TN-FINESS-(EG|EJ|SI|UN)-[0-9a-f]{12}4[0-9a-f]{3}[89ab][0-9a-f]{15}$",
      "title": "Id",
      "type": "string"
     },

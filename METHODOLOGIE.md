@@ -19,7 +19,7 @@ Le modèle s’inspire des ressources [Organization](https://hl7.org/fhir/R4/org
 
 ### Préserver les identifiants
 
-Dans [`modeles.py`](modeles.py), le préfixe `TN-FINESS-` est suivi de la classe, d’un tiret et de 32 caractères hexadécimaux minuscules (`[0-9a-f]{32}`). Pour une nouvelle clé, [`pipeline.py`](pipeline.py) utilise `uuid.uuid4().hex`. Le modèle vérifie la forme du suffixe, sans imposer de version d’UUID à la lecture.
+Le préfixe `TN-FINESS-` est suivi de la classe, d’un tiret et d’un UUID v4 écrit en 32 caractères hexadécimaux minuscules. [`pipeline.py`](pipeline.py) génère ce suffixe avec `uuid.uuid4().hex`. À la lecture, [`modeles.py`](modeles.py) vérifie aussi la version et la variante avec le motif `[0-9a-f]{12}4[0-9a-f]{3}[89ab][0-9a-f]{15}`.
 
 [`sources/identifiants.json`](sources/identifiants.json) conserve les clés déjà attribuées. Archivez-le avec chaque édition. Une correction de nom, de coordonnées ou de classement laisse la clé intacte. Lors d’une nouvelle collecte, suivez ces étapes.
 

@@ -1,15 +1,18 @@
-from pathlib import Path
+import hashlib
+import json
 from collections import Counter
-import json, hashlib
+from pathlib import Path
+
+import pytest
 from fastapi.testclient import TestClient
 from jsonschema import Draft202012Validator
-import pytest
-from api import app
-from pipeline import build
-from ingestion import importer
-from ingestion import comparer, normaliser
 from openpyxl import Workbook
-from modeles import VERSION
+from pydantic import ValidationError
+
+from api import app
+from ingestion import comparer, importer, normaliser
+from modeles import VERSION, Assertion, Fiche, PersonneMorale
+from pipeline import build
 
 root = Path(__file__).resolve().parents[1]
 
@@ -33,6 +36,12 @@ def detail(k):
 
 def test_schemas():
     spec = get("/openapi.json")
+    assert spec == js("openapi.json")
+    for route, model in [("/unites", "Unites"), ("/entites/{ej_id}", "Entite")]:
+        response = spec["paths"][route]["get"]["responses"]["200"]
+        assert response["content"]["application/json"]["schema"]["$ref"] == (
+            "#/components/schemas/" + model
+        )
     assert spec["info"]["version"] == VERSION and client.get("/docs").status_code == 200
     assert all(
         x in spec["paths"]
@@ -48,6 +57,102 @@ def test_schemas():
     Draft202012Validator(sc).validate(js("data/clean_finess_tn.json"))
 
 
+@pytest.mark.parametrize(
+    "model,champ,debut,fin",
+    [
+        (PersonneMorale, "entite_juridique", "debut", "fin"),
+        (Assertion, "historique", "debut_effet", "fin_effet"),
+    ],
+)
+def test_dates(model, champ, debut, fin):
+    obj = detail("EPS-0008")[champ]
+    if champ == "historique":
+        obj = obj[0]
+    for d, f in [
+        (None, "2024-01-01"),
+        ("2024-01-01", None),
+        ("2024-01-01", "2024-01-01"),
+    ]:
+        model.model_validate(obj | {debut: d, fin: f})
+    with pytest.raises(ValidationError, match=fin):
+        model.model_validate(obj | {debut: "2024-01-02", fin: "2024-01-01"})
+
+
+def test_liens_et_categories():
+    hc = detail("HC-0097")
+    for changements, motif in [
+        ({"perimetre": "unite"}, "perimetre=unite"),
+        ({"facility_type": "UNITE"}, "facility_type=UNITE"),
+        (
+            {"rattachement_id": get("/unites")["data"][0]["tn_finess_id"]},
+            "rattachement_id",
+        ),
+        ({"categorie": "PMI"}, "perimetre=complement"),
+        ({"categorie": "SALLE"}, "perimetre=complement"),
+        ({"categorie": "CSB"}, "facility_type=CSB"),
+        ({"facility_type": "CSB"}, "categorie=CSB"),
+        ({"niveau_csb": 1}, "niveau_csb"),
+    ]:
+        with pytest.raises(ValidationError, match=motif):
+            Fiche.model_validate(hc | changements)
+
+
+def test_uuid_version_et_variante():
+    fiche = detail("HC-0097")
+    prefixe, suffixe = fiche["tn_finess_id"].rsplit("-", 1)
+    for index, valeur in [(12, "1"), (16, "7")]:
+        cle = prefixe + "-" + suffixe[:index] + valeur + suffixe[index + 1 :]
+        with pytest.raises(ValidationError, match="tn_finess_id"):
+            Fiche.model_validate(fiche | {"tn_finess_id": cle})
+
+
+@pytest.mark.parametrize(
+    "nom,code",
+    [
+        ("El Kef", "33"),
+        ("LE-KEF", "33"),
+        ("La Manouba", "14"),
+        ("La Mannouba", "14"),
+        ("L’Ariana", "12"),
+        ("Séliana", "34"),
+        ("Karaouan", "41"),
+        ("Médenine", "82"),
+        ("Mednine", "82"),
+        ("أريانة", "12"),
+        ("إريانه", "12"),
+        ("آريانة", "12"),
+        ("اريانه", "12"),
+        ("منوبه", "14"),
+        ("سُوسَه", "51"),
+    ],
+)
+def test_variantes_gouvernorat(nom, code):
+    assert get("/stats?gouvernorat=" + nom) == get("/stats?gouvernorat=" + code)
+
+
+@pytest.mark.parametrize("q", ["   ", " …?! ", "،؛؟"])
+def test_geo_filtre_vide(q):
+    r = client.get("/v1/sites.geojson", params={"q": q})
+    assert r.status_code == 400 and r.json() == {"detail": "Filtre vide"}
+
+
+def test_exports_sans_disque_ni_sites(monkeypatch):
+    attendu = js("data/clean_finess_tn.json")
+    csv = (root / "data/fiches.csv").read_bytes()
+    assert detail("EPS-0008")["sites"]
+
+    def interdit(*args, **kwargs):
+        pytest.fail("Lecture d’un fichier pendant un export")
+
+    monkeypatch.setattr(Path, "open", interdit)
+    export = get("/v1/exports/fiches.json")
+    assert export["data"] == attendu
+    assert all(not r["sites"] for r in export["data"])
+    r = client.get("/v1/exports/fiches.csv")
+    assert r.headers["content-type"] == "text/csv; charset=utf-8"
+    assert r.content == csv
+
+
 def test_registre():
     x = get("/stats")
     assert x["total"] == 1607 and x["par_categorie"] == dict(
@@ -56,6 +161,10 @@ def test_registre():
     assert len(x["par_gouvernorat"]) == 24 and x["geolocalises"] == 109
     assert get("/v1/etablissements")["total"] == 1264
     assert get("/v1/etablissements?perimetre=tous")["total"] == 1607
+    assert get("/v1/stats")["perimetre"] == "tous"
+    assert get("/v1/stats?perimetre=socle")["total"] == 1264
+    assert get("/v1/etablissements?categorie=PMI")["perimetre"] == "complement"
+    assert get("/stats?categorie=chu")["total"] == get("/stats?categorie=CHU")["total"]
     assert get("/etablissements?statut=actif")["total"] == 0
     assert get("/etablissements?statut=inconnu")["total"] == 1607
     assert get("/etablissements?care_level=2")["total"] == 31
@@ -121,6 +230,7 @@ def test_decisions():
             and x["care_level"] == 2
         )
     for u in get("/unites")["data"]:
+        assert detail(u["reference"]) == u
         v = get("/etablissements/" + u["rattachement_id"])
         assert v["unites"] == [u]
     for r in [
@@ -166,6 +276,9 @@ def test_geo():
 
 
 def test_ins():
+    limite = max(r["annee"] for r in js("data/statistiques.json")["data"])
+    assert get(f"/v1/statistiques?annee={limite}")["data"]
+    assert client.get(f"/v1/statistiques?annee={limite + 1}").status_code == 422
     assert len(get("/v1/statistiques")["data"]) == 45
     assert [i["nombre"] for i in get("/v1/statistiques?annee=2024")["data"]] == [
         28,
@@ -185,6 +298,9 @@ def test_ins():
     [
         "/etablissements?limite=101",
         "/etablissements?categorie=ZX",
+        "/etablissements?categorie=UNITE",
+        "/etablissements?care_level=4",
+        "/etablissements?niveau_csb=5",
         "/etablissements?statut=x",
         "/etablissements?q=",
         "/etablissements?gouvernorat=ZZ",
@@ -210,6 +326,19 @@ def test_http():
     assert client.get("/etablissements/aucun").status_code == 404
     assert client.get("/sources/v1.json").status_code == 404
     assert get("/healthz")["status"] == "ok"
+
+
+def test_etag_ordre_des_filtres():
+    tag = client.get("/stats?categorie=HR&gouvernorat=21").headers["etag"]
+    headers = {"If-None-Match": tag}
+    assert (
+        client.get("/stats?gouvernorat=21&categorie=HR", headers=headers).status_code
+        == 304
+    )
+    assert (
+        client.get("/stats?gouvernorat=21&categorie=HC", headers=headers).status_code
+        == 200
+    )
 
 
 def test_import(tmp_path):

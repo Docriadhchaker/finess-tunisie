@@ -1,13 +1,14 @@
 """Modèle métier. Une structure, une organisation juridique et un site ont des cycles de vie distincts."""
 
 from datetime import date
-from typing import Literal, Annotated
+from typing import Annotated, Literal
+
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 VERSION = "1.1.0"
 DATE = "2026-12-21"
-Categorie = Literal["CHU", "CSB", "HR", "HC", "EPS", "PMI", "SALLE"]
-Type = Literal[
+Categorie = Literal["EPS", "HR", "HC", "CSB", "PMI", "SALLE", "UNITE"]
+TypeStructure = Literal[
     "CHU",
     "HOPITAL",
     "INSTITUT_SPECIALISE",
@@ -21,9 +22,17 @@ Type = Literal[
     "PMI",
     "UNITE",
 ]
+Type = TypeStructure  # Compatibilité avec les imports existants.
 Statut = Literal["actif", "ferme", "en_renovation", "inconnu"]
 Legal = Literal["EPS", "EPA", "prive", "autre"]
-Id = Annotated[str, Field(pattern=r"^TN-FINESS-(EG|EJ|SI|UN)-[0-9a-f]{32}$")]
+CareLevel = Literal[1, 2, 3]
+NiveauCSB = Literal[1, 2, 3, 4]
+Id = Annotated[
+    str,
+    Field(
+        pattern=r"^TN-FINESS-(EG|EJ|SI|UN)-[0-9a-f]{12}4[0-9a-f]{3}[89ab][0-9a-f]{15}$"
+    ),
+]
 
 
 class Modele(BaseModel):
@@ -40,6 +49,12 @@ class PersonneMorale(Modele):
     date_verification: date
     debut: date | None = None
     fin: date | None = None
+
+    @model_validator(mode="after")
+    def verifier_dates(self):
+        if self.debut and self.fin and self.fin < self.debut:
+            raise ValueError("fin doit être postérieure ou égale à debut")
+        return self
 
 
 class Site(Modele):
@@ -73,6 +88,12 @@ class Assertion(Modele):
     fin_effet: date | None = None
     date_verification: date
 
+    @model_validator(mode="after")
+    def verifier_dates(self):
+        if self.debut_effet and self.fin_effet and self.fin_effet < self.debut_effet:
+            raise ValueError("fin_effet doit être postérieure ou égale à debut_effet")
+        return self
+
 
 class Fiche(Modele):
     tn_finess_id: Id
@@ -81,12 +102,12 @@ class Fiche(Modele):
     perimetre: Literal["socle", "complement", "unite", "revue"]
     nom_fr: str = Field(min_length=1)
     nom_ar: str | None = None
-    alias: list[str] = []
-    categorie: Literal["EPS", "HR", "HC", "CSB", "PMI", "SALLE", "UNITE"]
+    alias: list[str] = Field(default_factory=list)
+    categorie: Categorie
     categorie_source: str
-    facility_type: Type
-    care_level: Literal[1, 2, 3] | None = None
-    niveau_csb: Literal[1, 2, 3, 4] | None = None
+    facility_type: TypeStructure
+    care_level: CareLevel | None = None
+    niveau_csb: NiveauCSB | None = None
     legal_status: Legal | None = None
     university_status: Literal["HU", "non_universitaire"] | None = None
     statut: Statut = "inconnu"
@@ -100,34 +121,52 @@ class Fiche(Modele):
     source: str
     date_ressource: date | None = None
     date_verification: date
-    rangs: list[int] = []
+    rangs: list[int] = Field(default_factory=list)
     sources: list[str] = Field(min_length=1)
     historique: list[Assertion] = Field(min_length=1)
-    alertes: list[str] = []
+    alertes: list[str] = Field(default_factory=list)
     entite_juridique: PersonneMorale | None = None
     rattachement_id: Id | None = None
-    sites: list[Site] = []
+    sites: list[Site] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def verifier(self):
-        def control(ok):
-            if not ok:
-                raise ValueError("Liaison ou classification incohérente")
-
-        control(
-            self.tn_finess_id.startswith(
-                "TN-FINESS-UN-" if self.categorie == "UNITE" else "TN-FINESS-EG-"
+        unite = self.categorie == "UNITE"
+        if (self.perimetre == "unite") != unite:
+            raise ValueError("perimetre=unite et categorie=UNITE doivent coïncider")
+        if self.facility_type == "UNITE" and not unite:
+            raise ValueError("facility_type=UNITE exige categorie=UNITE")
+        if unite and self.rattachement_id is None:
+            raise ValueError("Une unité exige un rattachement_id")
+        if self.rattachement_id and not self.rattachement_id.startswith(
+            "TN-FINESS-EG-"
+        ):
+            raise ValueError("rattachement_id doit commencer par TN-FINESS-EG-")
+        prefixe = "TN-FINESS-UN-" if unite else "TN-FINESS-EG-"
+        if not self.tn_finess_id.startswith(prefixe):
+            raise ValueError(
+                f"tn_finess_id doit commencer par {prefixe} pour {self.categorie}"
             )
-        )
-        control(all(s.id.startswith("TN-FINESS-SI-") for s in self.sites))
-        control(self.niveau_csb is None or self.facility_type == "CSB")
+        if any(not s.id.startswith("TN-FINESS-SI-") for s in self.sites):
+            raise ValueError(
+                "L’identifiant de chaque site doit commencer par TN-FINESS-SI-"
+            )
+        if self.categorie in ("PMI", "SALLE") and self.perimetre != "complement":
+            raise ValueError(f"categorie={self.categorie} exige perimetre=complement")
+        if (self.categorie == "CSB") != (self.facility_type == "CSB"):
+            raise ValueError("categorie=CSB et facility_type=CSB doivent coïncider")
+        if self.niveau_csb is not None and self.facility_type != "CSB":
+            raise ValueError("niveau_csb exige facility_type=CSB")
         if self.entite_juridique:
-            control(
-                self.entite_juridique.id.startswith("TN-FINESS-EJ-")
-                and self.legal_status == self.entite_juridique.legal_status
-            )
+            if not self.entite_juridique.id.startswith("TN-FINESS-EJ-"):
+                raise ValueError("entite_juridique.id doit commencer par TN-FINESS-EJ-")
+            if self.legal_status != self.entite_juridique.legal_status:
+                raise ValueError(
+                    "legal_status doit correspondre à entite_juridique.legal_status"
+                )
         if self.categorie == "EPS":
-            control(self.legal_status == "EPS" and self.entite_juridique is not None)
-        if self.categorie == "UNITE":
-            control(self.rattachement_id and self.perimetre == "unite")
+            if self.legal_status != "EPS":
+                raise ValueError("categorie=EPS exige legal_status=EPS")
+            if self.entite_juridique is None:
+                raise ValueError("categorie=EPS exige une entite_juridique")
         return self

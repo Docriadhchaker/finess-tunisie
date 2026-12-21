@@ -127,7 +127,7 @@
     "/etablissements": {
       "get": {
         "summary": "Liste",
-        "description": "La route racine couvre toutes les catégories. La variante /v1 utilise le socle par défaut.",
+        "description": "Sans filtre, `/etablissements` utilise `perimetre=tous` et `/v1/etablissements`\nutilise `perimetre=socle`. Précisez `perimetre=tous` pour comparer la liste\nversionnée avec `/v1/stats`. Sans périmètre explicite, PMI et SALLE\nsélectionnent le complément. Les unités et la revue restent hors liste.",
         "operationId": "liste_etablissements_get",
         "parameters": [
           {
@@ -273,9 +273,13 @@
             "schema": {
               "anyOf": [
                 {
-                  "type": "integer",
-                  "maximum": 4,
-                  "minimum": 1
+                  "enum": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "type": "integer"
                 },
                 {
                   "type": "null"
@@ -291,9 +295,12 @@
             "schema": {
               "anyOf": [
                 {
-                  "type": "integer",
-                  "maximum": 3,
-                  "minimum": 1
+                  "enum": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "type": "integer"
                 },
                 {
                   "type": "null"
@@ -392,7 +399,7 @@
     "/v1/etablissements": {
       "get": {
         "summary": "Liste",
-        "description": "La route racine couvre toutes les catégories. La variante /v1 utilise le socle par défaut.",
+        "description": "Sans filtre, `/etablissements` utilise `perimetre=tous` et `/v1/etablissements`\nutilise `perimetre=socle`. Précisez `perimetre=tous` pour comparer la liste\nversionnée avec `/v1/stats`. Sans périmètre explicite, PMI et SALLE\nsélectionnent le complément. Les unités et la revue restent hors liste.",
         "operationId": "liste_v1_etablissements_get",
         "parameters": [
           {
@@ -538,9 +545,13 @@
             "schema": {
               "anyOf": [
                 {
-                  "type": "integer",
-                  "maximum": 4,
-                  "minimum": 1
+                  "enum": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "type": "integer"
                 },
                 {
                   "type": "null"
@@ -556,9 +567,12 @@
             "schema": {
               "anyOf": [
                 {
-                  "type": "integer",
-                  "maximum": 3,
-                  "minimum": 1
+                  "enum": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "type": "integer"
                 },
                 {
                   "type": "null"
@@ -657,7 +671,7 @@
     "/etablissements/proximite": {
       "get": {
         "summary": "Proximite",
-        "description": "Géodésique WGS84. Rayon en km, au plus 500. Liste partielle, aucun trajet ni recommandation.",
+        "description": "Distance géodésique WGS 84, rayon en km, au plus 500.\n\nLes deux routes utilisent `perimetre=tous` par défaut, y compris\n`/v1/etablissements/proximite`. Seuls les sites géolocalisés sont examinés.\nLa liste est partielle et ne fournit ni trajet ni recommandation de soins.",
         "operationId": "proximite_etablissements_proximite_get",
         "parameters": [
           {
@@ -803,9 +817,13 @@
             "schema": {
               "anyOf": [
                 {
-                  "type": "integer",
-                  "maximum": 4,
-                  "minimum": 1
+                  "enum": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "type": "integer"
                 },
                 {
                   "type": "null"
@@ -821,9 +839,12 @@
             "schema": {
               "anyOf": [
                 {
-                  "type": "integer",
-                  "maximum": 3,
-                  "minimum": 1
+                  "enum": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "type": "integer"
                 },
                 {
                   "type": "null"
@@ -931,7 +952,7 @@
     "/v1/etablissements/proximite": {
       "get": {
         "summary": "Proximite",
-        "description": "Géodésique WGS84. Rayon en km, au plus 500. Liste partielle, aucun trajet ni recommandation.",
+        "description": "Distance géodésique WGS 84, rayon en km, au plus 500.\n\nLes deux routes utilisent `perimetre=tous` par défaut, y compris\n`/v1/etablissements/proximite`. Seuls les sites géolocalisés sont examinés.\nLa liste est partielle et ne fournit ni trajet ni recommandation de soins.",
         "operationId": "proximite_v1_etablissements_proximite_get",
         "parameters": [
           {
@@ -1077,9 +1098,13 @@
             "schema": {
               "anyOf": [
                 {
-                  "type": "integer",
-                  "maximum": 4,
-                  "minimum": 1
+                  "enum": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "type": "integer"
                 },
                 {
                   "type": "null"
@@ -1095,9 +1120,12 @@
             "schema": {
               "anyOf": [
                 {
-                  "type": "integer",
-                  "maximum": 3,
-                  "minimum": 1
+                  "enum": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "type": "integer"
                 },
                 {
                   "type": "null"
@@ -1205,7 +1233,7 @@
     "/etablissements/{tn_finess_id}": {
       "get": {
         "summary": "Detail",
-        "description": "Accepte l’identifiant du registre, la clé historique ou la référence du fichier.",
+        "description": "Accepte l’identifiant du registre, la clé historique ou la référence du fichier.\n\nLe détail résout aussi les unités rattachées et les observations en revue\n(par exemple `HC-0070`). Vérifiez `data.perimetre` avant tout décompte.\nLes valeurs `unite` et `revue` restent hors des listes et des statistiques.",
         "operationId": "detail_etablissements__tn_finess_id__get",
         "parameters": [
           {
@@ -1245,7 +1273,7 @@
     "/v1/etablissements/{tn_finess_id}": {
       "get": {
         "summary": "Detail",
-        "description": "Accepte l’identifiant du registre, la clé historique ou la référence du fichier.",
+        "description": "Accepte l’identifiant du registre, la clé historique ou la référence du fichier.\n\nLe détail résout aussi les unités rattachées et les observations en revue\n(par exemple `HC-0070`). Vérifiez `data.perimetre` avant tout décompte.\nLes valeurs `unite` et `revue` restent hors des listes et des statistiques.",
         "operationId": "detail_v1_etablissements__tn_finess_id__get",
         "parameters": [
           {
@@ -1302,7 +1330,9 @@
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "$ref": "#/components/schemas/Entite"
+                }
               }
             }
           },
@@ -1328,7 +1358,9 @@
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "$ref": "#/components/schemas/Unites"
+                }
               }
             }
           }
@@ -1338,7 +1370,7 @@
     "/stats": {
       "get": {
         "summary": "Stats",
-        "description": "Agrégats sur les fiches retenues. Les colonnes type et catégorie se recoupent.",
+        "description": "Les deux routes utilisent `perimetre=tous` par défaut. Pour retrouver le\npérimètre par défaut de `/v1/etablissements`, utilisez `/v1/stats?perimetre=socle`.\nLes types et les catégories se recoupent. Les unités et la revue sont exclues.",
         "operationId": "stats_stats_get",
         "parameters": [
           {
@@ -1484,9 +1516,13 @@
             "schema": {
               "anyOf": [
                 {
-                  "type": "integer",
-                  "maximum": 4,
-                  "minimum": 1
+                  "enum": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "type": "integer"
                 },
                 {
                   "type": "null"
@@ -1502,9 +1538,12 @@
             "schema": {
               "anyOf": [
                 {
-                  "type": "integer",
-                  "maximum": 3,
-                  "minimum": 1
+                  "enum": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "type": "integer"
                 },
                 {
                   "type": "null"
@@ -1579,7 +1618,7 @@
     "/v1/stats": {
       "get": {
         "summary": "Stats",
-        "description": "Agrégats sur les fiches retenues. Les colonnes type et catégorie se recoupent.",
+        "description": "Les deux routes utilisent `perimetre=tous` par défaut. Pour retrouver le\npérimètre par défaut de `/v1/etablissements`, utilisez `/v1/stats?perimetre=socle`.\nLes types et les catégories se recoupent. Les unités et la revue sont exclues.",
         "operationId": "stats_v1_stats_get",
         "parameters": [
           {
@@ -1725,9 +1764,13 @@
             "schema": {
               "anyOf": [
                 {
-                  "type": "integer",
-                  "maximum": 4,
-                  "minimum": 1
+                  "enum": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "type": "integer"
                 },
                 {
                   "type": "null"
@@ -1743,9 +1786,12 @@
             "schema": {
               "anyOf": [
                 {
-                  "type": "integer",
-                  "maximum": 3,
-                  "minimum": 1
+                  "enum": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "type": "integer"
                 },
                 {
                   "type": "null"
@@ -2039,11 +2085,42 @@
         ],
         "title": "Distance"
       },
+      "Entite": {
+        "properties": {
+          "attribution": {
+            "type": "string",
+            "title": "Attribution"
+          },
+          "limites": {
+            "type": "string",
+            "title": "Limites"
+          },
+          "data": {
+            "$ref": "#/components/schemas/PersonneMorale"
+          },
+          "structures": {
+            "items": {
+              "type": "string",
+              "pattern": "^TN-FINESS-(EG|EJ|SI|UN)-[0-9a-f]{12}4[0-9a-f]{3}[89ab][0-9a-f]{15}$"
+            },
+            "type": "array",
+            "title": "Structures"
+          }
+        },
+        "type": "object",
+        "required": [
+          "attribution",
+          "limites",
+          "data",
+          "structures"
+        ],
+        "title": "Entite"
+      },
       "Fiche": {
         "properties": {
           "tn_finess_id": {
             "type": "string",
-            "pattern": "^TN-FINESS-(EG|EJ|SI|UN)-[0-9a-f]{32}$",
+            "pattern": "^TN-FINESS-(EG|EJ|SI|UN)-[0-9a-f]{12}4[0-9a-f]{3}[89ab][0-9a-f]{15}$",
             "title": "Tn Finess Id"
           },
           "id": {
@@ -2085,8 +2162,7 @@
               "type": "string"
             },
             "type": "array",
-            "title": "Alias",
-            "default": []
+            "title": "Alias"
           },
           "categorie": {
             "type": "string",
@@ -2290,8 +2366,7 @@
               "type": "integer"
             },
             "type": "array",
-            "title": "Rangs",
-            "default": []
+            "title": "Rangs"
           },
           "sources": {
             "items": {
@@ -2314,8 +2389,7 @@
               "type": "string"
             },
             "type": "array",
-            "title": "Alertes",
-            "default": []
+            "title": "Alertes"
           },
           "entite_juridique": {
             "anyOf": [
@@ -2331,7 +2405,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "pattern": "^TN-FINESS-(EG|EJ|SI|UN)-[0-9a-f]{32}$"
+                "pattern": "^TN-FINESS-(EG|EJ|SI|UN)-[0-9a-f]{12}4[0-9a-f]{3}[89ab][0-9a-f]{15}$"
               },
               {
                 "type": "null"
@@ -2344,8 +2418,7 @@
               "$ref": "#/components/schemas/Site"
             },
             "type": "array",
-            "title": "Sites",
-            "default": []
+            "title": "Sites"
           }
         },
         "additionalProperties": false,
@@ -2436,7 +2509,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^TN-FINESS-(EG|EJ|SI|UN)-[0-9a-f]{32}$",
+            "pattern": "^TN-FINESS-(EG|EJ|SI|UN)-[0-9a-f]{12}4[0-9a-f]{3}[89ab][0-9a-f]{15}$",
             "title": "Id"
           },
           "nom": {
@@ -2554,7 +2627,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^TN-FINESS-(EG|EJ|SI|UN)-[0-9a-f]{32}$",
+            "pattern": "^TN-FINESS-(EG|EJ|SI|UN)-[0-9a-f]{12}4[0-9a-f]{3}[89ab][0-9a-f]{15}$",
             "title": "Id"
           },
           "longitude": {
@@ -2690,6 +2763,32 @@
           "limites"
         ],
         "title": "Stats"
+      },
+      "Unites": {
+        "properties": {
+          "attribution": {
+            "type": "string",
+            "title": "Attribution"
+          },
+          "limites": {
+            "type": "string",
+            "title": "Limites"
+          },
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/Fiche"
+            },
+            "type": "array",
+            "title": "Data"
+          }
+        },
+        "type": "object",
+        "required": [
+          "attribution",
+          "limites",
+          "data"
+        ],
+        "title": "Unites"
       },
       "ValidationError": {
         "properties": {
