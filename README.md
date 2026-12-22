@@ -160,7 +160,9 @@ docker build -t finess-tn:1.1.0 .
 docker run --rm --read-only --cap-drop=ALL -p 127.0.0.1:8000:8000 finess-tn:1.1.0
 ```
 
-[GitHub Actions](https://github.com/Docriadhchaker/finess-tunisie/actions/workflows/controle.yml) vérifie les empreintes de `SHA256.txt` avant de lancer les tests. Ceux-ci comparent `openapi.json` et `schema/finess.schema.json` aux contrats générés par FastAPI et Pydantic. Une fois ces contrôles réussis, la CI construit l’image Linux et vérifie le chargement des 1 607 fiches avec `/healthz`. Le conteneur utilise un compte non privilégié, sans sources brutes ni identifiants privés.
+À chaque push et à chaque pull request, [GitHub Actions](https://github.com/Docriadhchaker/finess-tunisie/actions/workflows/controle.yml) vérifie les empreintes de `SHA256.txt`, puis contrôle le code et le formatage avec Ruff. Pour reproduire ces deux contrôles en local, installez la version de Ruff indiquée dans le workflow et lancez `python -m ruff check .` puis `python -m ruff format --check .` à la racine du dépôt.
+
+Les tests comparent ensuite `openapi.json` et `schema/finess.schema.json` aux contrats générés par FastAPI et Pydantic. Une fois ces contrôles réussis, la CI construit l’image Linux et vérifie le chargement des 1 607 fiches avec `/healthz`. Le conteneur utilise un compte non privilégié, sans sources brutes ni identifiants privés.
 
 L’hébergement reste à prévoir. Pour un accès public, exposez uniquement l’API et ses exports derrière HTTPS, limitez le débit et évitez de journaliser les coordonnées des requêtes de proximité. CORS autorise la lecture depuis toute origine. Conservez l’image et le lot précédents pour pouvoir revenir en arrière.
 

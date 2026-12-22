@@ -15,6 +15,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Contrôler le code avec Ruff
+        run: |
+          python -m pip install ruff==0.17.8
+          python -m ruff check --output-format=github .
+      - name: Vérifier le formatage avec Ruff
+        run: python -m ruff format --check .
       - run: python -m pip install -r requirements-pipeline.txt
       - name: Tester le registre et la parité des schémas JSON et OpenAPI
         run: python -m pytest -q
