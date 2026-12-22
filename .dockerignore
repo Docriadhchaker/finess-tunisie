@@ -3,5 +3,6 @@
 !requirements.txt
 !api.py
 !modeles.py
+!territoires.py
 !data/
 !data/**

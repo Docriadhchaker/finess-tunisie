@@ -11,7 +11,7 @@ Une structure peut changer de catégorie, partager un bâtiment avec une autre u
 | `EG` | Établissement géographique, unité de compte du registre | `tn_finess_id` de la structure |
 | `EJ` | Entité juridique responsable | `entite_juridique.id` |
 | `SI` | Site géographique rattaché à une fiche | `sites[].id` après la jointure OSM |
-| `UN` | Unité rattachée à une structure | `tn_finess_id` de l’unité et `rattachement_id` de la structure parente |
+| `UN` | Unité rattachée à une structure | L’unité porte son `tn_finess_id` et le `rattachement_id` qui désigne son parent `EG`. |
 
 Le lien entre structure et personne morale est documenté pour 28 EPS et 2 EPA. Une nouvelle personnalité juridique reçoit une nouvelle clé `EJ`. Pour reconstituer une personne morale dissoute, il faut disposer de son dossier d’identité. Une convention CNAM constitue une relation distincte, à documenter indépendamment du statut juridique ou du rattachement.
 
@@ -25,9 +25,13 @@ Le préfixe `TN-FINESS-` est suivi de la classe, d’un tiret et d’un UUID v4 
 
 1. Rattachez les rangs du nouveau fichier aux références historiques après examen des libellés et du territoire. Un rang n’a de sens que dans le fichier de son millésime.
 2. Si un diffuseur réutilise une référence pour un autre établissement, créez une entrée distincte dans le registre des identités. Conservez l’association antérieure.
-3. La reconstruction ordinaire s’arrête lorsqu’une clé manque. Après validation d’une nouvelle identité, l’option `--attribuer-nouveaux-ids` de `pipeline.py` attribue les seules clés manquantes et écrit le fichier des identifiants. Utilisez-la sur une copie de travail contenant le registre existant. Ne régénérez jamais le registre entier.
+3. La reconstruction ordinaire s’arrête lorsqu’une clé manque. Après validation d’une nouvelle identité, l’option `--attribuer-nouveaux-ids` de `pipeline.py` ajoute les clés nouvelles à la fin du registre. Utilisez-la sur une copie de travail contenant le registre existant.
+
+Depuis la version 1.1.1, le pipeline vérifie l’empreinte des 1 749 associations publiées en tête du registre. L’ordre à l’intérieur de ce bloc est indifférent. Gardez les ajouts après ce bloc. Si le fichier manque, si une référence apparaît deux fois ou si une association publiée a changé, restaurez le registre de l’édition précédente avant de poursuivre. Pour chaque nouvelle édition de données, comparez d’abord toutes les associations avec la publication précédente avant d’étendre le bloc protégé.
 
 ### Lire les dates et les classifications
+
+Chaque référence juridique utilisée dans les décisions doit figurer dans `TEXTES_JURIDIQUES` de `pipeline.py`, avec la date du document et une clé de `sources/references.json`. La reconstruction s’arrête si le texte ou sa source manque. La date d’effet reste inconnue en l’absence de preuve distincte.
 
 | Question | Champs à consulter |
 |---|---|

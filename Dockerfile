@@ -3,7 +3,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 WORKDIR /app
 COPY requirements.txt ./
 RUN pip install --no-cache-dir --only-binary=:all: -r requirements.txt
-COPY api.py modeles.py ./
+COPY api.py modeles.py territoires.py ./
 COPY data/ ./data/
 USER 10001:10001
 EXPOSE 8000

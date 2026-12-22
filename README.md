@@ -1,12 +1,24 @@
 # FINESS Tunisie
 
-D’un annuaire tunisien à l’autre, un même hôpital peut apparaître sous plusieurs noms ou changer de catégorie. FINESS Tunisie rapproche ces mentions pour que chercheurs, ingénieurs et institutions puissent comparer les territoires et prototyper des services de santé numérique. L’édition du **21 décembre 2026** rassemble **1 607 fiches** consultables via l’**API 1.1.0**, avec des identifiants `TN-FINESS` propres au projet.
+D’un annuaire tunisien à l’autre, un même hôpital peut apparaître sous plusieurs noms ou changer de catégorie. FINESS Tunisie rapproche ces mentions pour que chercheurs, ingénieurs et institutions puissent comparer les territoires et prototyper des services de santé numérique. L’**API 1.1.1** du dépôt conserve les **1 607 fiches** de l’édition **1.1.0 du 21 décembre 2026** et les identifiants `TN-FINESS` propres au projet.
+
+**[Essayer l’API dans Swagger](https://finess-tunisie.vercel.app/docs)** · [Contrat en ligne](https://finess-tunisie.vercel.app/openapi.json) · [État du service](https://finess-tunisie.vercel.app/healthz) · [Proposer une correction](CONTRIBUTING.md)
 
 > **Périmètre et limites**
 >
 > La vérification est exclusivement documentaire. Le registre reste partiel et ses clés sont indépendantes des identifiants administratifs tunisiens et du FINESS français. La date de la source, celle de sa vérification et la date d’effet juridique peuvent différer.
 >
 > L’ouverture, les spécialités disponibles et l’accès aux urgences restent inconnus. Toutes les fiches portent `statut="inconnu"`. Les distances géodésiques concernent 109 sites dont les entrées restent à vérifier. Elles ne permettent pas d’orienter un patient.
+
+## Interroger l’API publique
+
+Le service est accessible sans clé à l’adresse [`https://finess-tunisie.vercel.app`](https://finess-tunisie.vercel.app/). Le déploiement est indépendant de GitHub. [`/healthz`](https://finess-tunisie.vercel.app/healthz) indique la version qui répond en ligne et [`/v1/meta`](https://finess-tunisie.vercel.app/v1/meta) celle des données. Pour développer avec cette révision du dépôt, consultez le [contrat versionné](openapi.json).
+
+```sh
+# Comparer la première page et les statistiques sur le même périmètre
+curl -sS 'https://finess-tunisie.vercel.app/v1/etablissements?perimetre=tous&limite=10'
+curl -sS 'https://finess-tunisie.vercel.app/v1/stats?perimetre=tous'
+```
 
 ## Que compte le registre ?
 
@@ -26,6 +38,8 @@ Les fiches des 24 gouvernorats sont comptées une seule fois, par `categorie` et
 
 - **Type de structure.** Le portail ministériel attribue la mention `HU` (hôpital universitaire) à 26 structures. Par convention, seuls les 18 hôpitaux de ce groupe sont classés comme centres hospitalo-universitaires (`CHU`). Ils font déjà partie des 28 `EPS`.
 - **Statut juridique.** Le champ `legal_status` distingue notamment les `EPS` des `EPA` (établissements publics à caractère administratif). Le conventionnement avec la Caisse nationale d’assurance maladie (CNAM) reste inconnu.
+- **Identifiants.** La clé `tn_finess_id` désigne une structure (`EG`) ou une unité (`UN`). Sur l’unité, `rattachement_id` désigne son parent. Une personne morale (`EJ`) et un site géographique (`SI`) ont chacun leur propre clé. Voir les [règles d’identité](METHODOLOGIE.md#préserver-les-identifiants).
+- **Couverture.** Parmi les 1 607 fiches, 109 ont un site géolocalisé, 57 un nom arabe et 30 une entité juridique documentée. Seuls 32 des 1 093 CSB sont géolocalisés. Ces effectifs décrivent le registre public et ne mesurent pas la couverture sanitaire nationale.
 - **Sources.** L’Institut national de la statistique (INS) diffuse les séries nationales. Les points proviennent d’OpenStreetMap (OSM), sous Open Database License (ODbL 1.0).
 
 ## Pourquoi cette API ?
@@ -101,13 +115,28 @@ Pour retrouver les CSB de La Soukra, combinez les filtres dans `/etablissements?
 
 Distinguez **la ligne de soins** (`care_level`, de 1 à 3) du **type de CSB** (`niveau_csb`, de 1 à 4). Les 1 093 CSB relèvent de la première ligne, mais leur type individuel reste `null`, sans attribution du niveau 1 par défaut. Dans les champs facultatifs, `null` signifie que l’information n’est pas établie.
 
-Le filtre `statut` accepte `actif`, `ferme`, `en_renovation` et `inconnu`. L’API renvoie `400` ou `422` pour un filtre invalide et `404` pour un identifiant inconnu.
+Le filtre `statut` accepte `actif`, `ferme`, `en_renovation` et `inconnu`. Depuis la version 1.1.1, l’API rejette les paramètres inconnus sur les 17 routes. Si un filtre est facultatif, omettez-le pour obtenir le résultat complet. Par exemple, utilisez `/v1/sites.geojson` sans ajouter `?id=`.
+
+| Code HTTP | Comment corriger la requête |
+|---|---|
+| `400` | Supprimez un paramètre répété, vérifiez la catégorie, le gouvernorat et le périmètre, ou saisissez un terme de recherche significatif. |
+| `404` | Vérifiez la référence ou l’identifiant demandé. |
+| `414` | Réduisez la chaîne de paramètres à 2 048 octets au maximum. |
+| `422` | Vérifiez les noms, types et bornes des paramètres. Utilisez par exemple `annee=2018` et non `anne=2018`. |
+
+Le champ `detail` contient un message pour les erreurs `400`, `404` et `414`, et une liste d’erreurs de validation pour `422`.
 
 ## Ce qui change
 
-L’édition 1.1.0 documente les 36 entrées de l’annuaire régional et distingue les établissements autonomes des unités rattachées.
-Les établissements reclassés gardent leurs références historiques, tandis que les rapprochements incertains restent en revue, sans fusion.
-Le [journal de l’édition](CHANGELOG.md) détaille les décisions, les écarts entre sources et le passage de 1 565 à 1 607 fiches.
+La version 1.1.1 protège les identifiants publiés et bloque les références juridiques non documentées.
+Le contrat OpenAPI précise les formats des exports et les erreurs de requête.
+Le [journal des éditions](CHANGELOG.md) détaille ces corrections et les décisions de classement de l’édition 1.1.0.
+
+## Contribuer
+
+Pour [corriger une fiche](https://github.com/Docriadhchaker/finess-tunisie/issues/new?template=fiche.yml), [proposer des coordonnées](https://github.com/Docriadhchaker/finess-tunisie/issues/new?template=gps.yml) ou [signaler une source](https://github.com/Docriadhchaker/finess-tunisie/issues/new?template=source.yml), indiquez la référence de l’établissement et les éléments qui permettent de vérifier la proposition. Les signalements sont publics. N’y joignez aucune donnée de patient.
+
+Le [guide de contribution](CONTRIBUTING.md) explique la revue, les tests et la mise à jour de `SHA256.txt` avec `python outils/empreintes.py --mettre-a-jour` pour le code et la documentation.
 
 ## Reproduire l’édition
 
@@ -156,15 +185,15 @@ Le schéma s’installe une seule fois et le chargeur contrôle les totaux avant
 ## Déployer avec Docker
 
 ```sh
-docker build -t finess-tn:1.1.0 .
-docker run --rm --read-only --cap-drop=ALL -p 127.0.0.1:8000:8000 finess-tn:1.1.0
+docker build -t finess-tn:1.1.1 .
+docker run --rm --read-only --cap-drop=ALL -p 127.0.0.1:8000:8000 finess-tn:1.1.1
 ```
 
 À chaque push et à chaque pull request, [GitHub Actions](https://github.com/Docriadhchaker/finess-tunisie/actions/workflows/controle.yml) vérifie les empreintes de `SHA256.txt`, puis contrôle le code et le formatage avec Ruff. Pour reproduire ces deux contrôles en local, installez la version de Ruff indiquée dans le workflow et lancez `python -m ruff check .` puis `python -m ruff format --check .` à la racine du dépôt.
 
 Les tests comparent ensuite `openapi.json` et `schema/finess.schema.json` aux contrats générés par FastAPI et Pydantic. Une fois ces contrôles réussis, la CI construit l’image Linux et vérifie le chargement des 1 607 fiches avec `/healthz`. Le conteneur utilise un compte non privilégié, sans sources brutes ni identifiants privés.
 
-L’hébergement reste à prévoir. Pour un accès public, exposez uniquement l’API et ses exports derrière HTTPS, limitez le débit et évitez de journaliser les coordonnées des requêtes de proximité. CORS autorise la lecture depuis toute origine. Conservez l’image et le lot précédents pour pouvoir revenir en arrière.
+Pour héberger votre propre instance, exposez uniquement l’API et ses exports derrière HTTPS, limitez le débit et évitez de journaliser les coordonnées des requêtes de proximité. CORS autorise la lecture depuis toute origine. Conservez l’image et le lot précédents pour pouvoir revenir en arrière.
 
 ## Licences et droits
 

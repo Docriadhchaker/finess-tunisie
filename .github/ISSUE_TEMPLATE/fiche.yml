@@ -1,0 +1,27 @@
+name: Corriger une fiche
+description: Signaler une erreur de nom, de catégorie, de rattachement ou de territoire.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ce signalement est public. Ne joignez aucune information personnelle, médicale ou confidentielle.
+        La proposition fera l’objet d’une vérification documentaire.
+  - type: input
+    id: fiche
+    attributes:
+      label: Établissement concerné
+      description: Donnez la référence ou l’identifiant TN-FINESS, ou précisez le nom et le territoire.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Valeur actuelle et correction proposée
+      description: Précisez le champ concerné. Pour un nom, conservez l’orthographe française ou arabe de la source.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Éléments de vérification
+      description: Indiquez le lien public ou le titre du document, le producteur, la date et la page si vous les connaissez. Pour un reclassement, distinguez la date du texte et sa date d’effet.

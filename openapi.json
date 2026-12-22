@@ -3,19 +3,72 @@
   "info": {
     "title": "FINESS Tunisie · référentiel indépendant",
     "description": "Catalogue documentaire non officiel. Le statut inconnu ne signifie ni fermé ni ouvert. Les distances concernent une sélection incomplète de sites, sans orientation de soins. Les noms et les dates des sources figurent dans /v1/meta.",
-    "version": "1.1.0"
+    "version": "1.1.1"
   },
   "paths": {
     "/healthz": {
       "get": {
         "summary": "Health",
+        "description": "Version de l’API et nombre de fiches chargées, hors unités et revue.",
         "operationId": "health_healthz_get",
         "responses": {
           "200": {
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "$ref": "#/components/schemas/SanteAPI"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Paramètre répété, filtre vide, inconnu ou incompatible.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "detail": {
+                      "type": "string",
+                      "title": "Detail"
+                    }
+                  },
+                  "type": "object",
+                  "required": [
+                    "detail"
+                  ],
+                  "title": "Erreur"
+                }
+              }
+            }
+          },
+          "414": {
+            "description": "La chaîne de paramètres dépasse 2 048 octets.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "detail": {
+                      "type": "string",
+                      "title": "Detail"
+                    }
+                  },
+                  "type": "object",
+                  "required": [
+                    "detail"
+                  ],
+                  "title": "Erreur"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Cette route n’accepte aucun paramètre de requête.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
               }
             }
           }
@@ -25,13 +78,69 @@
     "/v1/meta": {
       "get": {
         "summary": "Metadata",
+        "description": "Version du lot de données, sources et périmètres. Voir /healthz pour la version de l’API.",
         "operationId": "metadata_v1_meta_get",
         "responses": {
           "200": {
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "$ref": "#/components/schemas/Metadonnees"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Paramètre répété, filtre vide, inconnu ou incompatible.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "detail": {
+                      "type": "string",
+                      "title": "Detail"
+                    }
+                  },
+                  "type": "object",
+                  "required": [
+                    "detail"
+                  ],
+                  "title": "Erreur"
+                }
+              }
+            }
+          },
+          "414": {
+            "description": "La chaîne de paramètres dépasse 2 048 octets.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "detail": {
+                      "type": "string",
+                      "title": "Detail"
+                    }
+                  },
+                  "type": "object",
+                  "required": [
+                    "detail"
+                  ],
+                  "title": "Erreur"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Contenu inchangé depuis l’ETag transmis dans If-None-Match."
+          },
+          "422": {
+            "description": "Cette route n’accepte aucun paramètre de requête.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
               }
             }
           }
@@ -41,13 +150,69 @@
     "/v1/gouvernorats": {
       "get": {
         "summary": "Territoires",
+        "description": "Codes santé, libellés français et arabes et effectifs par gouvernorat.",
         "operationId": "territoires_v1_gouvernorats_get",
         "responses": {
           "200": {
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "$ref": "#/components/schemas/Gouvernorats"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Paramètre répété, filtre vide, inconnu ou incompatible.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "detail": {
+                      "type": "string",
+                      "title": "Detail"
+                    }
+                  },
+                  "type": "object",
+                  "required": [
+                    "detail"
+                  ],
+                  "title": "Erreur"
+                }
+              }
+            }
+          },
+          "414": {
+            "description": "La chaîne de paramètres dépasse 2 048 octets.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "detail": {
+                      "type": "string",
+                      "title": "Detail"
+                    }
+                  },
+                  "type": "object",
+                  "required": [
+                    "detail"
+                  ],
+                  "title": "Erreur"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Contenu inchangé depuis l’ETag transmis dans If-None-Match."
+          },
+          "422": {
+            "description": "Cette route n’accepte aucun paramètre de requête.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
               }
             }
           }
@@ -107,9 +272,54 @@
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "$ref": "#/components/schemas/SerieINS"
+                }
               }
             }
+          },
+          "400": {
+            "description": "Paramètre répété, filtre vide, inconnu ou incompatible.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "detail": {
+                      "title": "Detail",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "detail"
+                  ],
+                  "title": "Erreur",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "414": {
+            "description": "La chaîne de paramètres dépasse 2 048 octets.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "detail": {
+                      "title": "Detail",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "detail"
+                  ],
+                  "title": "Erreur",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Contenu inchangé depuis l’ETag transmis dans If-None-Match."
           },
           "422": {
             "description": "Validation Error",
@@ -383,6 +593,49 @@
               }
             }
           },
+          "400": {
+            "description": "Paramètre répété, filtre vide, inconnu ou incompatible.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "detail": {
+                      "title": "Detail",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "detail"
+                  ],
+                  "title": "Erreur",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "414": {
+            "description": "La chaîne de paramètres dépasse 2 048 octets.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "detail": {
+                      "title": "Detail",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "detail"
+                  ],
+                  "title": "Erreur",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Contenu inchangé depuis l’ETag transmis dans If-None-Match."
+          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -654,6 +907,49 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Paramètre répété, filtre vide, inconnu ou incompatible.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "detail": {
+                      "title": "Detail",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "detail"
+                  ],
+                  "title": "Erreur",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "414": {
+            "description": "La chaîne de paramètres dépasse 2 048 octets.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "detail": {
+                      "title": "Detail",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "detail"
+                  ],
+                  "title": "Erreur",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Contenu inchangé depuis l’ETag transmis dans If-None-Match."
           },
           "422": {
             "description": "Validation Error",
@@ -932,6 +1228,46 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Proximite"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Paramètre répété, filtre vide, inconnu ou incompatible.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "detail": {
+                      "title": "Detail",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "detail"
+                  ],
+                  "title": "Erreur",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "414": {
+            "description": "La chaîne de paramètres dépasse 2 048 octets.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "detail": {
+                      "title": "Detail",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "detail"
+                  ],
+                  "title": "Erreur",
+                  "type": "object"
                 }
               }
             }
@@ -1217,6 +1553,46 @@
               }
             }
           },
+          "400": {
+            "description": "Paramètre répété, filtre vide, inconnu ou incompatible.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "detail": {
+                      "title": "Detail",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "detail"
+                  ],
+                  "title": "Erreur",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "414": {
+            "description": "La chaîne de paramètres dépasse 2 048 octets.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "detail": {
+                      "title": "Detail",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "detail"
+                  ],
+                  "title": "Erreur",
+                  "type": "object"
+                }
+              }
+            }
+          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -1253,6 +1629,69 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Detail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Paramètre répété, filtre vide, inconnu ou incompatible.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "detail": {
+                      "title": "Detail",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "detail"
+                  ],
+                  "title": "Erreur",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "414": {
+            "description": "La chaîne de paramètres dépasse 2 048 octets.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "detail": {
+                      "title": "Detail",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "detail"
+                  ],
+                  "title": "Erreur",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Contenu inchangé depuis l’ETag transmis dans If-None-Match."
+          },
+          "404": {
+            "description": "Identifiant ou référence introuvable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "detail": {
+                      "title": "Detail",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "detail"
+                  ],
+                  "title": "Erreur",
+                  "type": "object"
                 }
               }
             }
@@ -1297,6 +1736,69 @@
               }
             }
           },
+          "400": {
+            "description": "Paramètre répété, filtre vide, inconnu ou incompatible.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "detail": {
+                      "title": "Detail",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "detail"
+                  ],
+                  "title": "Erreur",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "414": {
+            "description": "La chaîne de paramètres dépasse 2 048 octets.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "detail": {
+                      "title": "Detail",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "detail"
+                  ],
+                  "title": "Erreur",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Contenu inchangé depuis l’ETag transmis dans If-None-Match."
+          },
+          "404": {
+            "description": "Identifiant ou référence introuvable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "detail": {
+                      "title": "Detail",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "detail"
+                  ],
+                  "title": "Erreur",
+                  "type": "object"
+                }
+              }
+            }
+          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -1336,6 +1838,69 @@
               }
             }
           },
+          "400": {
+            "description": "Paramètre répété, filtre vide, inconnu ou incompatible.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "detail": {
+                      "title": "Detail",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "detail"
+                  ],
+                  "title": "Erreur",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "414": {
+            "description": "La chaîne de paramètres dépasse 2 048 octets.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "detail": {
+                      "title": "Detail",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "detail"
+                  ],
+                  "title": "Erreur",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Contenu inchangé depuis l’ETag transmis dans If-None-Match."
+          },
+          "404": {
+            "description": "Identifiant ou référence introuvable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "detail": {
+                      "title": "Detail",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "detail"
+                  ],
+                  "title": "Erreur",
+                  "type": "object"
+                }
+              }
+            }
+          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -1360,6 +1925,59 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Unites"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Paramètre répété, filtre vide, inconnu ou incompatible.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "detail": {
+                      "type": "string",
+                      "title": "Detail"
+                    }
+                  },
+                  "type": "object",
+                  "required": [
+                    "detail"
+                  ],
+                  "title": "Erreur"
+                }
+              }
+            }
+          },
+          "414": {
+            "description": "La chaîne de paramètres dépasse 2 048 octets.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "detail": {
+                      "type": "string",
+                      "title": "Detail"
+                    }
+                  },
+                  "type": "object",
+                  "required": [
+                    "detail"
+                  ],
+                  "title": "Erreur"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Contenu inchangé depuis l’ETag transmis dans If-None-Match."
+          },
+          "422": {
+            "description": "Cette route n’accepte aucun paramètre de requête.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
                 }
               }
             }
@@ -1601,6 +2219,49 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Paramètre répété, filtre vide, inconnu ou incompatible.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "detail": {
+                      "title": "Detail",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "detail"
+                  ],
+                  "title": "Erreur",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "414": {
+            "description": "La chaîne de paramètres dépasse 2 048 octets.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "detail": {
+                      "title": "Detail",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "detail"
+                  ],
+                  "title": "Erreur",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Contenu inchangé depuis l’ETag transmis dans If-None-Match."
           },
           "422": {
             "description": "Validation Error",
@@ -1850,6 +2511,49 @@
               }
             }
           },
+          "400": {
+            "description": "Paramètre répété, filtre vide, inconnu ou incompatible.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "detail": {
+                      "title": "Detail",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "detail"
+                  ],
+                  "title": "Erreur",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "414": {
+            "description": "La chaîne de paramètres dépasse 2 048 octets.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "detail": {
+                      "title": "Detail",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "detail"
+                  ],
+                  "title": "Erreur",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Contenu inchangé depuis l’ETag transmis dans If-None-Match."
+          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -1866,6 +2570,7 @@
     "/v1/sites.geojson": {
       "get": {
         "summary": "Geojson",
+        "description": "Points OSM, filtrés par fiche ou par mots du libellé français ou arabe.",
         "operationId": "geojson_v1_sites_geojson_get",
         "parameters": [
           {
@@ -1875,14 +2580,18 @@
             "schema": {
               "anyOf": [
                 {
-                  "type": "string"
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
                 },
                 {
                   "type": "null"
                 }
               ],
+              "description": "Identifiant ou référence de la fiche",
               "title": "Id"
-            }
+            },
+            "description": "Identifiant ou référence de la fiche"
           },
           {
             "name": "q",
@@ -1907,10 +2616,74 @@
           "200": {
             "description": "Successful Response",
             "content": {
+              "application/geo+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SitesGeoJSON"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Paramètre répété, filtre vide, inconnu ou incompatible.",
+            "content": {
               "application/json": {
-                "schema": {}
-              },
-              "application/geo+json": {}
+                "schema": {
+                  "properties": {
+                    "detail": {
+                      "title": "Detail",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "detail"
+                  ],
+                  "title": "Erreur",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "414": {
+            "description": "La chaîne de paramètres dépasse 2 048 octets.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "detail": {
+                      "title": "Detail",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "detail"
+                  ],
+                  "title": "Erreur",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Contenu inchangé depuis l’ETag transmis dans If-None-Match."
+          },
+          "404": {
+            "description": "Identifiant ou référence introuvable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "detail": {
+                      "title": "Detail",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "detail"
+                  ],
+                  "title": "Erreur",
+                  "type": "object"
+                }
+              }
             }
           },
           "422": {
@@ -1929,12 +2702,71 @@
     "/v1/exports/fiches.csv": {
       "get": {
         "summary": "Export Csv",
+        "description": "Télécharger les fiches sans géométries OSM en CSV UTF-8 séparé par des points-virgules.",
         "operationId": "export_csv_v1_exports_fiches_csv_get",
         "responses": {
           "200": {
             "description": "Successful Response",
             "content": {
-              "text/csv": {}
+              "text/csv": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Paramètre répété, filtre vide, inconnu ou incompatible.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "detail": {
+                      "type": "string",
+                      "title": "Detail"
+                    }
+                  },
+                  "type": "object",
+                  "required": [
+                    "detail"
+                  ],
+                  "title": "Erreur"
+                }
+              }
+            }
+          },
+          "414": {
+            "description": "La chaîne de paramètres dépasse 2 048 octets.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "detail": {
+                      "type": "string",
+                      "title": "Detail"
+                    }
+                  },
+                  "type": "object",
+                  "required": [
+                    "detail"
+                  ],
+                  "title": "Erreur"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Contenu inchangé depuis l’ETag transmis dans If-None-Match."
+          },
+          "422": {
+            "description": "Cette route n’accepte aucun paramètre de requête.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
             }
           }
         }
@@ -1943,13 +2775,69 @@
     "/v1/exports/fiches.json": {
       "get": {
         "summary": "Export Json",
+        "description": "Télécharger le lot documentaire avec ses sources, sans géométries OSM.",
         "operationId": "export_json_v1_exports_fiches_json_get",
         "responses": {
           "200": {
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "$ref": "#/components/schemas/ExportFiches"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Paramètre répété, filtre vide, inconnu ou incompatible.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "detail": {
+                      "type": "string",
+                      "title": "Detail"
+                    }
+                  },
+                  "type": "object",
+                  "required": [
+                    "detail"
+                  ],
+                  "title": "Erreur"
+                }
+              }
+            }
+          },
+          "414": {
+            "description": "La chaîne de paramètres dépasse 2 048 octets.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "detail": {
+                      "type": "string",
+                      "title": "Detail"
+                    }
+                  },
+                  "type": "object",
+                  "required": [
+                    "detail"
+                  ],
+                  "title": "Erreur"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Contenu inchangé depuis l’ETag transmis dans If-None-Match."
+          },
+          "422": {
+            "description": "Cette route n’accepte aucun paramètre de requête.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
               }
             }
           }
@@ -2115,6 +3003,36 @@
           "structures"
         ],
         "title": "Entite"
+      },
+      "ExportFiches": {
+        "properties": {
+          "attribution": {
+            "type": "string",
+            "title": "Attribution"
+          },
+          "limites": {
+            "type": "string",
+            "title": "Limites"
+          },
+          "sources": {
+            "$ref": "#/components/schemas/Sources"
+          },
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/Fiche"
+            },
+            "type": "array",
+            "title": "Data"
+          }
+        },
+        "type": "object",
+        "required": [
+          "attribution",
+          "limites",
+          "sources",
+          "data"
+        ],
+        "title": "ExportFiches"
       },
       "Fiche": {
         "properties": {
@@ -2441,6 +3359,84 @@
         ],
         "title": "Fiche"
       },
+      "Geographie": {
+        "properties": {
+          "sites_osm": {
+            "type": "integer",
+            "title": "Sites Osm"
+          },
+          "licence": {
+            "type": "string",
+            "title": "Licence"
+          },
+          "attribution": {
+            "type": "string",
+            "title": "Attribution"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "sites_osm",
+          "licence",
+          "attribution"
+        ],
+        "title": "Geographie"
+      },
+      "Gouvernorat": {
+        "properties": {
+          "code_gouv_sante": {
+            "type": "string",
+            "title": "Code Gouv Sante"
+          },
+          "nom_fr": {
+            "type": "string",
+            "title": "Nom Fr"
+          },
+          "nom_ar": {
+            "type": "string",
+            "title": "Nom Ar"
+          },
+          "effectifs": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Effectifs"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code_gouv_sante",
+          "nom_fr",
+          "nom_ar",
+          "effectifs"
+        ],
+        "title": "Gouvernorat"
+      },
+      "Gouvernorats": {
+        "properties": {
+          "attribution": {
+            "type": "string",
+            "title": "Attribution"
+          },
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/Gouvernorat"
+            },
+            "type": "array",
+            "title": "Data"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "attribution",
+          "data"
+        ],
+        "title": "Gouvernorats"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -2504,6 +3500,137 @@
           "data"
         ],
         "title": "Liste"
+      },
+      "Metadonnees": {
+        "properties": {
+          "version": {
+            "type": "string",
+            "title": "Version",
+            "description": "Version du lot documentaire. Voir /healthz pour l’API."
+          },
+          "edition": {
+            "type": "string",
+            "format": "date",
+            "title": "Edition"
+          },
+          "attribution": {
+            "type": "string",
+            "title": "Attribution"
+          },
+          "limites": {
+            "type": "string",
+            "title": "Limites"
+          },
+          "sources": {
+            "$ref": "#/components/schemas/Sources"
+          },
+          "references": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "References"
+          },
+          "perimetres": {
+            "$ref": "#/components/schemas/Perimetres"
+          },
+          "effectifs": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Effectifs"
+          },
+          "geographie": {
+            "$ref": "#/components/schemas/Geographie"
+          },
+          "avertissement": {
+            "type": "string",
+            "title": "Avertissement"
+          },
+          "regles": {
+            "type": "string",
+            "title": "Regles"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "version",
+          "edition",
+          "attribution",
+          "limites",
+          "sources",
+          "references",
+          "perimetres",
+          "effectifs",
+          "geographie",
+          "avertissement",
+          "regles"
+        ],
+        "title": "Metadonnees"
+      },
+      "ObjetGeoJSON": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "Feature",
+            "title": "Type"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "geometry": {
+            "$ref": "#/components/schemas/Point"
+          },
+          "properties": {
+            "$ref": "#/components/schemas/ProprietesSite"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "type",
+          "id",
+          "geometry",
+          "properties"
+        ],
+        "title": "ObjetGeoJSON"
+      },
+      "Perimetres": {
+        "properties": {
+          "socle": {
+            "type": "integer",
+            "title": "Socle"
+          },
+          "complement": {
+            "type": "integer",
+            "title": "Complement"
+          },
+          "tous": {
+            "type": "integer",
+            "title": "Tous"
+          },
+          "unites": {
+            "type": "integer",
+            "title": "Unites"
+          },
+          "revue": {
+            "type": "integer",
+            "title": "Revue"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "socle",
+          "complement",
+          "tous",
+          "unites",
+          "revue"
+        ],
+        "title": "Perimetres"
       },
       "PersonneMorale": {
         "properties": {
@@ -2587,6 +3714,105 @@
         ],
         "title": "PersonneMorale"
       },
+      "Point": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "Point",
+            "title": "Type"
+          },
+          "coordinates": {
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Coordinates",
+            "description": "Longitude puis latitude en WGS 84."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "type",
+          "coordinates"
+        ],
+        "title": "Point"
+      },
+      "ProprietesSite": {
+        "properties": {
+          "id_fiche": {
+            "type": "string",
+            "title": "Id Fiche"
+          },
+          "tn_finess_id": {
+            "type": "string",
+            "pattern": "^TN-FINESS-(EG|EJ|SI|UN)-[0-9a-f]{12}4[0-9a-f]{3}[89ab][0-9a-f]{15}$",
+            "title": "Tn Finess Id"
+          },
+          "site_id": {
+            "type": "string",
+            "pattern": "^TN-FINESS-(EG|EJ|SI|UN)-[0-9a-f]{12}4[0-9a-f]{3}[89ab][0-9a-f]{15}$",
+            "title": "Site Id"
+          },
+          "nom_osm": {
+            "type": "string",
+            "title": "Nom Osm"
+          },
+          "nom_ar_osm": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nom Ar Osm"
+          },
+          "lien": {
+            "type": "string",
+            "title": "Lien"
+          },
+          "date_objet": {
+            "type": "string",
+            "format": "date",
+            "title": "Date Objet"
+          },
+          "methode": {
+            "type": "string",
+            "enum": [
+              "noeud",
+              "point_interieur"
+            ],
+            "title": "Methode"
+          },
+          "statut": {
+            "type": "string",
+            "title": "Statut"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id_fiche",
+          "tn_finess_id",
+          "site_id",
+          "nom_osm",
+          "nom_ar_osm",
+          "lien",
+          "date_objet",
+          "methode",
+          "statut"
+        ],
+        "title": "ProprietesSite"
+      },
       "Proximite": {
         "properties": {
           "total": {
@@ -2622,6 +3848,62 @@
           "data"
         ],
         "title": "Proximite"
+      },
+      "SanteAPI": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "ok",
+            "title": "Status"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version",
+            "description": "Version de l’API."
+          },
+          "fiches": {
+            "type": "integer",
+            "title": "Fiches"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "version",
+          "fiches"
+        ],
+        "title": "SanteAPI"
+      },
+      "SerieINS": {
+        "properties": {
+          "source": {
+            "$ref": "#/components/schemas/SourceINS"
+          },
+          "niveau": {
+            "type": "string",
+            "title": "Niveau"
+          },
+          "unite": {
+            "type": "string",
+            "title": "Unite"
+          },
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/Statistique"
+            },
+            "type": "array",
+            "title": "Data"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source",
+          "niveau",
+          "unite",
+          "data"
+        ],
+        "title": "SerieINS"
       },
       "Site": {
         "properties": {
@@ -2703,6 +3985,297 @@
           "source_url"
         ],
         "title": "Site"
+      },
+      "SitesGeoJSON": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "FeatureCollection",
+            "title": "Type"
+          },
+          "attribution": {
+            "type": "string",
+            "title": "Attribution"
+          },
+          "source": {
+            "$ref": "#/components/schemas/SourceOSM"
+          },
+          "limites": {
+            "type": "string",
+            "title": "Limites"
+          },
+          "features": {
+            "items": {
+              "$ref": "#/components/schemas/ObjetGeoJSON"
+            },
+            "type": "array",
+            "title": "Features"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "type",
+          "attribution",
+          "source",
+          "limites",
+          "features"
+        ],
+        "title": "SitesGeoJSON"
+      },
+      "SourceCatalogue": {
+        "properties": {
+          "titre": {
+            "type": "string",
+            "title": "Titre"
+          },
+          "producteur": {
+            "type": "string",
+            "title": "Producteur"
+          },
+          "jeu": {
+            "type": "string",
+            "title": "Jeu"
+          },
+          "ressource": {
+            "type": "string",
+            "title": "Ressource"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "fichier": {
+            "type": "string",
+            "title": "Fichier"
+          },
+          "modification": {
+            "type": "string",
+            "format": "date",
+            "title": "Modification"
+          },
+          "collecte_utc": {
+            "type": "string",
+            "title": "Collecte Utc"
+          },
+          "licence": {
+            "type": "string",
+            "title": "Licence"
+          },
+          "conditions": {
+            "type": "string",
+            "title": "Conditions"
+          },
+          "indicateur_ckan_isopen": {
+            "type": "boolean",
+            "title": "Indicateur Ckan Isopen"
+          },
+          "sha256": {
+            "type": "string",
+            "title": "Sha256"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "titre",
+          "producteur",
+          "jeu",
+          "ressource",
+          "url",
+          "fichier",
+          "modification",
+          "collecte_utc",
+          "licence",
+          "conditions",
+          "indicateur_ckan_isopen",
+          "sha256"
+        ],
+        "title": "SourceCatalogue"
+      },
+      "SourceINS": {
+        "properties": {
+          "titre": {
+            "type": "string",
+            "title": "Titre"
+          },
+          "producteur": {
+            "type": "string",
+            "title": "Producteur"
+          },
+          "diffuseur": {
+            "type": "string",
+            "title": "Diffuseur"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "modification": {
+            "type": "string",
+            "format": "date",
+            "title": "Modification"
+          },
+          "collecte_utc": {
+            "type": "string",
+            "title": "Collecte Utc"
+          },
+          "licence": {
+            "type": "string",
+            "title": "Licence"
+          },
+          "conditions": {
+            "type": "string",
+            "title": "Conditions"
+          },
+          "sha256": {
+            "type": "string",
+            "title": "Sha256"
+          },
+          "controle": {
+            "type": "string",
+            "title": "Controle"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "titre",
+          "producteur",
+          "diffuseur",
+          "url",
+          "modification",
+          "collecte_utc",
+          "licence",
+          "conditions",
+          "sha256",
+          "controle"
+        ],
+        "title": "SourceINS"
+      },
+      "SourceOSM": {
+        "properties": {
+          "titre": {
+            "type": "string",
+            "title": "Titre"
+          },
+          "producteur": {
+            "type": "string",
+            "title": "Producteur"
+          },
+          "licence": {
+            "type": "string",
+            "title": "Licence"
+          },
+          "conditions": {
+            "type": "string",
+            "title": "Conditions"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "fichier": {
+            "type": "string",
+            "title": "Fichier"
+          },
+          "collecte_utc": {
+            "type": "string",
+            "title": "Collecte Utc"
+          },
+          "sha256_pbf": {
+            "type": "string",
+            "title": "Sha256 Pbf"
+          },
+          "sha256": {
+            "type": "string",
+            "title": "Sha256"
+          },
+          "traitement": {
+            "type": "string",
+            "title": "Traitement"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "titre",
+          "producteur",
+          "licence",
+          "conditions",
+          "url",
+          "fichier",
+          "collecte_utc",
+          "sha256_pbf",
+          "sha256",
+          "traitement"
+        ],
+        "title": "SourceOSM"
+      },
+      "Sources": {
+        "properties": {
+          "csb": {
+            "$ref": "#/components/schemas/SourceCatalogue"
+          },
+          "hc": {
+            "$ref": "#/components/schemas/SourceCatalogue"
+          },
+          "eps": {
+            "$ref": "#/components/schemas/SourceCatalogue"
+          },
+          "ins": {
+            "$ref": "#/components/schemas/SourceINS"
+          },
+          "osm": {
+            "$ref": "#/components/schemas/SourceOSM"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "csb",
+          "hc",
+          "eps",
+          "ins",
+          "osm"
+        ],
+        "title": "Sources"
+      },
+      "Statistique": {
+        "properties": {
+          "annee": {
+            "type": "integer",
+            "title": "Annee"
+          },
+          "categorie": {
+            "type": "string",
+            "enum": [
+              "HG",
+              "IS",
+              "HR",
+              "HC",
+              "CSB"
+            ],
+            "title": "Categorie"
+          },
+          "libelle": {
+            "type": "string",
+            "title": "Libelle"
+          },
+          "nombre": {
+            "type": "integer",
+            "title": "Nombre"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "annee",
+          "categorie",
+          "libelle",
+          "nombre"
+        ],
+        "title": "Statistique"
       },
       "Stats": {
         "properties": {

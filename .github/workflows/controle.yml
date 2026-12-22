@@ -7,14 +7,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Vérifier les empreintes et la liste des fichiers suivis
-        shell: bash
-        run: |
-          sha256sum -c --strict SHA256.txt
-          git ls-files -- ':!SHA256.txt' | diff -u - <(cut -c67- SHA256.txt | LC_ALL=C sort)
+      - name: Vérifier les empreintes publiées
+        run: sha256sum -c --strict SHA256.txt
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Comparer le manifeste à tous les fichiers suivis par Git
+        run: python outils/empreintes.py
       - name: Contrôler le code avec Ruff
         run: |
           python -m pip install ruff==0.17.8
@@ -32,5 +31,5 @@ jobs:
           curl --fail --silent --show-error --retry 10 --retry-all-errors \
             --retry-delay 2 --connect-timeout 2 --max-time 5 \
             --output health.json http://127.0.0.1:18000/healthz
-          python -c 'import json; h = json.load(open("health.json")); print(h); assert h["status"] == "ok" and h["fiches"] == 1607'
+          python -c 'import json; from modeles import VERSION; h = json.load(open("health.json")); print(h); assert h == {"status":"ok","version":VERSION,"fiches":1607}'
 

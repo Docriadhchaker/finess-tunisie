@@ -18,6 +18,8 @@ from geopy.distance import geodesic
 from shapely.geometry import shape
 from thefuzz import fuzz
 
+from territoires import code, index_gouvernorats
+
 
 def normaliser(x, nom=False):
     s = unicodedata.normalize("NFKD", str(x or "").casefold())
@@ -150,15 +152,14 @@ def point(r):
         return None
 
 
+def codes_gouvernorats():
+    terr = Path(__file__).resolve().parent / "sources" / "territoires.json"
+    return index_gouvernorats(json.loads(terr.read_bytes()))
+
+
 def importer(path, source_url="", defaults=None):
     result = []
-    terr = Path(__file__).resolve().parent / "sources" / "territoires.json"
-    govmap = {
-        cle(t[n]): t["code_gouv_sante"]
-        for t in json.loads(terr.read_text("utf8"))
-        for n in ("nom_fr", "nom_ar")
-    }
-    govmap.update(kef="33", mannouba="14", mednine="82", seliana="34", karaouan="41")
+    govmap = codes_gouvernorats()
     for idx, (sheet, raw) in enumerate(records(path), 1):
         row = {cle(k): str(v).strip() for k, v in raw.items() if v is not None}
         r = {
@@ -169,7 +170,7 @@ def importer(path, source_url="", defaults=None):
             if not r.get(k):
                 r[k] = v
         if r["code_gouv_sante"] == "":
-            r["code_gouv_sante"] = govmap.get(cle(r["gouvernorat"]), "")
+            r["code_gouv_sante"] = govmap.get(code(r["gouvernorat"]), "")
         if (
             not r["nom_ar"]
             and re.search("[ء-ي]", r["nom_fr"])
@@ -195,12 +196,7 @@ def importer(path, source_url="", defaults=None):
 
 def comparer(rows):
     """Deux seuils stricts. Un gouvernorat différent ne supprime jamais une alerte GPS."""
-    codes = {
-        cle(v["gouvernorat"]): v["code_gouv_sante"]
-        for v in rows
-        if v.get("code_gouv_sante") and v.get("gouvernorat")
-    }
-    codes.update(kef="33", seliana="34", mannouba="14", mednine="82", karaouan="41")
+    codes = codes_gouvernorats()
     terr = defaultdict(list)
     gps = []
     pairs = set()
@@ -209,8 +205,7 @@ def comparer(rows):
     gov = []
     deleg = []
     for i, v in enumerate(rows):
-        g = cle(v.get("gouvernorat"))
-        g = v.get("code_gouv_sante") or codes.get(g, g)
+        g = codes.get(code(v.get("code_gouv_sante") or v.get("gouvernorat")))
         d = cle(v.get("delegation"))
         gov.append(g)
         deleg.append(d)

@@ -6,15 +6,39 @@ import hashlib
 import json
 import uuid
 from collections import Counter
+from itertools import islice
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from pydantic import TypeAdapter
 
 from ingestion import comparer, importer, normaliser
-from modeles import DATE, VERSION, Fiche
+from modeles import DATE, VERSION_DONNEES, Fiche, Id
 
 BASE = Path(__file__).resolve().parent
 ROOT = BASE / "sources"
+
+# Le bloc de l'édition 1.1.0 reste en tête du registre. Les ajouts vont à la fin.
+NB_IDENTITES_PUBLIEES = 1749
+EMPREINTE_IDENTITES = "4a5d40adeb41f88fe3614be3977ac461c285b6587cba9d06858c5b7e2b37837a"
+
+# Date du document et clé dans references.json. La date d'effet reste indépendante.
+TEXTES_JURIDIQUES = {
+    "1991-91": ("1991-11-16", "fin"),
+    "1992-56": ("1992-06-09", "fin"),
+    "1993-116": ("1993-11-22", "fin"),
+    "1994-121": ("1994-11-21", "fin"),
+    "1998-1142": ("1998-05-18", "fin"),
+    "2007-1224": ("2007-05-14", "fin"),
+    "2010-2345": ("2010-09-14", "fin"),
+    "2024-106": ("2024-02-02", "jort20"),
+    "2024-107": ("2024-02-02", "jort20"),
+    "2024-108": ("2024-02-02", "jort20"),
+    "2024-109": ("2024-02-02", "jort20"),
+    "2024-232": ("2024-04-29", "jort57"),
+    "2024-233": ("2024-04-29", "jort57"),
+    "2024-234": ("2024-04-29", "jort57"),
+}
 
 
 def load(n):
@@ -34,6 +58,28 @@ def sha(p):
 def check(v, msg):
     if not v:
         raise ValueError(msg)
+
+
+def charger_identifiants(path):
+    """Vérifie les associations publiées avant toute attribution de clé."""
+    check(
+        path.is_file(), "Registre identifiants.json absent, restaurer la copie publiée"
+    )
+
+    def sans_doublon(paires):
+        mapping = dict(paires)
+        check(len(mapping) == len(paires), "Référence dupliquée dans identifiants.json")
+        return mapping
+
+    ids = json.loads(path.read_bytes(), object_pairs_hook=sans_doublon)
+    check(isinstance(ids, dict), "Registre identifiants.json invalide")
+    publiees = dict(islice(ids.items(), NB_IDENTITES_PUBLIEES))
+    canonique = json.dumps(publiees, sort_keys=True, separators=(",", ":")).encode()
+    check(
+        hashlib.sha256(canonique).hexdigest() == EMPREINTE_IDENTITES,
+        "Identités TN-FINESS publiées supprimées ou modifiées dans identifiants.json",
+    )
+    return TypeAdapter(dict[str, Id]).validate_python(ids)
 
 
 def csvout(path, rows):
@@ -95,7 +141,9 @@ def controle_sources(base, meta):
 
 
 def build(out, new_ids=False):
-    out.mkdir(exist_ok=True, parents=True)
+    frozen = ROOT / "identifiants.json"
+    ids = charger_identifiants(frozen)
+    nb_initial = len(ids)
     meta = load("sources.json")
     refs = load("references.json")
     data = load("v1.json")
@@ -105,8 +153,6 @@ def build(out, new_ids=False):
     gov = {r["code_gouv_sante"]: r for r in load("territoires.json")}
     decisions = {r["reference"]: r for r in dec}
     check(len(decisions) == len(dec) and len(gov) == 24, "Clés dupliquées")
-    frozen = ROOT / "identifiants.json"
-    ids = load(frozen.name) if frozen.exists() else {}
 
     def ident(kind, k):
         anchor = kind + ":" + k
@@ -233,21 +279,15 @@ def build(out, new_ids=False):
             )
         if d["legal_status"]:
             law = d["texte"]
-            date_doc = {
-                "1991-91": "1991-11-16",
-                "1992-56": "1992-06-09",
-                "1993-116": "1993-11-22",
-                "1994-121": "1994-11-21",
-                "1998-1142": "1998-05-18",
-                "2007-1224": "2007-05-14",
-                "2010-2345": "2010-09-14",
-            }.get(law, "2024-02-02" if law.startswith("2024-10") else "2024-04-29")
-            legal = (
-                refs["jort20"]
-                if law.startswith("2024-10")
-                else refs["jort57"]
-                if law.startswith("2024-23")
-                else refs["fin"]
+            check(
+                law in TEXTES_JURIDIQUES,
+                f"Texte juridique non documenté pour {key} ({law})",
+            )
+            date_doc, source = TEXTES_JURIDIQUES[law]
+            legal = refs.get(source)
+            check(
+                legal and legal in sources,
+                f"Source juridique absente pour {key} ({law})",
             )
             r["entite_juridique"] = {
                 "id": ident("EJ", key + "@" + law),
@@ -395,7 +435,7 @@ def build(out, new_ids=False):
         traitement="109 objets OSM, nœuds ou points intérieurs. Liens indicatifs aux fiches.",
     )
     metadata = {
-        "version": VERSION,
+        "version": VERSION_DONNEES,
         "edition": DATE,
         "attribution": attribution,
         "limites": limites,
@@ -417,8 +457,13 @@ def build(out, new_ids=False):
         "avertissement": "Les noms, types et rapprochements sont harmonisés par le projet. Conserver les provenances. Aucune licence globale ne couvre toutes les sources.",
         "regles": "Une fiche est comptée une fois. EPS est un filtre juridique. CHU est un filtre de type. Les unités et les observations en revue sont séparées.",
     }
-    if new_ids:
-        save(frozen, ids)
+    out.mkdir(exist_ok=True, parents=True)
+    if new_ids and len(ids) > nb_initial:
+        # Un échec d'écriture doit laisser intact le registre précédent.
+        with TemporaryDirectory(dir=ROOT) as tmp:
+            candidate = Path(tmp) / frozen.name
+            save(candidate, ids)
+            candidate.replace(frozen)
     save(out / "clean_finess_tn.json", canonical)
     save(out / "unites.json", units)
     save(out / "revue.json", quarantine)

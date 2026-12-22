@@ -1,0 +1,45 @@
+name: Proposer ou corriger des coordonnées GPS
+description: Localiser une structure et préciser ce que représente le point.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Seule la position de la structure est utile. Ce formulaire est public. Ne publiez aucune position personnelle ni donnée de patient.
+        Les coordonnées et leurs conditions de réutilisation seront examinées avant toute intégration.
+  - type: input
+    id: fiche
+    attributes:
+      label: Structure et territoire
+      description: Indiquez la référence ou l’identifiant TN-FINESS si possible, le nom et la délégation.
+    validations:
+      required: true
+  - type: input
+    id: latitude
+    attributes:
+      label: Latitude en degrés décimaux WGS 84
+    validations:
+      required: true
+  - type: input
+    id: longitude
+    attributes:
+      label: Longitude en degrés décimaux WGS 84
+    validations:
+      required: true
+  - type: dropdown
+    id: repere
+    attributes:
+      label: Que représente le point ?
+      options:
+        - Entrée de la structure
+        - Point à l’intérieur du bâtiment ou du site
+        - Position approximative
+        - Autre ou inconnu
+    validations:
+      required: true
+  - type: textarea
+    id: provenance
+    attributes:
+      label: Origine et précision des coordonnées
+      description: Précisez la méthode et la date du relevé, la précision et la licence si connues. Pour OpenStreetMap, donnez le lien vers le nœud, le chemin ou la relation.
+    validations:
+      required: true

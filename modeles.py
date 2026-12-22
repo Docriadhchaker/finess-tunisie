@@ -5,7 +5,8 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-VERSION = "1.1.0"
+VERSION = "1.1.1"
+VERSION_DONNEES = "1.1.0"
 DATE = "2026-12-21"
 Categorie = Literal["EPS", "HR", "HC", "CSB", "PMI", "SALLE", "UNITE"]
 TypeStructure = Literal[
@@ -37,6 +38,149 @@ Id = Annotated[
 
 class Modele(BaseModel):
     model_config = ConfigDict(extra="forbid")
+
+
+# Sources et formats documentaires de l'édition, également décrits dans OpenAPI.
+class SourceCatalogue(Modele):
+    titre: str
+    producteur: str
+    jeu: str
+    ressource: str
+    url: str
+    fichier: str
+    modification: date
+    collecte_utc: str
+    licence: str
+    conditions: str
+    indicateur_ckan_isopen: bool
+    sha256: str
+
+
+class SourceINS(Modele):
+    titre: str
+    producteur: str
+    diffuseur: str
+    url: str
+    modification: date
+    collecte_utc: str
+    licence: str
+    conditions: str
+    sha256: str
+    controle: str
+
+
+class SourceOSM(Modele):
+    titre: str
+    producteur: str
+    licence: str
+    conditions: str
+    url: str
+    fichier: str
+    collecte_utc: str
+    sha256_pbf: str
+    sha256: str
+    traitement: str
+
+
+class Sources(Modele):
+    csb: SourceCatalogue
+    hc: SourceCatalogue
+    eps: SourceCatalogue
+    ins: SourceINS
+    osm: SourceOSM
+
+
+class Perimetres(Modele):
+    socle: int
+    complement: int
+    tous: int
+    unites: int
+    revue: int
+
+
+class Geographie(Modele):
+    sites_osm: int
+    licence: str
+    attribution: str
+
+
+class Metadonnees(Modele):
+    version: str = Field(
+        description="Version du lot documentaire. Voir /healthz pour l’API."
+    )
+    edition: date
+    attribution: str
+    limites: str
+    sources: Sources
+    references: dict[str, str]
+    perimetres: Perimetres
+    effectifs: dict[str, int]
+    geographie: Geographie
+    avertissement: str
+    regles: str
+
+
+class Gouvernorat(Modele):
+    code_gouv_sante: str
+    nom_fr: str
+    nom_ar: str
+    effectifs: dict[str, int]
+
+
+class Gouvernorats(Modele):
+    attribution: str
+    data: list[Gouvernorat]
+
+
+CategorieINS = Literal["HG", "IS", "HR", "HC", "CSB"]
+
+
+class Statistique(Modele):
+    annee: int
+    categorie: CategorieINS
+    libelle: str
+    nombre: int
+
+
+class SerieINS(Modele):
+    source: SourceINS
+    niveau: str
+    unite: str
+    data: list[Statistique]
+
+
+class Point(Modele):
+    type: Literal["Point"]
+    coordinates: tuple[float, float] = Field(
+        description="Longitude puis latitude en WGS 84."
+    )
+
+
+class ProprietesSite(Modele):
+    id_fiche: str
+    tn_finess_id: Id
+    site_id: Id
+    nom_osm: str
+    nom_ar_osm: str | None
+    lien: str
+    date_objet: date
+    methode: Literal["noeud", "point_interieur"]
+    statut: str
+
+
+class ObjetGeoJSON(Modele):
+    type: Literal["Feature"]
+    id: str
+    geometry: Point
+    properties: ProprietesSite
+
+
+class SitesGeoJSON(Modele):
+    type: Literal["FeatureCollection"]
+    attribution: str
+    source: SourceOSM
+    limites: str
+    features: list[ObjetGeoJSON]
 
 
 class PersonneMorale(Modele):

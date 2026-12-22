@@ -10,9 +10,9 @@ from jsonschema import Draft202012Validator
 from openpyxl import Workbook
 from pydantic import TypeAdapter, ValidationError
 
-from api import app
+from api import ExportFiches, app
 from ingestion import comparer, importer, normaliser
-from modeles import VERSION, Assertion, Fiche, PersonneMorale
+from modeles import VERSION, VERSION_DONNEES, Assertion, Fiche, PersonneMorale
 from pipeline import build
 
 root = Path(__file__).resolve().parents[1]
@@ -65,6 +65,62 @@ def test_schemas():
     sc = js("schema/finess.schema.json")
     Draft202012Validator.check_schema(sc)
     Draft202012Validator(sc).validate(js("data/clean_finess_tn.json"))
+
+
+def test_versions_independantes():
+    r = request("/healthz")
+    assert r.json() == {"status": "ok", "version": VERSION, "fiches": 1607}
+    assert r.headers["X-API-Version"] == VERSION
+    meta = request("/v1/meta")
+    assert meta.json() == js("data/meta.json")
+    assert meta.json()["version"] == VERSION_DONNEES
+    assert meta.headers["X-API-Version"] == VERSION
+
+
+def test_contrat_reponses_et_erreurs():
+    spec = get("/openapi.json")
+    formats = {
+        "/v1/exports/fiches.csv": "text/csv",
+        "/v1/sites.geojson": "application/geo+json",
+    }
+    for route, operations in spec["paths"].items():
+        reponses = operations["get"]["responses"]
+        contenu = reponses["200"]["content"]
+        media = formats.get(route, "application/json")
+        assert set(contenu) == {media}
+        assert contenu[media]["schema"]
+        for code in ("400", "414", "422"):
+            assert reponses[code]["content"]["application/json"]["schema"]
+        if "{" in route or route == "/v1/sites.geojson":
+            assert reponses["404"]["content"]["application/json"]["schema"]
+        assert ("304" in reponses) == (route != "/healthz" and "proximite" not in route)
+
+    # Les schémas déclarés doivent aussi décrire les documents réellement servis.
+    for route, fichier in [
+        ("/v1/gouvernorats", "gouvernorats.json"),
+        ("/v1/statistiques", "statistiques.json"),
+        ("/v1/sites.geojson", "sites.geojson"),
+    ]:
+        r = request(route)
+        assert r.headers["content-type"] == formats.get(route, "application/json")
+        assert r.json() == js(f"data/{fichier}")
+    ExportFiches.model_validate_json(request("/v1/exports/fiches.json").content)
+
+
+def test_filtres_explicites():
+    assert len(get("/v1/statistiques?annee=2018")["data"]) == 5
+    assert len(get("/v1/sites.geojson")["features"]) == 109
+    assert request("/v1/sites.geojson?id=absent").status_code == 404
+    assert request("/entites/absente").status_code == 404
+    assert request("/stats?q=" + "a" * 2048).status_code == 414
+    for route in get("/openapi.json")["paths"]:
+        path = route.replace("{tn_finess_id}", "HC-0060").replace("{ej_id}", "absente")
+        params = {"inattendu": "1"}
+        if path.endswith("/proximite"):
+            params.update(lat="36", lon="10", rayon_km="5")
+        response = request(path, params=params)
+        assert response.status_code == 422, path
+        assert response.json()["detail"][0]["loc"] == ["query", "inattendu"]
 
 
 def test_parite_schema_fiches():
@@ -142,8 +198,26 @@ def test_uuid_version_et_variante():
         ("سُوسَه", "51"),
     ],
 )
-def test_variantes_gouvernorat(nom, code):
+def test_variantes_gouvernorat(nom, code, tmp_path):
     assert get("/stats?gouvernorat=" + nom) == get("/stats?gouvernorat=" + code)
+    fichier = tmp_path / "test.csv"
+    fichier.write_text(f"Nom_FR;Gouvernorat\nCSB Test;{nom}\n", encoding="utf-8-sig")
+    assert importer(fichier)[0]["code_gouv_sante"] == code
+
+
+@pytest.mark.parametrize(
+    "reference, variante", [("CSB-0544", "El Kef"), ("CSB-0958", "La Manouba")]
+)
+def test_rapprochement_territorial(reference, variante):
+    fiche = detail(reference)
+    candidat = fiche | {
+        "reference": "test",
+        "code_gouv_sante": "",
+        "gouvernorat": variante,
+    }
+    assert comparer([fiche, candidat])[0]["score_nom"] == 100
+    inconnu = candidat | {"gouvernorat": "Atlantide"}
+    assert comparer([inconnu, inconnu | {"reference": "autre"}]) == []
 
 
 @pytest.mark.parametrize("q", ["   ", " …?! ", "،؛؟"])
@@ -318,25 +392,29 @@ def test_ins():
 
 
 @pytest.mark.parametrize(
-    "path",
+    "path, statut",
     [
-        "/etablissements?limite=101",
-        "/etablissements?categorie=ZX",
-        "/etablissements?categorie=UNITE",
-        "/etablissements?care_level=4",
-        "/etablissements?niveau_csb=5",
-        "/etablissements?statut=x",
-        "/etablissements?q=",
-        "/etablissements?gouvernorat=ZZ",
-        "/stats?q=a&q=b",
-        "/stats?test=1",
-        "/etablissements/proximite?lat=290&lon=10&rayon_km=3",
-        "/etablissements/proximite?lat=36&lon=10&rayon_km=-2",
-        "/etablissements/proximite?lat=nan&lon=10&rayon_km=100",
+        ("/etablissements?limite=101", 422),
+        ("/etablissements?categorie=ZX", 400),
+        ("/etablissements?categorie=UNITE", 400),
+        ("/etablissements?care_level=4", 422),
+        ("/etablissements?niveau_csb=5", 422),
+        ("/etablissements?statut=x", 422),
+        ("/etablissements?q=", 422),
+        ("/etablissements?gouvernorat=ZZ", 400),
+        ("/stats?q=a&q=b", 400),
+        ("/stats?test=1", 422),
+        ("/v1/statistiques?anne=2018", 422),
+        ("/v1/sites.geojson?id=", 422),
+        ("/v1/sites.geojson?id=%20", 422),
+        ("/v1/sites.geojson?ids=HC-0060", 422),
+        ("/etablissements/proximite?lat=290&lon=10&rayon_km=3", 422),
+        ("/etablissements/proximite?lat=36&lon=10&rayon_km=-2", 422),
+        ("/etablissements/proximite?lat=nan&lon=10&rayon_km=100", 422),
     ],
 )
-def test_bad(path):
-    assert request(path).status_code in (400, 422)
+def test_bad(path, statut):
+    assert request(path).status_code == statut
 
 
 def test_http():

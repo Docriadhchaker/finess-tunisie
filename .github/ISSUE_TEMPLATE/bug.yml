@@ -1,0 +1,33 @@
+name: Signaler un problème technique
+description: Décrire un dysfonctionnement de l’API, d’un script ou de la documentation.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ce signalement est public. Utilisez des exemples fictifs ou des fiches publiques.
+        Retirez les données personnelles, les positions d’utilisateurs et les secrets des commandes, captures et journaux.
+  - type: input
+    id: contexte
+    attributes:
+      label: Version et environnement
+      description: Précisez si vous utilisez l’API publique, Python local ou Docker. La route `/healthz` indique la version de l’API.
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Comment reproduire le problème ?
+      description: Donnez une requête avec ses paramètres, une commande minimale ou le passage concerné dans la documentation.
+    validations:
+      required: true
+  - type: textarea
+    id: observe
+    attributes:
+      label: Résultat observé
+      description: Précisez le code HTTP ou le message d’erreur, le cas échéant.
+    validations:
+      required: true
+  - type: textarea
+    id: attendu
+    attributes:
+      label: Résultat attendu
+    validations:
+      required: true

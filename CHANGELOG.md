@@ -2,6 +2,22 @@
 
 [Retour au registre](README.md) · [Sources documentaires](SOURCES.md) · [Méthodologie](METHODOLOGIE.md)
 
+## 22 décembre 2026 · API 1.1.1
+
+La version de l’API évolue indépendamment du lot. `/healthz`, l’en-tête `X-API-Version` et le contrat OpenAPI indiquent la version du service. `/v1/meta` décrit toujours les données 1.1.0 du 21 décembre 2026. Les 1 607 fiches, les 1 749 identifiants et les sources restent inchangés.
+
+### Pour les intégrateurs
+
+Les 17 routes et leurs périmètres sont conservés. Un paramètre inconnu ou un identifiant vide dans `/v1/sites.geojson` déclenche désormais une erreur `422`. Vérifiez les noms de paramètres et omettez les filtres inutilisés. Une référence renseignée mais introuvable donne toujours `404`.
+
+Le contrat décrit les réponses de santé, les métadonnées, les gouvernorats, les statistiques INS, le GeoJSON et les deux exports. Il précise aussi les erreurs et les réponses conditionnelles `304`.
+
+### Pour les contributeurs
+
+La reconstruction s’arrête si le registre d’identifiants manque ou si une association publiée change. Chaque texte juridique doit avoir une date documentaire et une source explicites. Le [guide de contribution](CONTRIBUTING.md) présente les formulaires de signalement et les commandes de contrôle des empreintes.
+
+L’import et l’API reconnaissent les mêmes variantes de gouvernorat, dont « El Kef » et « La Manouba ». Deux libellés territoriaux inconnus ne suffisent plus à établir un rapprochement par nom. Si vous déployez les modules Python séparément, incluez désormais `territoires.py` aux côtés de `api.py` et de `modeles.py`. Le Dockerfile le fait automatiquement.
+
 ## 21 décembre 2026 · API 1.1.0
 
 ### De 1 565 à 1 607 fiches

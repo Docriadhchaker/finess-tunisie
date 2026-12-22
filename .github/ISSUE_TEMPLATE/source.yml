@@ -1,0 +1,32 @@
+name: Proposer une source ou des structures manquantes
+description: Partager une référence documentaire, un annuaire ou un jeu de données.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ce signalement est public. Ne joignez aucun fichier confidentiel, renseignement personnel ou dossier de patient.
+        Si les droits de diffusion sont inconnus, indiquez simplement le titre de la source ou le lien vers sa notice publique.
+  - type: textarea
+    id: source
+    attributes:
+      label: Titre, producteur et référence de la source
+      description: Indiquez si possible une URL publique, la date de publication et le millésime des observations.
+    validations:
+      required: true
+  - type: textarea
+    id: couverture
+    attributes:
+      label: Structures, territoire et période couverts
+      description: Qu’ajoute cette source au registre ? Pour une structure absente, précisez son nom, sa catégorie et sa localité.
+    validations:
+      required: true
+  - type: textarea
+    id: contenu
+    attributes:
+      label: Format et champs disponibles
+      description: Précisez les langues, les colonnes, les identifiants, les unités de compte et la présence éventuelle de coordonnées.
+  - type: textarea
+    id: droits
+    attributes:
+      label: Conditions de réutilisation
+      description: Donnez le lien vers la licence, les conditions du producteur ou les points qui restent à confirmer.
